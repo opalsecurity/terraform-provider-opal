@@ -125,6 +125,7 @@ Read-Only:
 - `active_directory_group` (Attributes) Remote info for Active Directory group. (see [below for nested schema](#nestedatt--remote_info--active_directory_group))
 - `activecampaign_group` (Attributes) Remote info for ActiveCampaign Group. (see [below for nested schema](#nestedatt--remote_info--activecampaign_group))
 - `aha_team` (Attributes) Remote info for Aha Team. (see [below for nested schema](#nestedatt--remote_info--aha_team))
+- `anthropic_rbac_group` (Attributes) Remote info for an Anthropic RBAC group. (see [below for nested schema](#nestedatt--remote_info--anthropic_rbac_group))
 - `asana_team` (Attributes) Remote info for Asana Team. (see [below for nested schema](#nestedatt--remote_info--asana_team))
 - `aws_sso_group` (Attributes) Remote info for AWS SSO group. (see [below for nested schema](#nestedatt--remote_info--aws_sso_group))
 - `axiom_group` (Attributes) Remote info for Axiom RBAC group. (see [below for nested schema](#nestedatt--remote_info--axiom_group))
@@ -203,6 +204,14 @@ Read-Only:
 Read-Only:
 
 - `group_id` (String) The group id of the Aha Team.
+
+
+<a id="nestedatt--remote_info--anthropic_rbac_group"></a>
+### Nested Schema for `remote_info.anthropic_rbac_group`
+
+Read-Only:
+
+- `group_id` (String) The id of the RBAC group.
 
 
 <a id="nestedatt--remote_info--asana_team"></a>

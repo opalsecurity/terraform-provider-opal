@@ -33,6 +33,7 @@ type UserDataSourceModel struct {
 	FirstName   types.String `tfsdk:"first_name"`
 	HrIdpStatus types.String `tfsdk:"hr_idp_status"`
 	ID          types.String `queryParam:"style=form,explode=true,name=user_id" tfsdk:"id"`
+	IsDeleted   types.Bool   `tfsdk:"is_deleted"`
 	LastName    types.String `tfsdk:"last_name"`
 	ManagerID   types.String `tfsdk:"manager_id"`
 	Name        types.String `tfsdk:"name"`
@@ -67,6 +68,10 @@ func (r *UserDataSource) Schema(ctx context.Context, req datasource.SchemaReques
 				Computed:    true,
 				Optional:    true,
 				Description: `The ID of the user.`,
+			},
+			"is_deleted": schema.BoolAttribute{
+				Computed:    true,
+				Description: `True if the user has been soft-deleted. Omitted otherwise. Deleted users are only returned when the request sets ` + "`" + `include_deleted` + "`" + `.`,
 			},
 			"last_name": schema.StringAttribute{
 				Computed:    true,
