@@ -50,7 +50,7 @@ type UpdateAccessRuleInfo struct {
 	Description string `json:"description"`
 	// The name of the access rule.
 	Name string `json:"name"`
-	// JSON-encoded Opal Query body (OpalNodeQueryBody). Use `jsonencode({...})`. At least one of `query` or `rule_clauses` is required; both AND. On the REST API, omitting a side on PUT clears it. In Terraform, do not rely on omitting an Optional+Computed attribute to clear — prior state may be retained; set only the side you want or destroy/recreate.
+	// JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
 	//
 	Query       *string      `json:"query,omitempty"`
 	RuleClauses *RuleClauses `json:"ruleClauses,omitempty"`

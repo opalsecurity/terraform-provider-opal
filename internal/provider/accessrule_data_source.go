@@ -6,6 +6,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -34,7 +35,7 @@ type AccessRuleDataSourceModel struct {
 	Description   types.String         `tfsdk:"description"`
 	ID            types.String         `tfsdk:"id"`
 	Name          types.String         `tfsdk:"name"`
-	Query         types.String         `tfsdk:"query"`
+	Query         jsontypes.Normalized `tfsdk:"query"`
 	RuleClauses   *tfTypes.RuleClauses `tfsdk:"rule_clauses"`
 	Status        types.String         `tfsdk:"status"`
 	UsesOpalQuery types.Bool           `tfsdk:"uses_opal_query"`
@@ -68,8 +69,9 @@ func (r *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 				Description: `The name of the access rule.`,
 			},
 			"query": schema.StringAttribute{
+				CustomType:  jsontypes.NormalizedType{},
 				Computed:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set. Use ` + "`" + `jsonencode({...})` + "`" + `. Provide at least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + `; both AND. On the REST API, omitting a side on PUT clears it. In Terraform, do not rely on omitting an Optional+Computed attribute to clear — prior state may be retained; set only the side you want or destroy/recreate.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.`,
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Computed: true,
