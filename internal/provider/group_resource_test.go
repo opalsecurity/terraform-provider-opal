@@ -23,7 +23,6 @@ var knownOpalAppAdminOwnerID = os.Getenv("OPAL_TEST_KNOWN_OPAL_APP_ADMIN_OWNER_I
 var knownOpalGroupID = os.Getenv("OPAL_TEST_KNOWN_OPAL_GROUP_ID")
 var knownOpalGithubTeamSlug = os.Getenv("OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG")
 var knownGithubAppID = os.Getenv("OPAL_TEST_KNOWN_GITHUB_APP_ID")
-var knownGithubTeamGroupID = os.Getenv("OPAL_TEST_KNOWN_GITHUB_TEAM_GROUP_ID")
 var knownOnCallScheduleID = os.Getenv("OPAL_TEST_KNOWN_ON_CALL_SCHEDULE_ID")
 
 func generateBaseNameAndResourceName() (string, string) {
@@ -483,20 +482,15 @@ func TestAccGroup_RequestConfigurations(t *testing.T) {
 	})
 }
 
-// TestAccGroup_RemoteInfo imports a known GitHub-team group and verifies
-// remote_info round-trips on Read. Create/Destroy are intentionally skipped:
-// GIT_HUB_TEAM Create with remote_info adopts the existing singleton for that
-// team slug, so a random-name Create races with itself across CI runs.
+// TestAccGroup_RemoteInfo adopts the shared GitHub-team singleton via
+// remote_info and verifies Import/Read. Not parallel and no CheckDestroy:
+// Create with remote_info imports that team (it does not mint a new group),
+// a random name raced across CI ("refresh plan was not empty"), and Destroy
+// soft-deletes the shared fixture (ImportState of a stale id then 404s).
 func TestAccGroup_RemoteInfo(t *testing.T) {
-	t.Parallel()
-	if knownGithubTeamGroupID == "" {
-		t.Fatal(
-			"OPAL_TEST_KNOWN_GITHUB_TEAM_GROUP_ID must be set for acceptance tests. You should get this value from the Opal group backed by OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG.",
-		)
-	}
-
-	resourceName := "opal_group.tf_acc_github_team"
-	config := generateSimpleOpalGroupConfig("tf_acc_github_team", "tf_acc_github_team")
+	const baseName = "tf_acc_github_team_remote_info"
+	resourceName := "opal_group." + baseName
+	config := generateSimpleOpalGroupConfig(baseName, baseName)
 	config.GroupType = "GIT_HUB_TEAM"
 	config.AppID = knownGithubAppID
 	config.Additional = fmt.Sprintf(`
@@ -514,10 +508,21 @@ func TestAccGroup_RemoteInfo(t *testing.T) {
 		PreCheck:                 func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
-				Config:            GenerateGroupResource(&config),
+				Config: GenerateGroupResource(&config),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "name", config.Name),
+					resource.TestCheckResourceAttr(resourceName, "app_id", config.AppID),
+					resource.TestCheckResourceAttr(resourceName, "group_type", "GIT_HUB_TEAM"),
+					resource.TestCheckResourceAttr(
+						resourceName,
+						"remote_info.github_team.team_slug",
+						knownOpalGithubTeamSlug,
+					),
+				),
+			},
+			{
 				ResourceName:      resourceName,
 				ImportState:       true,
-				ImportStateId:     knownGithubTeamGroupID,
 				ImportStateVerify: true,
 				ImportStateVerifyIgnore: []string{
 					"visibility",
