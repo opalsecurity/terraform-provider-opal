@@ -1510,17 +1510,18 @@ actions:
         type: string
         x-speakeasy-param-computed: false
   # Keep configuration_template_id on the shared Group schema so list data
-  # sources still expose it. Writes go through the sub-resource PUT (above).
-  # Speakeasy only marks the attribute Optional when it also appears on a
-  # create request schema, so CreateGroupInfo / CreateResourceInfo above
-  # surface the field (the SDK hook strips it from POST). Combined with
-  # x-speakeasy-param-computed: false, the attribute is optional-only — omitting
-  # it from HCL plans null and sends the sub-resource PUT (Ash, Nov 2026).
+  # sources still expose it (types.Group + opal_group_list mappings). Writes go
+  # through the sub-resource PUT (above). Speakeasy only marks the *resource*
+  # attribute Optional when the field also appears on a create request schema,
+  # so CreateGroupInfo / CreateResourceInfo above surface it with
+  # x-speakeasy-param-computed: false (the SDK hook strips it from POST) — that
+  # is enough for optional-only on opal_group. Do NOT set computed:false /
+  # optional:true on this shared Group property: that combination made Speakeasy
+  # drop the field from types.Group while leaving it on the list schema, which
+  # broke opal_group_list with a Value Conversion Error (EPRD-5842 / Mercari).
   - target: $["components"]["schemas"]["Group"]["properties"]["configuration_template_id"]
     update:
       description: The ID of the configuration template the group is linked to, or null when the group uses its own private configuration.
-      x-speakeasy-param-computed: false
-      x-speakeasy-param-optional: true
   - target: $["components"]["schemas"]["GroupConfigurationTemplate"]["properties"]["configuration_template_id"]
     update:
       description: The ID of the configuration template the group is linked to, or null when the group uses its own private configuration.
@@ -2147,12 +2148,10 @@ actions:
   - target: $["components"]["schemas"]["Resource"]["properties"]["parent_resource_id"]
     update:
       x-speakeasy-param-suppress-computed-diff: true
-  # See the groups-side comment above for the rationale.
+  # See the groups-side comment above for the rationale (EPRD-5842).
   - target: $["components"]["schemas"]["Resource"]["properties"]["configuration_template_id"]
     update:
       description: The ID of the configuration template the resource is linked to, or null when the resource uses its own private configuration.
-      x-speakeasy-param-computed: false
-      x-speakeasy-param-optional: true
   - target: $["components"]["schemas"]["ResourceConfigurationTemplate"]["properties"]["configuration_template_id"]
     update:
       description: The ID of the configuration template the resource is linked to, or null when the resource uses its own private configuration.
