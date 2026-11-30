@@ -482,11 +482,15 @@ func TestAccGroup_RequestConfigurations(t *testing.T) {
 	})
 }
 
+// TestAccGroup_RemoteInfo adopts the shared GitHub-team singleton via
+// remote_info and verifies Import/Read. Not parallel and no CheckDestroy:
+// Create with remote_info imports that team (it does not mint a new group),
+// a random name raced across CI ("refresh plan was not empty"), and Destroy
+// soft-deletes the shared fixture (ImportState of a stale id then 404s).
 func TestAccGroup_RemoteInfo(t *testing.T) {
-	t.Parallel()
-	baseName, resourceName := generateBaseNameAndResourceName()
+	const baseName = "tf_acc_github_team_remote_info"
+	resourceName := "opal_group." + baseName
 	config := generateSimpleOpalGroupConfig(baseName, baseName)
-	// Manually adding remote_info since there's too many options for remote_info
 	config.GroupType = "GIT_HUB_TEAM"
 	config.AppID = knownGithubAppID
 	config.Additional = fmt.Sprintf(`
@@ -502,15 +506,18 @@ func TestAccGroup_RemoteInfo(t *testing.T) {
 		},
 		ProtoV6ProviderFactories: testAccProviderFactories,
 		PreCheck:                 func() { testAccPreCheck(t) },
-		CheckDestroy:             testAccCheckGroupDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: GenerateGroupResource(&config),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(resourceName, "name", config.Name),
 					resource.TestCheckResourceAttr(resourceName, "app_id", config.AppID),
-					resource.TestCheckResourceAttr(resourceName, "visibility", "GLOBAL"),
 					resource.TestCheckResourceAttr(resourceName, "group_type", "GIT_HUB_TEAM"),
+					resource.TestCheckResourceAttr(
+						resourceName,
+						"remote_info.github_team.team_slug",
+						knownOpalGithubTeamSlug,
+					),
 				),
 			},
 			{
