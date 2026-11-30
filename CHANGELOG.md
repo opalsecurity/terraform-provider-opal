@@ -4,6 +4,7 @@
  - Adds Opal Query support on `opal_access_rule` via `query` (`jsonencode({...})`), matching the public access-rules API. Tag `rule_clauses` and `query` may be used together (AND). Includes an SDK hook so Terraform round-trips the JSON string cleanly and hybrids keep real tag selectors.
  - Regenerates the provider SDK from prod OpenAPI (`app.opal.dev`), picking up Azure DevOps remote-info types, custom attributes, IP ACL / IdP user-attribute mappings, and related surface that had landed in the API since the previous regen.
  - Updates `opal_group` / `opal_resource` v0 state upgraders for `custom_attributes` (and `pushed_to_app_ids` on groups) so state from older provider versions upgrades cleanly against the regenerated schemas.
+ - Fixes `opal_group_list` / `opal_resources_list` failing with a Value Conversion Error when results include `configuration_template_id` (field present on the list schema but missing from shared result types). Overlay keeps write-path optional flags on Create*Info only; Acc + unit guards cover the list DS path.
 
 ## v3.11.12
  - `opal_group` / `opal_resource` can link, repoint, and unlink `configuration_template_id` through the configuration-template sub-resource. Omitting the attribute (or setting it to `null`) unlinks. List data sources still expose the field.
