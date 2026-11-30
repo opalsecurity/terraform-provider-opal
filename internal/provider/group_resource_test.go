@@ -23,6 +23,7 @@ var knownOpalAppAdminOwnerID = os.Getenv("OPAL_TEST_KNOWN_OPAL_APP_ADMIN_OWNER_I
 var knownOpalGroupID = os.Getenv("OPAL_TEST_KNOWN_OPAL_GROUP_ID")
 var knownOpalGithubTeamSlug = os.Getenv("OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG")
 var knownGithubAppID = os.Getenv("OPAL_TEST_KNOWN_GITHUB_APP_ID")
+var knownGithubTeamGroupID = os.Getenv("OPAL_TEST_KNOWN_GITHUB_TEAM_GROUP_ID")
 var knownOnCallScheduleID = os.Getenv("OPAL_TEST_KNOWN_ON_CALL_SCHEDULE_ID")
 
 func generateBaseNameAndResourceName() (string, string) {
@@ -482,11 +483,20 @@ func TestAccGroup_RequestConfigurations(t *testing.T) {
 	})
 }
 
+// TestAccGroup_RemoteInfo imports a known GitHub-team group and verifies
+// remote_info round-trips on Read. Create/Destroy are intentionally skipped:
+// GIT_HUB_TEAM Create with remote_info adopts the existing singleton for that
+// team slug, so a random-name Create races with itself across CI runs.
 func TestAccGroup_RemoteInfo(t *testing.T) {
 	t.Parallel()
-	baseName, resourceName := generateBaseNameAndResourceName()
-	config := generateSimpleOpalGroupConfig(baseName, baseName)
-	// Manually adding remote_info since there's too many options for remote_info
+	if knownGithubTeamGroupID == "" {
+		t.Fatal(
+			"OPAL_TEST_KNOWN_GITHUB_TEAM_GROUP_ID must be set for acceptance tests. You should get this value from the Opal group backed by OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG.",
+		)
+	}
+
+	resourceName := "opal_group.tf_acc_github_team"
+	config := generateSimpleOpalGroupConfig("tf_acc_github_team", "tf_acc_github_team")
 	config.GroupType = "GIT_HUB_TEAM"
 	config.AppID = knownGithubAppID
 	config.Additional = fmt.Sprintf(`
@@ -502,20 +512,12 @@ func TestAccGroup_RemoteInfo(t *testing.T) {
 		},
 		ProtoV6ProviderFactories: testAccProviderFactories,
 		PreCheck:                 func() { testAccPreCheck(t) },
-		CheckDestroy:             testAccCheckGroupDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: GenerateGroupResource(&config),
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(resourceName, "name", config.Name),
-					resource.TestCheckResourceAttr(resourceName, "app_id", config.AppID),
-					resource.TestCheckResourceAttr(resourceName, "visibility", "GLOBAL"),
-					resource.TestCheckResourceAttr(resourceName, "group_type", "GIT_HUB_TEAM"),
-				),
-			},
-			{
+				Config:            GenerateGroupResource(&config),
 				ResourceName:      resourceName,
 				ImportState:       true,
+				ImportStateId:     knownGithubTeamGroupID,
 				ImportStateVerify: true,
 				ImportStateVerifyIgnore: []string{
 					"visibility",

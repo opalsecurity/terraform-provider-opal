@@ -9,5 +9,6 @@ export OPAL_TEST_KNOWN_REQUEST_TEMPLATE_ID=Request Template ID in the test org
 export OPAL_TEST_KNOWN_GITHUB_APP_ID=App ID for a github app connection set up in the test org
 export OPAL_TEST_KNOWN_GITHUB_APP_REPO_NAME=Repo name of test repo
 export OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG=Team ID for a github team in the github app
+export OPAL_TEST_KNOWN_GITHUB_TEAM_GROUP_ID=Opal group ID for the github team above
 export OPAL_TEST_KNOWN_OPAL_APP_ID=App ID for the Opal root connection.
 export OPAL_TEST_KNOWN_OPAL_APP_ADMIN_OWNER_ID=Owner ID for the root owner.
