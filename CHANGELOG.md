@@ -1,13 +1,12 @@
 # Changelog
 
 ## v3.11.14
- - Adds Opal Query support on `opal_access_rule` via `query` (`jsonencode({...})`), matching the public access-rules API. Tag `rule_clauses` and `query` may be used together (AND). Includes an SDK hook so Terraform round-trips the JSON string cleanly and hybrids keep real tag selectors.
- - Regenerates the provider SDK from prod OpenAPI (`app.opal.dev`), picking up Azure DevOps remote-info types, custom attributes, IP ACL / IdP user-attribute mappings, and related surface that had landed in the API since the previous regen.
+ - Adds Opal Query support on `opal_access_rule` via `query` (`jsonencode({...})`), matching the public access-rules API. Tag `rule_clauses` and `query` may be used together (AND). Includes an SDK hook so Terraform round-trips the JSON string cleanly and hybrids keep real tag selectors. **Upgrade note:** existing access rules with a UI-authored query will show `query -> null` on first plan after upgrading; applying that plan clears the stored query — set `query` in Terraform (or re-save in the UI afterward) if you need to keep it.
+ - Regenerates the provider SDK from prod OpenAPI (`app.opal.dev`), picking up Azure DevOps remote-info types, custom attributes, IP ACL / IdP user-attribute mappings, and related surface that had landed in the API since the previous regen. This regen also restores `configuration_template_id` on shared `types.Group` / `types.Resource`, fixing `opal_group_list` / `opal_resources_list` Value Conversion Error when results include that field (EPRD-5842 / Mercari). Overlay keeps write-path optional flags on Create*Info only; Acc + unit guards cover the list DS path.
  - Updates `opal_group` / `opal_resource` v0 state upgraders for `custom_attributes` (and `pushed_to_app_ids` on groups) so state from older provider versions upgrades cleanly against the regenerated schemas.
- - Fixes `opal_group_list` / `opal_resources_list` failing with a Value Conversion Error when results include `configuration_template_id` (field present on the list schema but missing from shared result types). Overlay keeps write-path optional flags on Create*Info only; Acc + unit guards cover the list DS path.
 
 ## v3.11.12
- - `opal_group` / `opal_resource` can link, repoint, and unlink `configuration_template_id` through the configuration-template sub-resource. Omitting the attribute (or setting it to `null`) unlinks. List data sources still expose the field.
+ - `opal_group` / `opal_resource` can link, repoint, and unlink `configuration_template_id` through the configuration-template sub-resource. Omitting the attribute (or setting it to `null`) unlinks. **Known issue:** `opal_group_list` / `opal_resources_list` fail with a Value Conversion Error when results include `configuration_template_id` (`types.Group` / `types.Resource` lack the field while the list schemas expose it). Fixed in v3.11.14.
 
 ## v3.11.9
  - Fixes `data.opal_app` failing with HTTP 400 when reading non-CUSTOM apps (e.g. Okta directory) after v3.11.6. Visibility attributes are restored from `GET /apps/{id}`; the managed `opal_app` resource still uses the visibility sub-endpoint for CUSTOM / CUSTOM_CONNECTOR only.
