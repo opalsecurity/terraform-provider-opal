@@ -18,13 +18,6 @@ const (
 func (e MessageChannelProviderEnum) ToPointer() *MessageChannelProviderEnum {
 	return &e
 }
-
-// MessageChannelProviderEnumValues returns every known MessageChannelProviderEnum value in schema order.
-func MessageChannelProviderEnumValues() []MessageChannelProviderEnum {
-	return []MessageChannelProviderEnum{
-		MessageChannelProviderEnumSlack,
-	}
-}
 func (e *MessageChannelProviderEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

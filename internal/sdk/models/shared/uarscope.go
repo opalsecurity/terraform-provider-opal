@@ -19,14 +19,6 @@ const (
 func (e FilterOperator) ToPointer() *FilterOperator {
 	return &e
 }
-
-// FilterOperatorValues returns every known FilterOperator value in schema order.
-func FilterOperatorValues() []FilterOperator {
-	return []FilterOperator{
-		FilterOperatorAny,
-		FilterOperatorAll,
-	}
-}
 func (e *FilterOperator) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -54,15 +46,6 @@ const (
 
 func (e GroupVisibility) ToPointer() *GroupVisibility {
 	return &e
-}
-
-// GroupVisibilityValues returns every known GroupVisibility value in schema order.
-func GroupVisibilityValues() []GroupVisibility {
-	return []GroupVisibility{
-		GroupVisibilityStrict,
-		GroupVisibilityViewVisibleAndAssigned,
-		GroupVisibilityViewAll,
-	}
 }
 func (e *GroupVisibility) UnmarshalJSON(data []byte) error {
 	var v string

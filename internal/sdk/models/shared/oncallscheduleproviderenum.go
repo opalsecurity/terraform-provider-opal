@@ -19,14 +19,6 @@ const (
 func (e OnCallScheduleProviderEnum) ToPointer() *OnCallScheduleProviderEnum {
 	return &e
 }
-
-// OnCallScheduleProviderEnumValues returns every known OnCallScheduleProviderEnum value in schema order.
-func OnCallScheduleProviderEnumValues() []OnCallScheduleProviderEnum {
-	return []OnCallScheduleProviderEnum{
-		OnCallScheduleProviderEnumOpsgenie,
-		OnCallScheduleProviderEnumPagerDuty,
-	}
-}
 func (e *OnCallScheduleProviderEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,14 +19,6 @@ const (
 func (e UserAccessEntityTypeEnum) ToPointer() *UserAccessEntityTypeEnum {
 	return &e
 }
-
-// UserAccessEntityTypeEnumValues returns every known UserAccessEntityTypeEnum value in schema order.
-func UserAccessEntityTypeEnumValues() []UserAccessEntityTypeEnum {
-	return []UserAccessEntityTypeEnum{
-		UserAccessEntityTypeEnumGroup,
-		UserAccessEntityTypeEnumResource,
-	}
-}
 func (e *UserAccessEntityTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

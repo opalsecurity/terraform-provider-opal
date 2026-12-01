@@ -38,33 +38,6 @@ const (
 func (e RolePermissionNameEnum) ToPointer() *RolePermissionNameEnum {
 	return &e
 }
-
-// RolePermissionNameEnumValues returns every known RolePermissionNameEnum value in schema order.
-func RolePermissionNameEnumValues() []RolePermissionNameEnum {
-	return []RolePermissionNameEnum{
-		RolePermissionNameEnumRead,
-		RolePermissionNameEnumReadAssignments,
-		RolePermissionNameEnumCreate,
-		RolePermissionNameEnumImport,
-		RolePermissionNameEnumExport,
-		RolePermissionNameEnumSync,
-		RolePermissionNameEnumDelete,
-		RolePermissionNameEnumReadSettings,
-		RolePermissionNameEnumEditTags,
-		RolePermissionNameEnumEditSettings,
-		RolePermissionNameEnumEditSyncSettings,
-		RolePermissionNameEnumEditAssignments,
-		RolePermissionNameEnumEditRequestConfigurations,
-		RolePermissionNameEnumEditEventStream,
-		RolePermissionNameEnumAssignUarReviewers,
-		RolePermissionNameEnumSendReminders,
-		RolePermissionNameEnumStop,
-		RolePermissionNameEnumRequestOnBehalf,
-		RolePermissionNameEnumResetMfa,
-		RolePermissionNameEnumCheckVisibility,
-		RolePermissionNameEnumCheckRequestability,
-	}
-}
 func (e *RolePermissionNameEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

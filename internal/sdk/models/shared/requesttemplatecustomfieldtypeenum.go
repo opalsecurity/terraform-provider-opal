@@ -23,18 +23,6 @@ const (
 func (e RequestTemplateCustomFieldTypeEnum) ToPointer() *RequestTemplateCustomFieldTypeEnum {
 	return &e
 }
-
-// RequestTemplateCustomFieldTypeEnumValues returns every known RequestTemplateCustomFieldTypeEnum value in schema order.
-func RequestTemplateCustomFieldTypeEnumValues() []RequestTemplateCustomFieldTypeEnum {
-	return []RequestTemplateCustomFieldTypeEnum{
-		RequestTemplateCustomFieldTypeEnumShortText,
-		RequestTemplateCustomFieldTypeEnumLongText,
-		RequestTemplateCustomFieldTypeEnumBoolean,
-		RequestTemplateCustomFieldTypeEnumMultiChoice,
-		RequestTemplateCustomFieldTypeEnumMultiSelect,
-		RequestTemplateCustomFieldTypeEnumCallout,
-	}
-}
 func (e *RequestTemplateCustomFieldTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

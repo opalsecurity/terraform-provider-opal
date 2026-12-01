@@ -20,15 +20,6 @@ const (
 func (e RequestReviewerStatus) ToPointer() *RequestReviewerStatus {
 	return &e
 }
-
-// RequestReviewerStatusValues returns every known RequestReviewerStatus value in schema order.
-func RequestReviewerStatusValues() []RequestReviewerStatus {
-	return []RequestReviewerStatus{
-		RequestReviewerStatusPending,
-		RequestReviewerStatusApproved,
-		RequestReviewerStatusRejected,
-	}
-}
 func (e *RequestReviewerStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

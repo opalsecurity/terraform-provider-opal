@@ -20,15 +20,6 @@ const (
 func (e TicketingProviderEnum) ToPointer() *TicketingProviderEnum {
 	return &e
 }
-
-// TicketingProviderEnumValues returns every known TicketingProviderEnum value in schema order.
-func TicketingProviderEnumValues() []TicketingProviderEnum {
-	return []TicketingProviderEnum{
-		TicketingProviderEnumJira,
-		TicketingProviderEnumLinear,
-		TicketingProviderEnumServiceNow,
-	}
-}
 func (e *TicketingProviderEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

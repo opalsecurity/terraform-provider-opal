@@ -19,14 +19,6 @@ const (
 func (e ReviewStageOperator) ToPointer() *ReviewStageOperator {
 	return &e
 }
-
-// ReviewStageOperatorValues returns every known ReviewStageOperator value in schema order.
-func ReviewStageOperatorValues() []ReviewStageOperator {
-	return []ReviewStageOperator{
-		ReviewStageOperatorAnd,
-		ReviewStageOperatorOr,
-	}
-}
 func (e *ReviewStageOperator) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

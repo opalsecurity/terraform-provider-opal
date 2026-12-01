@@ -19,14 +19,6 @@ const (
 func (e SortDirectionEnum) ToPointer() *SortDirectionEnum {
 	return &e
 }
-
-// SortDirectionEnumValues returns every known SortDirectionEnum value in schema order.
-func SortDirectionEnumValues() []SortDirectionEnum {
-	return []SortDirectionEnum{
-		SortDirectionEnumAsc,
-		SortDirectionEnumDesc,
-	}
-}
 func (e *SortDirectionEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

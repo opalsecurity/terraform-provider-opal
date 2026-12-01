@@ -18,13 +18,6 @@ const (
 func (e CampaignItemTargetTypeEnum) ToPointer() *CampaignItemTargetTypeEnum {
 	return &e
 }
-
-// CampaignItemTargetTypeEnumValues returns every known CampaignItemTargetTypeEnum value in schema order.
-func CampaignItemTargetTypeEnumValues() []CampaignItemTargetTypeEnum {
-	return []CampaignItemTargetTypeEnum{
-		CampaignItemTargetTypeEnumRoleAssignment,
-	}
-}
 func (e *CampaignItemTargetTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
