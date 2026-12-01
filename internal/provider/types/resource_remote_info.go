@@ -109,6 +109,7 @@ type ResourceRemoteInfo struct {
 	SnowflakeTable                    *SnowflakeTable                    `tfsdk:"snowflake_table"`
 	SupabaseOrganization              *SupabaseOrganization              `tfsdk:"supabase_organization"`
 	SupabaseProject                   *SupabaseProject                   `tfsdk:"supabase_project"`
+	TailscaleRole                     *IlevelAdvancedRole                `tfsdk:"tailscale_role"`
 	TailscaleSSH                      *TailscaleSSH                      `tfsdk:"tailscale_ssh"`
 	TeleportRole                      *IlevelAdvancedRole                `tfsdk:"teleport_role"`
 	TrayOrganization                  *ZendeskOrganization               `tfsdk:"tray_organization"`

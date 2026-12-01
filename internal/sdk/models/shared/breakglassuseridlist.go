@@ -3,8 +3,8 @@
 
 package shared
 
-// BreakGlassUserIDList - Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.
 type BreakGlassUserIDList struct {
+	// Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.
 	BreakGlassUserIds []string `json:"user_ids"`
 }
 

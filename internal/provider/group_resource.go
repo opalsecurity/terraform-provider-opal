@@ -122,6 +122,7 @@ func (r *GroupResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.StringType,
+				Description: `Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.`,
 			},
 			"configuration_template_id": schema.StringAttribute{
 				Optional:    true,

@@ -739,6 +739,12 @@ func (r *ResourcesListDataSourceModel) RefreshFromSharedPaginatedResourcesList(c
 					results.RemoteInfo.SupabaseProject = &tfTypes.SupabaseProject{}
 					results.RemoteInfo.SupabaseProject.ProjectRef = types.StringValue(resultsItem.RemoteInfo.SupabaseProject.ProjectRef)
 				}
+				if resultsItem.RemoteInfo.TailscaleRole == nil {
+					results.RemoteInfo.TailscaleRole = nil
+				} else {
+					results.RemoteInfo.TailscaleRole = &tfTypes.IlevelAdvancedRole{}
+					results.RemoteInfo.TailscaleRole.RoleName = types.StringValue(resultsItem.RemoteInfo.TailscaleRole.RoleName)
+				}
 				if resultsItem.RemoteInfo.TailscaleSSH == nil {
 					results.RemoteInfo.TailscaleSSH = nil
 				} else {

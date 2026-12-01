@@ -84,6 +84,7 @@ func (r *GroupDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 			"break_glass_user_ids": schema.SetAttribute{
 				Computed:    true,
 				ElementType: types.StringType,
+				Description: `Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.`,
 			},
 			"configuration_template_id": schema.StringAttribute{
 				Computed:    true,

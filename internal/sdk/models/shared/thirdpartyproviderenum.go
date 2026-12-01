@@ -31,6 +31,26 @@ const (
 func (e ThirdPartyProviderEnum) ToPointer() *ThirdPartyProviderEnum {
 	return &e
 }
+
+// ThirdPartyProviderEnumValues returns every known ThirdPartyProviderEnum value in schema order.
+func ThirdPartyProviderEnumValues() []ThirdPartyProviderEnum {
+	return []ThirdPartyProviderEnum{
+		ThirdPartyProviderEnumAuth0,
+		ThirdPartyProviderEnumSlack,
+		ThirdPartyProviderEnumGoogleChat,
+		ThirdPartyProviderEnumJira,
+		ThirdPartyProviderEnumLinear,
+		ThirdPartyProviderEnumServiceNow,
+		ThirdPartyProviderEnumFreshService,
+		ThirdPartyProviderEnumShortcut,
+		ThirdPartyProviderEnumPagerDuty,
+		ThirdPartyProviderEnumOpsgenie,
+		ThirdPartyProviderEnumGitHub,
+		ThirdPartyProviderEnumGitLab,
+		ThirdPartyProviderEnumGitLabConnection,
+		ThirdPartyProviderEnumTeleport,
+	}
+}
 func (e *ThirdPartyProviderEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

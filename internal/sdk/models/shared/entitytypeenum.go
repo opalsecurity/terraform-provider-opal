@@ -20,6 +20,15 @@ const (
 func (e EntityTypeEnum) ToPointer() *EntityTypeEnum {
 	return &e
 }
+
+// EntityTypeEnumValues returns every known EntityTypeEnum value in schema order.
+func EntityTypeEnumValues() []EntityTypeEnum {
+	return []EntityTypeEnum{
+		EntityTypeEnumGroup,
+		EntityTypeEnumResource,
+		EntityTypeEnumUser,
+	}
+}
 func (e *EntityTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

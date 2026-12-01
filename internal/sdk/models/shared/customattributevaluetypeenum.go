@@ -22,6 +22,17 @@ const (
 func (e CustomAttributeValueTypeEnum) ToPointer() *CustomAttributeValueTypeEnum {
 	return &e
 }
+
+// CustomAttributeValueTypeEnumValues returns every known CustomAttributeValueTypeEnum value in schema order.
+func CustomAttributeValueTypeEnumValues() []CustomAttributeValueTypeEnum {
+	return []CustomAttributeValueTypeEnum{
+		CustomAttributeValueTypeEnumText,
+		CustomAttributeValueTypeEnumBoolean,
+		CustomAttributeValueTypeEnumUsers,
+		CustomAttributeValueTypeEnumGroups,
+		CustomAttributeValueTypeEnumResources,
+	}
+}
 func (e *CustomAttributeValueTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
