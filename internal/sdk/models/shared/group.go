@@ -58,6 +58,18 @@ const (
 func (e RiskSensitivity) ToPointer() *RiskSensitivity {
 	return &e
 }
+
+// RiskSensitivityValues returns every known RiskSensitivity value in schema order.
+func RiskSensitivityValues() []RiskSensitivity {
+	return []RiskSensitivity{
+		RiskSensitivityUnknown,
+		RiskSensitivityCritical,
+		RiskSensitivityHigh,
+		RiskSensitivityMedium,
+		RiskSensitivityLow,
+		RiskSensitivityNone,
+	}
+}
 func (e *RiskSensitivity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -96,6 +108,18 @@ const (
 
 func (e RiskSensitivityOverride) ToPointer() *RiskSensitivityOverride {
 	return &e
+}
+
+// RiskSensitivityOverrideValues returns every known RiskSensitivityOverride value in schema order.
+func RiskSensitivityOverrideValues() []RiskSensitivityOverride {
+	return []RiskSensitivityOverride{
+		RiskSensitivityOverrideUnknown,
+		RiskSensitivityOverrideCritical,
+		RiskSensitivityOverrideHigh,
+		RiskSensitivityOverrideMedium,
+		RiskSensitivityOverrideLow,
+		RiskSensitivityOverrideNone,
+	}
 }
 func (e *RiskSensitivityOverride) UnmarshalJSON(data []byte) error {
 	var v string

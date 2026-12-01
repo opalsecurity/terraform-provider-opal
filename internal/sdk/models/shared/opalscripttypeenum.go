@@ -22,6 +22,17 @@ const (
 func (e OpalScriptTypeEnum) ToPointer() *OpalScriptTypeEnum {
 	return &e
 }
+
+// OpalScriptTypeEnumValues returns every known OpalScriptTypeEnum value in schema order.
+func OpalScriptTypeEnumValues() []OpalScriptTypeEnum {
+	return []OpalScriptTypeEnum{
+		OpalScriptTypeEnumRequestReview,
+		OpalScriptTypeEnumRequestDelegationCondition,
+		OpalScriptTypeEnumContextProvider,
+		OpalScriptTypeEnumRequestConfigurationCondition,
+		OpalScriptTypeEnumEventTrigger,
+	}
+}
 func (e *OpalScriptTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

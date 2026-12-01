@@ -23,6 +23,18 @@ const (
 func (e RiskSensitivityEnum) ToPointer() *RiskSensitivityEnum {
 	return &e
 }
+
+// RiskSensitivityEnumValues returns every known RiskSensitivityEnum value in schema order.
+func RiskSensitivityEnumValues() []RiskSensitivityEnum {
+	return []RiskSensitivityEnum{
+		RiskSensitivityEnumUnknown,
+		RiskSensitivityEnumCritical,
+		RiskSensitivityEnumHigh,
+		RiskSensitivityEnumMedium,
+		RiskSensitivityEnumLow,
+		RiskSensitivityEnumNone,
+	}
+}
 func (e *RiskSensitivityEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
