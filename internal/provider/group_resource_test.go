@@ -482,12 +482,16 @@ func TestAccGroup_RequestConfigurations(t *testing.T) {
 	})
 }
 
-// TestAccGroup_RemoteInfo adopts the shared GitHub-team singleton via
-// remote_info and verifies Import/Read. Not parallel and no CheckDestroy:
-// Create with remote_info imports that team (it does not mint a new group),
-// a random name raced across CI ("refresh plan was not empty"), and Destroy
-// soft-deletes the shared fixture (ImportState of a stale id then 404s).
+// TestAccGroup_RemoteInfo ImportStates the shared GitHub-team singleton and
+// checks remote_info on the imported state. Import-only (no Apply) so the Acc
+// harness does not post-test Destroy — Destroy on this fixture 500s. Use
+// ImportStateCheck rather than ImportStateVerify: Verify compares against a
+// prior Create step's state, which we deliberately skip. Ensure the group is
+// GET-able via API first (Create with remote_info re-imports after soft-delete).
 func TestAccGroup_RemoteInfo(t *testing.T) {
+	testAccPreCheck(t)
+	groupID := ensureKnownGithubTeamGroupID(t)
+
 	const baseName = "tf_acc_github_team_remote_info"
 	resourceName := "opal_group." + baseName
 	config := generateSimpleOpalGroupConfig(baseName, baseName)
@@ -505,33 +509,101 @@ func TestAccGroup_RemoteInfo(t *testing.T) {
 			tfversion.SkipBelow(tfversion.Version1_0_0),
 		},
 		ProtoV6ProviderFactories: testAccProviderFactories,
-		PreCheck:                 func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
-				Config: GenerateGroupResource(&config),
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(resourceName, "name", config.Name),
-					resource.TestCheckResourceAttr(resourceName, "app_id", config.AppID),
-					resource.TestCheckResourceAttr(resourceName, "group_type", "GIT_HUB_TEAM"),
-					resource.TestCheckResourceAttr(
-						resourceName,
-						"remote_info.github_team.team_slug",
-						knownOpalGithubTeamSlug,
-					),
-				),
-			},
-			{
-				ResourceName:      resourceName,
-				ImportState:       true,
-				ImportStateVerify: true,
-				ImportStateVerifyIgnore: []string{
-					"visibility",
-					"on_call_schedule_ids",
-					"message_channel_ids",
+				Config:        GenerateGroupResource(&config),
+				ResourceName:  resourceName,
+				ImportState:   true,
+				ImportStateId: groupID,
+				ImportStateCheck: func(states []*terraform.InstanceState) error {
+					if len(states) != 1 {
+						return fmt.Errorf("expected 1 imported state, got %d", len(states))
+					}
+					attrs := states[0].Attributes
+					if got := attrs["id"]; got != groupID {
+						return fmt.Errorf("id: got %q want %q", got, groupID)
+					}
+					if got := attrs["group_type"]; got != "GIT_HUB_TEAM" {
+						return fmt.Errorf("group_type: got %q want GIT_HUB_TEAM", got)
+					}
+					if got := attrs["app_id"]; got != knownGithubAppID {
+						return fmt.Errorf("app_id: got %q want %q", got, knownGithubAppID)
+					}
+					slugKey := "remote_info.github_team.team_slug"
+					if got := attrs[slugKey]; got != knownOpalGithubTeamSlug {
+						return fmt.Errorf(
+							"%s: got %q want %q",
+							slugKey,
+							got,
+							knownOpalGithubTeamSlug,
+						)
+					}
+					return nil
 				},
 			},
 		},
 	})
+}
+
+func testAccOpalClient() *sdk.OpalAPI {
+	return sdk.New(
+		sdk.WithServerURL(opalBaseURL),
+		sdk.WithSecurity(shared.Security{BearerAuth: opalToken}),
+		sdk.WithClient(http.DefaultClient),
+	)
+}
+
+// ensureKnownGithubTeamGroupID returns a GET-able Opal group id for
+// OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG. List can still return soft-deleted
+// rows after Acc Destroy; only trust an id that GetGroup returns 200 for.
+// Otherwise Create with remote_info re-imports the GitHub team.
+func ensureKnownGithubTeamGroupID(t *testing.T) string {
+	t.Helper()
+	if knownGithubAppID == "" || knownOpalGithubTeamSlug == "" {
+		t.Fatal(
+			"OPAL_TEST_KNOWN_GITHUB_APP_ID and OPAL_TEST_KNOWN_GITHUB_APP_TEAM_SLUG must be set",
+		)
+	}
+
+	client := testAccOpalClient()
+	ctx := context.Background()
+	appID := knownGithubAppID
+	groupType := shared.GroupTypeEnumGitHubTeam
+	list, err := client.Groups.List(ctx, operations.GetGroupsRequest{
+		AppID:           &appID,
+		GroupTypeFilter: &groupType,
+	})
+	if err != nil {
+		t.Fatalf("list github teams: %v", err)
+	}
+	if list.PaginatedGroupsList != nil {
+		for _, g := range list.PaginatedGroupsList.Results {
+			if g.RemoteInfo == nil || g.RemoteInfo.GithubTeam == nil ||
+				g.RemoteInfo.GithubTeam.TeamSlug != knownOpalGithubTeamSlug {
+				continue
+			}
+			got, getErr := client.Groups.GetGroup(ctx, operations.GetGroupRequest{ID: g.ID})
+			if getErr == nil && got != nil && got.StatusCode == 200 && got.Group != nil {
+				return g.ID
+			}
+		}
+	}
+
+	created, err := client.Groups.Create(ctx, shared.CreateGroupInfo{
+		AppID:     knownGithubAppID,
+		Name:      "tf_acc_github_team_remote_info",
+		GroupType: shared.GroupTypeEnumGitHubTeam,
+		RemoteInfo: &shared.GroupRemoteInfo{
+			GithubTeam: &shared.GithubTeam{TeamSlug: knownOpalGithubTeamSlug},
+		},
+	})
+	if err != nil {
+		t.Fatalf("create/import github team group: %v", err)
+	}
+	if created.Group == nil || created.Group.ID == "" {
+		t.Fatal("create/import github team group returned empty group")
+	}
+	return created.Group.ID
 }
 
 func testAccCheckGroupDestroy(s *terraform.State) error {

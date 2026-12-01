@@ -297,6 +297,28 @@ data "opal_group" "g" {
 	})
 }
 
+// EPRD-5842: list DS schema includes configuration_template_id and must
+// convert into types.Group (same field the singular DS already covered).
+func TestAccGroup_ConfigurationTemplate_ReadListDataSource(t *testing.T) {
+	n := testAccName("tmpl_g_list")
+	p := testAccProviderConfig() + templateHCL(n, "a")
+	cfg := p + groupLinkedHCL(n, n, templateRef("a")) + `
+data "opal_group_list" "g" {
+  group_ids = [opal_group.g.id]
+}
+`
+	runTemplateLinkCase(t, resource.TestStep{
+		Config: cfg,
+		Check: resource.ComposeTestCheckFunc(
+			resource.TestCheckResourceAttr("data.opal_group_list.g", "results.#", "1"),
+			resource.TestCheckResourceAttrPair(
+				"data.opal_group_list.g", "results.0.configuration_template_id",
+				"opal_group.g", "configuration_template_id",
+			),
+		),
+	})
+}
+
 // Resources
 
 func TestAccResource_ConfigurationTemplate_CreateOwn_Update_Delete(t *testing.T) {
@@ -413,6 +435,27 @@ data "opal_resource" "r" {
 			),
 			resource.TestCheckResourceAttrPair(
 				"data.opal_resource.r", "configuration_template_id",
+				"opal_resource.r", "configuration_template_id",
+			),
+		),
+	})
+}
+
+// EPRD-5842: same conversion check for opal_resources_list.
+func TestAccResource_ConfigurationTemplate_ReadListDataSource(t *testing.T) {
+	n := testAccName("tmpl_r_list")
+	p := testAccProviderConfig() + templateHCL(n, "a")
+	cfg := p + resourceLinkedHCL(n, n, templateRef("a")) + `
+data "opal_resources_list" "r" {
+  resource_ids = [opal_resource.r.id]
+}
+`
+	runTemplateLinkCase(t, resource.TestStep{
+		Config: cfg,
+		Check: resource.ComposeTestCheckFunc(
+			resource.TestCheckResourceAttr("data.opal_resources_list.r", "results.#", "1"),
+			resource.TestCheckResourceAttrPair(
+				"data.opal_resources_list.r", "results.0.configuration_template_id",
 				"opal_resource.r", "configuration_template_id",
 			),
 		),
