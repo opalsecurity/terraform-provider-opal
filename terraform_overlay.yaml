@@ -1518,8 +1518,8 @@ actions:
   # Regenerating with them present (#240) still emitted ConfigurationTemplateID
   # on types.Group; regenerating after removing them is a no-op for that field
   # and keeps opal_group.configuration_template_id Optional-only. The
-  # TestListResultTypesMatchSchema guard catches the EPRD-5842 / Mercari failure
-  # mode (list schema has the field, types.* does not — main was stale).
+  # TestListResultTypesMatchSchema guard catches the EPRD-5842 failure mode
+  # (list schema has the field, types.* does not — main was stale).
   - target: $["components"]["schemas"]["Group"]["properties"]["configuration_template_id"]
     update:
       description: The ID of the configuration template the group is linked to, or null when the group uses its own private configuration.

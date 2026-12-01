@@ -297,8 +297,8 @@ data "opal_group" "g" {
 	})
 }
 
-// EPRD-5842 / Mercari: list DS schema includes configuration_template_id and
-// must convert into types.Group (same field the singular DS already covered).
+// EPRD-5842: list DS schema includes configuration_template_id and must
+// convert into types.Group (same field the singular DS already covered).
 func TestAccGroup_ConfigurationTemplate_ReadListDataSource(t *testing.T) {
 	n := testAccName("tmpl_g_list")
 	p := testAccProviderConfig() + templateHCL(n, "a")
@@ -441,7 +441,7 @@ data "opal_resource" "r" {
 	})
 }
 
-// EPRD-5842 / Mercari: same conversion check for opal_resources_list.
+// EPRD-5842: same conversion check for opal_resources_list.
 func TestAccResource_ConfigurationTemplate_ReadListDataSource(t *testing.T) {
 	n := testAccName("tmpl_r_list")
 	p := testAccProviderConfig() + templateHCL(n, "a")
