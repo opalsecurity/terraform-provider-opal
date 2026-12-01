@@ -69,7 +69,7 @@ func (r *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 			},
 			"query": schema.StringAttribute{
 				Computed:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set. Use ` + "`" + `jsonencode({...})` + "`" + `. Provide at least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + `; both AND. On the REST API, omitting a side on PUT clears it. In Terraform, do not rely on omitting an Optional+Computed attribute to clear — prior state may be retained; set only the side you want or destroy/recreate.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.`,
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Computed: true,

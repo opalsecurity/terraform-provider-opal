@@ -17,9 +17,13 @@ package shared
 type AgentActivityOpalReported struct {
 	// The email of the ChatGPT account the sending runtime is signed in with.
 	ChatgptAccountEmail *string `json:"chatgpt_account_email,omitempty"`
-	// The email of the account Claude Code is signed in with.
+	// The plan of the ChatGPT account the sending runtime is signed in with, as ChatGPT names it: `free`, `plus` or `pro` for a personal account, `team`, `enterprise` or `edu` for a workspace. Used with `chatgpt_account_structure` and the account's email domain to tell personal ChatGPT use from the organization's own: in an organization that has turned on person agents, activity from a personal account goes to "<Name>'s Personal ChatGPT" rather than the person's ChatGPT seat agent. Not stored.
+	ChatgptAccountPlan *string `json:"chatgpt_account_plan,omitempty"`
+	// Whether that ChatGPT account is a `personal` account or a `workspace`, as ChatGPT reports it. Not stored.
+	ChatgptAccountStructure *string `json:"chatgpt_account_structure,omitempty"`
+	// The email of the account Claude Code is signed in with, or, for a `claude_ai` event, the claude.ai account the page is signed in to. For a `claude_ai` event whose email domain is not the organization's, or is a consumer domain such as gmail.com, the event is kept off the person's Claude agent.
 	ClaudeAccountEmail *string `json:"claude_account_email,omitempty"`
-	// Which agent runtime sent the event: `claude_code`, `codex`, `cursor`, `cowork`, `openai_agents_python`, `openai_agents_js`, `chatgpt` or `chatgpt_workspace_agent`, or the name of a custom harness. The value is trimmed and lower-cased. A custom name must match `^[a-z0-9][a-z0-9_-]{0,63}$` and, once its `_` and `-` are removed, must not equal a built-in name, or an inference application name such as `claude-ai`, with its `_` and `-` removed (so `claude-code` and `co-work` are refused); any other value is stored as `unknown`. An admin registers a harness in Opal, under Agent Center > Setup, and an organization can register up to 100. Policy rules match a custom harness the organization registered by its name with `_` replaced by `-` (`my_harness` as `my-harness`), and an unregistered one, or any custom harness while Opal cannot read the organization's client settings, as the application `unknown`. When absent, an event carrying `cursor_version` is Cursor, one carrying `turn_id` and `model` and no `prompt_id` is Codex, and anything else is Claude Code.
+	// Which agent runtime sent the event: `claude_code`, `codex`, `cursor`, `cowork`, `openai_agents_python`, `openai_agents_js`, `chatgpt`, `chatgpt_workspace_agent` or `claude_ai` (Claude on claude.ai, reported by Opal's browser extension), or the name of a custom harness. The value is trimmed and lower-cased. A custom name must match `^[a-z0-9][a-z0-9_-]{0,63}$` and, once its `_` and `-` are removed, must not equal a built-in name, or an inference application name such as `claude-ai`, with its `_` and `-` removed (so `claude-code` and `co-work` are refused); any other value is stored as `unknown`. An admin registers a harness in Opal, under Agent Center > Setup, and an organization can register up to 100. Policy rules match a custom harness the organization registered by its name with `_` replaced by `-` (`my_harness` as `my-harness`), and an unregistered one, or any custom harness while Opal cannot read the organization's client settings, as the application `unknown`. When absent, an event carrying `cursor_version` is Cursor, one carrying `turn_id` and `model` and no `prompt_id` is Codex, and anything else is Claude Code.
 	Client *string `json:"client,omitempty"`
 	// The email of the ChatGPT account Codex is signed in with.
 	CodexAccountEmail *string `json:"codex_account_email,omitempty"`
@@ -29,6 +33,14 @@ type AgentActivityOpalReported struct {
 	ConfiguredEmail *string `json:"configured_email,omitempty"`
 	// The email of the account Cursor is signed in with, from the `user_email` of Cursor's hook input. Tried before the other emails here.
 	CursorAccountEmail *string `json:"cursor_account_email,omitempty"`
+	// # AgentActivityOpalReportedGit Object
+	// ### Description
+	// The git context of the folder a session started in, as Opal's hook kit reads it on a
+	// `SessionStart`. Opal uses it to work out what the session is for (intent-based access
+	// control): a ticket key in the branch, the worktree's name or recent commit subjects, and the
+	// repository the session works in. Every field is optional and unverified, and a ticket key is
+	// only ever used when the ticket is assigned to the person behind the session.
+	Git *AgentActivityOpalReportedGit `json:"git,omitempty"`
 	// The machine's global `git config user.email`.
 	GitEmail *string `json:"git_email,omitempty"`
 	// The machine's name. The `X-Opal-Host` header wins when it names a different machine.
@@ -42,6 +54,20 @@ func (a *AgentActivityOpalReported) GetChatgptAccountEmail() *string {
 		return nil
 	}
 	return a.ChatgptAccountEmail
+}
+
+func (a *AgentActivityOpalReported) GetChatgptAccountPlan() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ChatgptAccountPlan
+}
+
+func (a *AgentActivityOpalReported) GetChatgptAccountStructure() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ChatgptAccountStructure
 }
 
 func (a *AgentActivityOpalReported) GetClaudeAccountEmail() *string {
@@ -84,6 +110,13 @@ func (a *AgentActivityOpalReported) GetCursorAccountEmail() *string {
 		return nil
 	}
 	return a.CursorAccountEmail
+}
+
+func (a *AgentActivityOpalReported) GetGit() *AgentActivityOpalReportedGit {
+	if a == nil {
+		return nil
+	}
+	return a.Git
 }
 
 func (a *AgentActivityOpalReported) GetGitEmail() *string {
