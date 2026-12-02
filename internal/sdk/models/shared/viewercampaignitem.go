@@ -26,6 +26,19 @@ const (
 func (e ViewerCampaignItemDecision) ToPointer() *ViewerCampaignItemDecision {
 	return &e
 }
+
+// ViewerCampaignItemDecisionValues returns every known ViewerCampaignItemDecision value in schema order.
+func ViewerCampaignItemDecisionValues() []ViewerCampaignItemDecision {
+	return []ViewerCampaignItemDecision{
+		ViewerCampaignItemDecisionApproved,
+		ViewerCampaignItemDecisionRevoked,
+		ViewerCampaignItemDecisionChangeRole,
+		ViewerCampaignItemDecisionReduceExpiration,
+		ViewerCampaignItemDecisionAdminRevoked,
+		ViewerCampaignItemDecisionNoAction,
+		ViewerCampaignItemDecisionReassigned,
+	}
+}
 func (e *ViewerCampaignItemDecision) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -67,6 +80,19 @@ const (
 
 func (e PendingDecision) ToPointer() *PendingDecision {
 	return &e
+}
+
+// PendingDecisionValues returns every known PendingDecision value in schema order.
+func PendingDecisionValues() []PendingDecision {
+	return []PendingDecision{
+		PendingDecisionApproved,
+		PendingDecisionRevoked,
+		PendingDecisionChangeRole,
+		PendingDecisionReduceExpiration,
+		PendingDecisionAdminRevoked,
+		PendingDecisionNoAction,
+		PendingDecisionReassigned,
+	}
 }
 func (e *PendingDecision) UnmarshalJSON(data []byte) error {
 	var v string

@@ -25,6 +25,16 @@ const (
 func (e EffectiveAccessHopKindEnum) ToPointer() *EffectiveAccessHopKindEnum {
 	return &e
 }
+
+// EffectiveAccessHopKindEnumValues returns every known EffectiveAccessHopKindEnum value in schema order.
+func EffectiveAccessHopKindEnumValues() []EffectiveAccessHopKindEnum {
+	return []EffectiveAccessHopKindEnum{
+		EffectiveAccessHopKindEnumGrant,
+		EffectiveAccessHopKindEnumMembership,
+		EffectiveAccessHopKindEnumInheritance,
+		EffectiveAccessHopKindEnumEndSystemNested,
+	}
+}
 func (e *EffectiveAccessHopKindEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

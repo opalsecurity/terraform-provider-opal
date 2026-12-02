@@ -24,6 +24,19 @@ const (
 func (e UARReviewerAssignmentPolicyEnum) ToPointer() *UARReviewerAssignmentPolicyEnum {
 	return &e
 }
+
+// UARReviewerAssignmentPolicyEnumValues returns every known UARReviewerAssignmentPolicyEnum value in schema order.
+func UARReviewerAssignmentPolicyEnumValues() []UARReviewerAssignmentPolicyEnum {
+	return []UARReviewerAssignmentPolicyEnum{
+		UARReviewerAssignmentPolicyEnumManually,
+		UARReviewerAssignmentPolicyEnumByOwningTeamAdmin,
+		UARReviewerAssignmentPolicyEnumByOwningTeamAdminAll,
+		UARReviewerAssignmentPolicyEnumByManager,
+		UARReviewerAssignmentPolicyEnumByApprovers,
+		UARReviewerAssignmentPolicyEnumByApproversAll,
+		UARReviewerAssignmentPolicyEnumBySelf,
+	}
+}
 func (e *UARReviewerAssignmentPolicyEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

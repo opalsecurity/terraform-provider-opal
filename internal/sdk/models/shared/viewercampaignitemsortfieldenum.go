@@ -21,6 +21,16 @@ const (
 func (e ViewerCampaignItemSortFieldEnum) ToPointer() *ViewerCampaignItemSortFieldEnum {
 	return &e
 }
+
+// ViewerCampaignItemSortFieldEnumValues returns every known ViewerCampaignItemSortFieldEnum value in schema order.
+func ViewerCampaignItemSortFieldEnumValues() []ViewerCampaignItemSortFieldEnum {
+	return []ViewerCampaignItemSortFieldEnum{
+		ViewerCampaignItemSortFieldEnumPrincipalName,
+		ViewerCampaignItemSortFieldEnumEntityName,
+		ViewerCampaignItemSortFieldEnumExpiration,
+		ViewerCampaignItemSortFieldEnumLastUsed,
+	}
+}
 func (e *ViewerCampaignItemSortFieldEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

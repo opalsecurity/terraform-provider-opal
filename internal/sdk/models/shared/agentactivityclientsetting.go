@@ -20,6 +20,15 @@ const (
 func (e ConversationContent) ToPointer() *ConversationContent {
 	return &e
 }
+
+// ConversationContentValues returns every known ConversationContent value in schema order.
+func ConversationContentValues() []ConversationContent {
+	return []ConversationContent{
+		ConversationContentAlways,
+		ConversationContentNever,
+		ConversationContentPersonDecides,
+	}
+}
 func (e *ConversationContent) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +57,14 @@ const (
 
 func (e PromptSecrets) ToPointer() *PromptSecrets {
 	return &e
+}
+
+// PromptSecretsValues returns every known PromptSecrets value in schema order.
+func PromptSecretsValues() []PromptSecrets {
+	return []PromptSecrets{
+		PromptSecretsBlock,
+		PromptSecretsFlag,
+	}
 }
 func (e *PromptSecrets) UnmarshalJSON(data []byte) error {
 	var v string

@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.968.1
+// Generated from OpenAPI doc version 1.0 and generator version 2.969.4
 
 import (
 	"context"
@@ -193,9 +193,9 @@ func New(opts ...SDKOption) *OpalAPI {
 	sdk := &OpalAPI{
 		SDKVersion: "3.11.16",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.11.16 2.968.1 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 3.11.16 2.969.4 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
 			SDKVersion:        "3.11.16",
-			GenVersion:        "2.968.1",
+			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
