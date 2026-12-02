@@ -181,6 +181,15 @@ const (
 func (e EntityType) ToPointer() *EntityType {
 	return &e
 }
+
+// EntityTypeValues returns every known EntityType value in schema order.
+func EntityTypeValues() []EntityType {
+	return []EntityType{
+		EntityTypeGroup,
+		EntityTypeResource,
+		EntityTypeUser,
+	}
+}
 func (e *EntityType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -212,6 +221,15 @@ const (
 
 func (e PrincipalType) ToPointer() *PrincipalType {
 	return &e
+}
+
+// PrincipalTypeValues returns every known PrincipalType value in schema order.
+func PrincipalTypeValues() []PrincipalType {
+	return []PrincipalType{
+		PrincipalTypeGroup,
+		PrincipalTypeResource,
+		PrincipalTypeUser,
+	}
 }
 func (e *PrincipalType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -245,6 +263,15 @@ const (
 
 func (e PrincipalUserKind) ToPointer() *PrincipalUserKind {
 	return &e
+}
+
+// PrincipalUserKindValues returns every known PrincipalUserKind value in schema order.
+func PrincipalUserKindValues() []PrincipalUserKind {
+	return []PrincipalUserKind{
+		PrincipalUserKindHuman,
+		PrincipalUserKindServiceAccount,
+		PrincipalUserKindAgentic,
+	}
 }
 func (e *PrincipalUserKind) UnmarshalJSON(data []byte) error {
 	var v string

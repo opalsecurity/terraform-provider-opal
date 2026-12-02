@@ -26,6 +26,16 @@ const (
 func (e RequestStatusEnum) ToPointer() *RequestStatusEnum {
 	return &e
 }
+
+// RequestStatusEnumValues returns every known RequestStatusEnum value in schema order.
+func RequestStatusEnumValues() []RequestStatusEnum {
+	return []RequestStatusEnum{
+		RequestStatusEnumPending,
+		RequestStatusEnumApproved,
+		RequestStatusEnumDenied,
+		RequestStatusEnumCanceled,
+	}
+}
 func (e *RequestStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -2424,9 +2424,13 @@ actions:
   - target: $["components"]["schemas"]["RuleClauses"]["properties"]["unless"]
     update:
       default: null
+  # Put computed:false on the component (not only $ref siblings) so Speakeasy's
+  # TF generator may emit optional-only rule_clauses — property-level alone is
+  # ignored for this nested entity object (pristine still had Computed: true).
   - target: $["components"]["schemas"]["RuleClauses"]
     update:
       x-speakeasy-entity: RuleClauses
+      x-speakeasy-param-computed: false
   - target: $["components"]["schemas"]["RuleConjunction"]["properties"]["clauses"]
     update:
       description: >

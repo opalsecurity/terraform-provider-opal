@@ -96,10 +96,49 @@ resource "opal_access_rule" "my_accessrule" {
 <a id="nestedatt--rule_clauses"></a>
 ### Nested Schema for `rule_clauses`
 
+Required:
+
+- `when` (Attributes) (see [below for nested schema](#nestedatt--rule_clauses--when))
+
 Optional:
 
 - `unless` (Attributes) (see [below for nested schema](#nestedatt--rule_clauses--unless))
-- `when` (Attributes) Not Null (see [below for nested schema](#nestedatt--rule_clauses--when))
+
+<a id="nestedatt--rule_clauses--when"></a>
+### Nested Schema for `rule_clauses.when`
+
+Required:
+
+- `clauses` (Attributes List) May be empty for query-only rules (GET returns empty clauses). Non-empty for tag-only and hybrid rules that include a tag CNF. (see [below for nested schema](#nestedatt--rule_clauses--when--clauses))
+
+<a id="nestedatt--rule_clauses--when--clauses"></a>
+### Nested Schema for `rule_clauses.when.clauses`
+
+Optional:
+
+- `attribute_selectors` (Attributes List) (see [below for nested schema](#nestedatt--rule_clauses--when--clauses--attribute_selectors))
+- `selectors` (Attributes List) Not Null (see [below for nested schema](#nestedatt--rule_clauses--when--clauses--selectors))
+
+<a id="nestedatt--rule_clauses--when--clauses--attribute_selectors"></a>
+### Nested Schema for `rule_clauses.when.clauses.attribute_selectors`
+
+Optional:
+
+- `attribute` (String) Not Null; must be "HR_IDP_STATUS"
+- `values` (List of String) Values to match; a user matches if their attribute equals any of them. For HR_IDP_STATUS, use HrIdpStatus values, or UNSET for users with no IDP status (shown as "Inactive"). UNSET must be the last value. Not Null
+
+
+<a id="nestedatt--rule_clauses--when--clauses--selectors"></a>
+### Nested Schema for `rule_clauses.when.clauses.selectors`
+
+Optional:
+
+- `connection_id` (String) Not Null
+- `key` (String) Not Null
+- `value` (String) Not Null
+
+
+
 
 <a id="nestedatt--rule_clauses--unless"></a>
 ### Nested Schema for `rule_clauses.unless`
@@ -127,42 +166,6 @@ Optional:
 
 <a id="nestedatt--rule_clauses--unless--clauses--selectors"></a>
 ### Nested Schema for `rule_clauses.unless.clauses.selectors`
-
-Optional:
-
-- `connection_id` (String) Not Null
-- `key` (String) Not Null
-- `value` (String) Not Null
-
-
-
-
-<a id="nestedatt--rule_clauses--when"></a>
-### Nested Schema for `rule_clauses.when`
-
-Optional:
-
-- `clauses` (Attributes List) May be empty for query-only rules (GET returns empty clauses). Non-empty for tag-only and hybrid rules that include a tag CNF. Not Null (see [below for nested schema](#nestedatt--rule_clauses--when--clauses))
-
-<a id="nestedatt--rule_clauses--when--clauses"></a>
-### Nested Schema for `rule_clauses.when.clauses`
-
-Optional:
-
-- `attribute_selectors` (Attributes List) (see [below for nested schema](#nestedatt--rule_clauses--when--clauses--attribute_selectors))
-- `selectors` (Attributes List) Not Null (see [below for nested schema](#nestedatt--rule_clauses--when--clauses--selectors))
-
-<a id="nestedatt--rule_clauses--when--clauses--attribute_selectors"></a>
-### Nested Schema for `rule_clauses.when.clauses.attribute_selectors`
-
-Optional:
-
-- `attribute` (String) Not Null; must be "HR_IDP_STATUS"
-- `values` (List of String) Values to match; a user matches if their attribute equals any of them. For HR_IDP_STATUS, use HrIdpStatus values, or UNSET for users with no IDP status (shown as "Inactive"). UNSET must be the last value. Not Null
-
-
-<a id="nestedatt--rule_clauses--when--clauses--selectors"></a>
-### Nested Schema for `rule_clauses.when.clauses.selectors`
 
 Optional:
 

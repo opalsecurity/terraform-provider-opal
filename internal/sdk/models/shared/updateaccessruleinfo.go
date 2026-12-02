@@ -19,6 +19,14 @@ const (
 func (e UpdateAccessRuleInfoStatus) ToPointer() *UpdateAccessRuleInfoStatus {
 	return &e
 }
+
+// UpdateAccessRuleInfoStatusValues returns every known UpdateAccessRuleInfoStatus value in schema order.
+func UpdateAccessRuleInfoStatusValues() []UpdateAccessRuleInfoStatus {
+	return []UpdateAccessRuleInfoStatus{
+		UpdateAccessRuleInfoStatusActive,
+		UpdateAccessRuleInfoStatusPaused,
+	}
+}
 func (e *UpdateAccessRuleInfoStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -8254,6 +8254,7 @@ paths:
       x-speakeasy-entity-operation: AccessRule#create
   /access-rules/{access_rule_id}:
     get:
+      summary: Get access rule by ID
       description: Returns a list of access rule config given the group_id of the access rule.
       operationId: get_access_rule
       parameters:
@@ -20695,6 +20696,7 @@ components:
       required:
         - when
       x-speakeasy-entity: RuleClauses
+      x-speakeasy-param-computed: false
     RuleConjunction:
       properties:
         clauses:

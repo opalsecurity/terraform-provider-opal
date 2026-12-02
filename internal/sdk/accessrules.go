@@ -238,7 +238,8 @@ func (s *AccessRules) CreateAccessRule(ctx context.Context, request shared.Updat
 
 }
 
-// GetAccessRule - Returns a list of access rule config given the group_id of the access rule.
+// GetAccessRule - Get access rule by ID
+// Returns a list of access rule config given the group_id of the access rule.
 func (s *AccessRules) GetAccessRule(ctx context.Context, request operations.GetAccessRuleRequest, opts ...operations.Option) (*operations.GetAccessRuleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
