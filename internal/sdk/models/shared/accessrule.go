@@ -19,6 +19,14 @@ const (
 func (e Status) ToPointer() *Status {
 	return &e
 }
+
+// StatusValues returns every known Status value in schema order.
+func StatusValues() []Status {
+	return []Status{
+		StatusActive,
+		StatusPaused,
+	}
+}
 func (e *Status) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -50,7 +58,7 @@ type AccessRule struct {
 	ID string `json:"access_rule_id"`
 	// The name of the access rule.
 	Name string `json:"name"`
-	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set. Use `jsonencode({...})`. Provide at least one of `query` or `rule_clauses`; both AND. On the REST API, omitting a side on PUT clears it. In Terraform, do not rely on omitting an Optional+Computed attribute to clear — prior state may be retained; set only the side you want or destroy/recreate.
+	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.
 	//
 	Query       *string     `json:"query,omitempty"`
 	RuleClauses RuleClauses `json:"ruleClauses"`

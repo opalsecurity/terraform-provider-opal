@@ -7,6 +7,12 @@ package shared
 // ### Description
 // How a client should send batched agent activity for this organization.
 type AgentActivityClientSettings struct {
+	// The organization's key for hashing account addresses (base64, 32 bytes), sent while `ai_sightings` is true. The extension sends HMAC-SHA256 of an address under it as `account_hash`.
+	AccountHashKey *string `json:"account_hash_key,omitempty"`
+	// Whether the organization stores AI tool sightings from the browser extension (`/agent-activity/ai-sightings`). Absent or false, the extension sends none.
+	AiSightings *bool `json:"ai_sightings,omitempty"`
+	// The organization's catalog of AI tools (Opal's defaults with the organization's changes), sent while `ai_sightings` is true. The extension reports a page only when its host is one of these hosts or a subdomain of one.
+	AiTools []AiToolHosts `json:"ai_tools,omitempty"`
 	// The minimum gap between two sends from one machine. Send at once when the last send was at least this long ago; otherwise wait until this long after the last send, and send what arrived meanwhile as one request. Between 0 and 300.
 	BatchWaitSeconds float64 `json:"batch_wait_seconds"`
 	// How many batched requests a client may send at once before the rate applies. At least 1.
@@ -15,12 +21,39 @@ type AgentActivityClientSettings struct {
 	CacheSeconds int64 `json:"cache_seconds"`
 	// What the organization chose on the Setup tab for each client that runs the hook, keyed by client (claude_code, codex, cursor). A client that is not listed keeps the defaults.
 	Clients map[string]AgentActivityClientSetting `json:"clients"`
+	// True only when Opal runs in dev or locally, sent while `ai_sightings` is true. The extension then also sends what it captured about each page, for the team to judge what is worth keeping.
+	DevCapture *bool `json:"dev_capture,omitempty"`
 	// The largest body, in bytes, `/agent-activity` accepts for a request with more than one event. A request with one event may be up to 1 MiB.
 	MaxBytesPerRequest int64 `json:"max_bytes_per_request"`
 	// The most events one request to `/agent-activity` may carry.
 	MaxEventsPerRequest int64 `json:"max_events_per_request"`
 	// The rate of batched requests one client should stay under. Can be below 1.
 	MaxRequestsPerSecond float64 `json:"max_requests_per_second"`
+	// Whether the kit's session commands (request, wait, task, status) work. True only while the organization both judges calls against session intent and shows it; until then they answer as an unknown command. Absent means false.
+	SessionCommands *bool `json:"session_commands,omitempty"`
+	// Whether the organization judges calls against what each session is for (intent-based access control). While it does, the kit sends each Claude Code session's start, with the git context of its folder, and its end. Absent means false.
+	SessionIntent *bool `json:"session_intent,omitempty"`
+}
+
+func (a *AgentActivityClientSettings) GetAccountHashKey() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AccountHashKey
+}
+
+func (a *AgentActivityClientSettings) GetAiSightings() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.AiSightings
+}
+
+func (a *AgentActivityClientSettings) GetAiTools() []AiToolHosts {
+	if a == nil {
+		return nil
+	}
+	return a.AiTools
 }
 
 func (a *AgentActivityClientSettings) GetBatchWaitSeconds() float64 {
@@ -51,6 +84,13 @@ func (a *AgentActivityClientSettings) GetClients() map[string]AgentActivityClien
 	return a.Clients
 }
 
+func (a *AgentActivityClientSettings) GetDevCapture() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.DevCapture
+}
+
 func (a *AgentActivityClientSettings) GetMaxBytesPerRequest() int64 {
 	if a == nil {
 		return 0
@@ -70,4 +110,18 @@ func (a *AgentActivityClientSettings) GetMaxRequestsPerSecond() float64 {
 		return 0.0
 	}
 	return a.MaxRequestsPerSecond
+}
+
+func (a *AgentActivityClientSettings) GetSessionCommands() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SessionCommands
+}
+
+func (a *AgentActivityClientSettings) GetSessionIntent() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SessionIntent
 }

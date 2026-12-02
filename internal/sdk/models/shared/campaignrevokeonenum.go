@@ -20,6 +20,15 @@ const (
 func (e CampaignRevokeOnEnum) ToPointer() *CampaignRevokeOnEnum {
 	return &e
 }
+
+// CampaignRevokeOnEnumValues returns every known CampaignRevokeOnEnum value in schema order.
+func CampaignRevokeOnEnumValues() []CampaignRevokeOnEnum {
+	return []CampaignRevokeOnEnum{
+		CampaignRevokeOnEnumAction,
+		CampaignRevokeOnEnumEnd,
+		CampaignRevokeOnEnumNone,
+	}
+}
 func (e *CampaignRevokeOnEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

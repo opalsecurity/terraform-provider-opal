@@ -95,6 +95,8 @@ type AgentActivityEvent struct {
 	// What Opal's hook kit found when it looked for secrets in a prompt on the machine, before the
 	// prompt went on (`UserPromptSubmit`). Sent only for a prompt it found a secret in. The prompt's
 	// text is sent with it only when the sender collects conversation content, already masked.
+	// ChatGPT's browser extension sends it, flagged, for a prompt it let go on; a prompt it stopped
+	// is a denied `SubmitPrompt` call instead.
 	//
 	// Read only on a `UserPromptSubmit` event. The prompt's row is stored with the outcome as its
 	// decision (`FLAGGED` or `BLOCKED`) and the kinds as its reason, and the activity list shows it.
@@ -127,6 +129,10 @@ type AgentActivityEvent struct {
 	PromptID *string `json:"prompt_id,omitempty"`
 	// The agent session this event belongs to. Opaque to Opal.
 	SessionID *string `json:"session_id,omitempty"`
+	// The name the person gave the session with Claude Code's `/rename`, a string, sent with
+	// `UserPromptSubmit`. Shown as the session's name. Kept only when `prompt` would be, as
+	// described above, and cut to 200 characters. Read whatever its type, like `prompt`.
+	SessionTitle any `json:"session_title,omitempty"`
 	// On the `PostToolUse` of a call that started a subagent (Claude Code's `Agent` tool, or `Task`, its older name; a call with any other `tool_name` is ignored), the subagent's id: the `agentId` of the call's `tool_response`, which every event inside that subagent sends as `agent_id`. Opal's hook kit sends it even when it sends no conversation content: it is the one value of `tool_response` the kit keeps. When it is absent, Opal reads `tool_response.agentId` itself, which is how Claude Code's HTTP hook reports it. Stored with the call as `spawned_subagent_id`, and only when it is 1 to 128 letters, digits, dashes and underscores; any other value is ignored and never rejects the event. Read whatever its type, like `prompt`.
 	SpawnedAgentID any `json:"spawned_agent_id,omitempty"`
 	// When the client says the event occurred, in RFC 3339 (`2026-11-13T18:04:05Z`) only; any other value rejects the whole request with a 400. A time more than 30 days old or more than 5 minutes ahead is replaced with the time Opal received the event, because a client-controlled sort key is otherwise a way to pin rows to the top of every list. Defaults to receipt time when absent.
@@ -325,6 +331,13 @@ func (a *AgentActivityEvent) GetSessionID() *string {
 		return nil
 	}
 	return a.SessionID
+}
+
+func (a *AgentActivityEvent) GetSessionTitle() any {
+	if a == nil {
+		return nil
+	}
+	return a.SessionTitle
 }
 
 func (a *AgentActivityEvent) GetSpawnedAgentID() any {

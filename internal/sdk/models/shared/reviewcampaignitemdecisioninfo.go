@@ -21,6 +21,16 @@ const (
 func (e AssignmentSource) ToPointer() *AssignmentSource {
 	return &e
 }
+
+// AssignmentSourceValues returns every known AssignmentSource value in schema order.
+func AssignmentSourceValues() []AssignmentSource {
+	return []AssignmentSource{
+		AssignmentSourceManual,
+		AssignmentSourcePrincipalManager,
+		AssignmentSourceAssetAdminOwner,
+		AssignmentSourcePrincipalSelf,
+	}
+}
 func (e *AssignmentSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

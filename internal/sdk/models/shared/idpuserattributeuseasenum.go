@@ -28,6 +28,23 @@ const (
 func (e IdpUserAttributeUseAsEnum) ToPointer() *IdpUserAttributeUseAsEnum {
 	return &e
 }
+
+// IdpUserAttributeUseAsEnumValues returns every known IdpUserAttributeUseAsEnum value in schema order.
+func IdpUserAttributeUseAsEnumValues() []IdpUserAttributeUseAsEnum {
+	return []IdpUserAttributeUseAsEnum{
+		IdpUserAttributeUseAsEnumCustom,
+		IdpUserAttributeUseAsEnumEmail,
+		IdpUserAttributeUseAsEnumFirstName,
+		IdpUserAttributeUseAsEnumLastName,
+		IdpUserAttributeUseAsEnumProfileURL,
+		IdpUserAttributeUseAsEnumTitle,
+		IdpUserAttributeUseAsEnumTeam,
+		IdpUserAttributeUseAsEnumManagerEmail,
+		IdpUserAttributeUseAsEnumSecondaryEmail,
+		IdpUserAttributeUseAsEnumGithubUsername,
+		IdpUserAttributeUseAsEnumTeleportUsername,
+	}
+}
 func (e *IdpUserAttributeUseAsEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
