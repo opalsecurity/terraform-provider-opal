@@ -40,35 +40,6 @@ const (
 func (e PropagationStatusEnum) ToPointer() *PropagationStatusEnum {
 	return &e
 }
-
-// PropagationStatusEnumValues returns every known PropagationStatusEnum value in schema order.
-func PropagationStatusEnumValues() []PropagationStatusEnum {
-	return []PropagationStatusEnum{
-		PropagationStatusEnumSuccess,
-		PropagationStatusEnumErrRemoteInternalError,
-		PropagationStatusEnumErrRemoteUserNotFound,
-		PropagationStatusEnumErrRemoteUserNotLinked,
-		PropagationStatusEnumErrRemoteResourceNotFound,
-		PropagationStatusEnumErrRemoteThrottle,
-		PropagationStatusEnumErrNotAuthorizedToQueryResource,
-		PropagationStatusEnumErrRemoteProvisioningViaIdpFailed,
-		PropagationStatusEnumErrIdpEmailUpdateConflict,
-		PropagationStatusEnumErrTimeout,
-		PropagationStatusEnumErrUnknown,
-		PropagationStatusEnumErrOpalInternalError,
-		PropagationStatusEnumErrOrgReadOnly,
-		PropagationStatusEnumErrOperationUnsupported,
-		PropagationStatusEnumPending,
-		PropagationStatusEnumPendingManualPropagation,
-		PropagationStatusEnumPendingTicketCreation,
-		PropagationStatusEnumErrTicketCreationSkipped,
-		PropagationStatusEnumErrDryRunModeEnabled,
-		PropagationStatusEnumErrHrIdpProviderNotLinked,
-		PropagationStatusEnumErrRemoteUnrecoverableError,
-		PropagationStatusEnumErrRemoteTicketNotFound,
-		PropagationStatusEnumErrConnectionValidationFailed,
-	}
-}
 func (e *PropagationStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

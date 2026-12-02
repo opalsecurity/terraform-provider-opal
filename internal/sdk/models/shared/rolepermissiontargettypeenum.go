@@ -26,21 +26,6 @@ const (
 func (e RolePermissionTargetTypeEnum) ToPointer() *RolePermissionTargetTypeEnum {
 	return &e
 }
-
-// RolePermissionTargetTypeEnumValues returns every known RolePermissionTargetTypeEnum value in schema order.
-func RolePermissionTargetTypeEnumValues() []RolePermissionTargetTypeEnum {
-	return []RolePermissionTargetTypeEnum{
-		RolePermissionTargetTypeEnumResource,
-		RolePermissionTargetTypeEnumConnection,
-		RolePermissionTargetTypeEnumGroup,
-		RolePermissionTargetTypeEnumBundle,
-		RolePermissionTargetTypeEnumUser,
-		RolePermissionTargetTypeEnumAccessReview,
-		RolePermissionTargetTypeEnumOwner,
-		RolePermissionTargetTypeEnumEvent,
-		RolePermissionTargetTypeEnumPaladinAgent,
-	}
-}
 func (e *RolePermissionTargetTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -20,14 +20,6 @@ const (
 func (e AppType) ToPointer() *AppType {
 	return &e
 }
-
-// AppTypeValues returns every known AppType value in schema order.
-func AppTypeValues() []AppType {
-	return []AppType{
-		AppTypeCustom,
-		AppTypeCustomConnector,
-	}
-}
 func (e *AppType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

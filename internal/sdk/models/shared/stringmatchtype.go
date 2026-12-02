@@ -22,17 +22,6 @@ const (
 func (e StringMatchType) ToPointer() *StringMatchType {
 	return &e
 }
-
-// StringMatchTypeValues returns every known StringMatchType value in schema order.
-func StringMatchTypeValues() []StringMatchType {
-	return []StringMatchType{
-		StringMatchTypeContains,
-		StringMatchTypeEquals,
-		StringMatchTypeStartsWith,
-		StringMatchTypeEndsWith,
-		StringMatchTypeRegex,
-	}
-}
 func (e *StringMatchType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
