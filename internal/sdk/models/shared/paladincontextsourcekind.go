@@ -19,6 +19,14 @@ const (
 func (e PaladinContextSourceKind) ToPointer() *PaladinContextSourceKind {
 	return &e
 }
+
+// PaladinContextSourceKindValues returns every known PaladinContextSourceKind value in schema order.
+func PaladinContextSourceKindValues() []PaladinContextSourceKind {
+	return []PaladinContextSourceKind{
+		PaladinContextSourceKindSlackChannel,
+		PaladinContextSourceKindDocument,
+	}
+}
 func (e *PaladinContextSourceKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

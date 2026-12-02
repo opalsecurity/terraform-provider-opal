@@ -21,6 +21,14 @@ const (
 func (e CustomConnectorIdpProtocolEnum) ToPointer() *CustomConnectorIdpProtocolEnum {
 	return &e
 }
+
+// CustomConnectorIdpProtocolEnumValues returns every known CustomConnectorIdpProtocolEnum value in schema order.
+func CustomConnectorIdpProtocolEnumValues() []CustomConnectorIdpProtocolEnum {
+	return []CustomConnectorIdpProtocolEnum{
+		CustomConnectorIdpProtocolEnumOpal,
+		CustomConnectorIdpProtocolEnumScim,
+	}
+}
 func (e *CustomConnectorIdpProtocolEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

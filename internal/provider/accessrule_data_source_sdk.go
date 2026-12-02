@@ -5,6 +5,7 @@ package provider
 
 import (
 	"context"
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	tfTypes "github.com/opalsecurity/terraform-provider-opal/v3/internal/provider/types"
@@ -20,7 +21,7 @@ func (r *AccessRuleDataSourceModel) RefreshFromSharedAccessRule(ctx context.Cont
 		r.Description = types.StringValue(resp.Description)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
-		r.Query = types.StringPointerValue(resp.Query)
+		r.Query = jsontypes.NewNormalizedPointerValue(resp.Query)
 		r.RuleClauses = &tfTypes.RuleClauses{}
 		if resp.RuleClauses.Unless == nil {
 			r.RuleClauses.Unless = nil

@@ -366,6 +366,9 @@ resource "opal_resource" "my_resource" {
     supabase_project = {
       project_ref = "...my_project_ref..."
     }
+    tailscale_role = {
+      role_name = "admin"
+    }
     tailscale_ssh = {
       tag_name = "admin"
     }

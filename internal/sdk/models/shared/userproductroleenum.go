@@ -19,6 +19,14 @@ const (
 func (e UserProductRoleEnum) ToPointer() *UserProductRoleEnum {
 	return &e
 }
+
+// UserProductRoleEnumValues returns every known UserProductRoleEnum value in schema order.
+func UserProductRoleEnumValues() []UserProductRoleEnum {
+	return []UserProductRoleEnum{
+		UserProductRoleEnumMember,
+		UserProductRoleEnumAdmin,
+	}
+}
 func (e *UserProductRoleEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

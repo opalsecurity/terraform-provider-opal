@@ -19,6 +19,15 @@ const (
 func (e EntityTypes) ToPointer() *EntityTypes {
 	return &e
 }
+
+// EntityTypesValues returns every known EntityTypes value in schema order.
+func EntityTypesValues() []EntityTypes {
+	return []EntityTypes{
+		EntityTypesResource,
+		EntityTypesGroup,
+		EntityTypesUser,
+	}
+}
 func (e *EntityTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
