@@ -30,23 +30,6 @@ const (
 func (e VisibilityReasonEnum) ToPointer() *VisibilityReasonEnum {
 	return &e
 }
-
-// VisibilityReasonEnumValues returns every known VisibilityReasonEnum value in schema order.
-func VisibilityReasonEnumValues() []VisibilityReasonEnum {
-	return []VisibilityReasonEnum{
-		VisibilityReasonEnumGlobal,
-		VisibilityReasonEnumVisibilityGroup,
-		VisibilityReasonEnumOwner,
-		VisibilityReasonEnumAdmin,
-		VisibilityReasonEnumHasAccess,
-		VisibilityReasonEnumCustomRole,
-		VisibilityReasonEnumNotInVisibilityGroup,
-		VisibilityReasonEnumNotInAppVisibilityGroup,
-		VisibilityReasonEnumNotInParentVisibilityGroup,
-		VisibilityReasonEnumAssetDeleted,
-		VisibilityReasonEnumDirectoryAppHidden,
-	}
-}
 func (e *VisibilityReasonEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,14 +19,6 @@ const (
 func (e WebhookAPIKeyLocationEnum) ToPointer() *WebhookAPIKeyLocationEnum {
 	return &e
 }
-
-// WebhookAPIKeyLocationEnumValues returns every known WebhookAPIKeyLocationEnum value in schema order.
-func WebhookAPIKeyLocationEnumValues() []WebhookAPIKeyLocationEnum {
-	return []WebhookAPIKeyLocationEnum{
-		WebhookAPIKeyLocationEnumHeader,
-		WebhookAPIKeyLocationEnumQueryParam,
-	}
-}
 func (e *WebhookAPIKeyLocationEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

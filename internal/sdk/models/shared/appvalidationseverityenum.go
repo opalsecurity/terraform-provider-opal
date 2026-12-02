@@ -21,16 +21,6 @@ const (
 func (e AppValidationSeverityEnum) ToPointer() *AppValidationSeverityEnum {
 	return &e
 }
-
-// AppValidationSeverityEnumValues returns every known AppValidationSeverityEnum value in schema order.
-func AppValidationSeverityEnumValues() []AppValidationSeverityEnum {
-	return []AppValidationSeverityEnum{
-		AppValidationSeverityEnumCritical,
-		AppValidationSeverityEnumHigh,
-		AppValidationSeverityEnumMedium,
-		AppValidationSeverityEnumLow,
-	}
-}
 func (e *AppValidationSeverityEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

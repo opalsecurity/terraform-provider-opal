@@ -28,21 +28,6 @@ const (
 func (e CampaignItemReviewResultDecision) ToPointer() *CampaignItemReviewResultDecision {
 	return &e
 }
-
-// CampaignItemReviewResultDecisionValues returns every known CampaignItemReviewResultDecision value in schema order.
-func CampaignItemReviewResultDecisionValues() []CampaignItemReviewResultDecision {
-	return []CampaignItemReviewResultDecision{
-		CampaignItemReviewResultDecisionApproved,
-		CampaignItemReviewResultDecisionRevoked,
-		CampaignItemReviewResultDecisionChangeRole,
-		CampaignItemReviewResultDecisionReduceExpiration,
-		CampaignItemReviewResultDecisionAdminRevoked,
-		CampaignItemReviewResultDecisionNoAction,
-		CampaignItemReviewResultDecisionReassigned,
-		CampaignItemReviewResultDecisionAdminOverrideApproved,
-		CampaignItemReviewResultDecisionAdminOverrideRevoked,
-	}
-}
 func (e *CampaignItemReviewResultDecision) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

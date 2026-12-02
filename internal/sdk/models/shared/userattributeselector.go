@@ -17,13 +17,6 @@ const (
 func (e Attribute) ToPointer() *Attribute {
 	return &e
 }
-
-// AttributeValues returns every known Attribute value in schema order.
-func AttributeValues() []Attribute {
-	return []Attribute{
-		AttributeHrIdpStatus,
-	}
-}
 func (e *Attribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

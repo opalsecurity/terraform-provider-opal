@@ -20,15 +20,6 @@ const (
 func (e WebhookAuthTypeEnum) ToPointer() *WebhookAuthTypeEnum {
 	return &e
 }
-
-// WebhookAuthTypeEnumValues returns every known WebhookAuthTypeEnum value in schema order.
-func WebhookAuthTypeEnumValues() []WebhookAuthTypeEnum {
-	return []WebhookAuthTypeEnum{
-		WebhookAuthTypeEnumNone,
-		WebhookAuthTypeEnumAPIKey,
-		WebhookAuthTypeEnumHmac,
-	}
-}
 func (e *WebhookAuthTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

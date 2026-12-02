@@ -22,17 +22,6 @@ const (
 func (e APIAccessLevelEnum) ToPointer() *APIAccessLevelEnum {
 	return &e
 }
-
-// APIAccessLevelEnumValues returns every known APIAccessLevelEnum value in schema order.
-func APIAccessLevelEnumValues() []APIAccessLevelEnum {
-	return []APIAccessLevelEnum{
-		APIAccessLevelEnumReadOnly,
-		APIAccessLevelEnumFullAccess,
-		APIAccessLevelEnumAgentHooks,
-		APIAccessLevelEnumInferenceHook,
-		APIAccessLevelEnumAgentGateway,
-	}
-}
 func (e *APIAccessLevelEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

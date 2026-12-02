@@ -21,16 +21,6 @@ const (
 func (e NameMatchType) ToPointer() *NameMatchType {
 	return &e
 }
-
-// NameMatchTypeValues returns every known NameMatchType value in schema order.
-func NameMatchTypeValues() []NameMatchType {
-	return []NameMatchType{
-		NameMatchTypeContains,
-		NameMatchTypeEquals,
-		NameMatchTypeStartsWith,
-		NameMatchTypeEndsWith,
-	}
-}
 func (e *NameMatchType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

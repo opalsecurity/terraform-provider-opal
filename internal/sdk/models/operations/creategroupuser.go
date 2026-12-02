@@ -21,13 +21,6 @@ const (
 func (e DurationMinutes) ToPointer() *DurationMinutes {
 	return &e
 }
-
-// DurationMinutesValues returns every known DurationMinutes value in schema order.
-func DurationMinutesValues() []DurationMinutes {
-	return []DurationMinutes{
-		DurationMinutesZero,
-	}
-}
 func (e *DurationMinutes) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
