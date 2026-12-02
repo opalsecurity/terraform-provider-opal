@@ -32,8 +32,8 @@ func bytesEqualJSON(a, b []byte) bool {
 func TestPrepareAccessRuleWriteBody(t *testing.T) {
 	t.Parallel()
 
-	// GET→PUT shape: empty ruleClauses next to a TF query string must become
-	// a query-only body (omit clears tags under PUT replace).
+	// GET→PUT shape: expand the TF query string; keep the API's empty
+	// ruleClauses shell (server treats empty next to query as absent).
 	in := `{"name":"x","query":"{\"nodeFilters\":{\"entityTag\":{\"key\":\"team\"}}}","ruleClauses":{"when":{"clauses":[]}},"status":"ACTIVE"}`
 	out, changed, err := prepareAccessRuleWriteBody([]byte(in))
 	if err != nil {
@@ -50,11 +50,8 @@ func TestPrepareAccessRuleWriteBody(t *testing.T) {
 	if payload["query"][0] != '{' {
 		t.Fatalf("query should be an object, got %s", payload["query"])
 	}
-	if _, ok := payload["ruleClauses"]; ok {
-		t.Fatalf(
-			"empty ruleClauses should be stripped when query is set, got %s",
-			payload["ruleClauses"],
-		)
+	if _, ok := payload["ruleClauses"]; !ok {
+		t.Fatal("empty ruleClauses shell should be kept to match the API")
 	}
 
 	// Object query with no ruleClauses — no-op.
@@ -192,11 +189,11 @@ func TestCollapseAccessRuleQueryObjects(t *testing.T) {
 	}
 }
 
-func TestPrepareAccessRuleWriteBodyStripsEmptyClausesOnNestedQuery(t *testing.T) {
+func TestPrepareAccessRuleWriteBodyKeepsEmptyClausesOnNestedQuery(t *testing.T) {
 	t.Parallel()
 
-	// CW / UI nested query as a TF string + empty GET ruleClauses must become
-	// query-only on the wire (PUT omit clears tags).
+	// CW / UI nested query as a TF string + empty GET ruleClauses: expand query,
+	// keep the empty shell (API-aligned).
 	in := `{"name":"cw","query":"{\"nodeFilters\":{\"allOf\":[{\"entityTypes\":[\"USER\"]},{\"allOf\":[{\"entityTag\":{\"key\":\"division\",\"value\":\"Finance\"}},{\"anyOf\":[{\"entityTag\":{\"key\":\"jobLevel\",\"value\":\"M3\"}}]}]}]}}","ruleClauses":{"when":{"clauses":[]}},"status":"PAUSED"}`
 	out, changed, err := prepareAccessRuleWriteBody([]byte(in))
 	if err != nil {
@@ -212,8 +209,8 @@ func TestPrepareAccessRuleWriteBodyStripsEmptyClausesOnNestedQuery(t *testing.T)
 	if payload["query"][0] != '{' {
 		t.Fatalf("query should be object, got %s", payload["query"])
 	}
-	if _, ok := payload["ruleClauses"]; ok {
-		t.Fatalf("empty ruleClauses should be stripped, got %s", payload["ruleClauses"])
+	if _, ok := payload["ruleClauses"]; !ok {
+		t.Fatal("empty ruleClauses shell should be kept to match the API")
 	}
 	var query map[string]any
 	if err := json.Unmarshal(payload["query"], &query); err != nil {
@@ -290,8 +287,8 @@ func TestAccessRuleQueryHookRoundTrip(t *testing.T) {
 			gotQuery,
 		)
 	}
-	if _, ok := resp["ruleClauses"]; ok {
-		t.Fatalf("empty ruleClauses should be stripped on read, got %v", resp["ruleClauses"])
+	if _, ok := resp["ruleClauses"]; !ok {
+		t.Fatal("empty ruleClauses shell should be kept on read to match the API")
 	}
 }
 
@@ -344,10 +341,10 @@ func TestAccessRuleQueryHookIgnoresOtherOperations(t *testing.T) {
 	}
 }
 
-func TestNormalizeAccessRuleReadBodyStripsEmptyRuleClauses(t *testing.T) {
+func TestNormalizeAccessRuleReadBodyKeepsEmptyRuleClauses(t *testing.T) {
 	t.Parallel()
 
-	// OQ GET returns empty when.clauses; optional-only TF must not retain them.
+	// OQ GET returns empty when.clauses; keep them so TF matches the API shell.
 	in := `{"name":"x","query":{"nodeFilters":{"entityTag":{"key":"team"}}},"ruleClauses":{"when":{"clauses":[]}},"uses_opal_query":true}`
 	out, changed, err := normalizeAccessRuleReadBody([]byte(in))
 	if err != nil {
@@ -360,8 +357,8 @@ func TestNormalizeAccessRuleReadBodyStripsEmptyRuleClauses(t *testing.T) {
 	if err := json.Unmarshal(out, &payload); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if _, ok := payload["ruleClauses"]; ok {
-		t.Fatalf("empty ruleClauses should be stripped, got %v", payload["ruleClauses"])
+	if _, ok := payload["ruleClauses"]; !ok {
+		t.Fatal("empty ruleClauses shell should be kept to match the API")
 	}
 	if _, ok := payload["query"].(string); !ok {
 		t.Fatalf("query should still collapse to string, got %T", payload["query"])

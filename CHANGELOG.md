@@ -2,7 +2,8 @@
 
 ## v3.11.15
  - Actually ships the `opal_access_rule` Opal Query write path. v3.11.14 advertised `query` + the SDK expand hook, but the tag was cut from the Speakeasy regen commit (#240) a couple of minutes before the hook (#241) landed, so Terraform sent `query` as a JSON **string** and the API returned `400 Invalid request body`. Creating query-based rules via curl/API worked; Terraform did not.
- - Moves `jsontypes.Normalized`, the `query`/`rule_clauses` AtLeastOneOf check, and optional-only `rule_clauses` into `terraform_overlay.yaml` (`x-speakeasy-terraform-custom-type`, `x-speakeasy-plan-validators: AccessRuleQueryOrClauses`, and `x-speakeasy-param-computed: false` on the `RuleClauses` **component** — property-level alone was ignored for that nested `$ref`). Remaining Speakeasy gap: nil-safe `RuleClauses` refresh when the hook strips empty GET `ruleClauses` still needs a small generated-file delta.
+ - Moves `jsontypes.Normalized`, the `query`/`rule_clauses` AtLeastOneOf check, and optional-only `rule_clauses` into `terraform_overlay.yaml` (`x-speakeasy-terraform-custom-type`, `x-speakeasy-plan-validators: AccessRuleQueryOrClauses`, and `x-speakeasy-param-computed: false` on the `RuleClauses` **component** — property-level alone was ignored for that nested `$ref`).
+ - Aligns TF with the REST GET shape for OQ-only rules: keeps the API's empty `ruleClauses` shell (`when.clauses = []`) instead of stripping it to null (no Speakeasy refresh nil-guard needed). Query-only configs should include that empty shell to avoid plan drift.
  - Unblocks nightly Generate conflicts on `accessrule_resource.go` / the access-rule example that had been red since the OQ overlay landed.
 
 ## v3.11.14

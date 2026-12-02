@@ -2327,9 +2327,9 @@ actions:
   # side). Mark query / ruleClauses optional-only (x-speakeasy-param-computed:
   # false) so Terraform omit plans null and matches REST omit=clear — Optional+
   # Computed would keep prior state and silently re-send the omitted side. The
-  # access_rule_query hook expands the TF jsonencode string and strips empty GET
-  # ruleClauses so they are not re-sent; real selectors beside query are kept
-  # (hybrid AND).
+  # access_rule_query hook expands the TF jsonencode string. Empty GET
+  # ruleClauses (API-required shell for OQ-only) are kept so TF matches REST;
+  # real selectors beside query are kept (hybrid AND).
   #
   # Do NOT hand-edit generated provider files for these behaviors:
   #   - contentMediaType + terraform-custom-type → jsontypes.Normalized
