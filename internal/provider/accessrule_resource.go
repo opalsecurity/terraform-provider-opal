@@ -7,7 +7,6 @@ import (
 	"context"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
-	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -21,13 +20,13 @@ import (
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk"
 	speakeasy_listvalidators "github.com/opalsecurity/terraform-provider-opal/v3/internal/validators/listvalidators"
 	speakeasy_objectvalidators "github.com/opalsecurity/terraform-provider-opal/v3/internal/validators/objectvalidators"
+	custom_stringvalidators "github.com/opalsecurity/terraform-provider-opal/v3/internal/validators/stringvalidators"
 	speakeasy_stringvalidators "github.com/opalsecurity/terraform-provider-opal/v3/internal/validators/stringvalidators"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
 var _ resource.Resource = &AccessRuleResource{}
 var _ resource.ResourceWithImportState = &AccessRuleResource{}
-var _ resource.ResourceWithConfigValidators = &AccessRuleResource{}
 
 func NewAccessRuleResource() resource.Resource {
 	return &AccessRuleResource{}
@@ -81,7 +80,10 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Optional:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + `. At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) to keep it.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + ` (or another JSON string). At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` in config will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) if you intend to keep the query.`,
+				Validators: []validator.String{
+					custom_stringvalidators.AccessRuleQueryOrClauses(),
+				},
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Optional: true,
@@ -289,15 +291,6 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 				Description: `True when the access rule stores an Opal Query (including hybrids). ` + "`" + `query` + "`" + ` is set when the REST dialect can express that filter; it is omitted for filters the API cannot express (e.g. risk, identity detection, agent fields). Rely on this flag, not only on whether ` + "`" + `query` + "`" + ` is present.`,
 			},
 		},
-	}
-}
-
-func (r *AccessRuleResource) ConfigValidators(_ context.Context) []resource.ConfigValidator {
-	return []resource.ConfigValidator{
-		resourcevalidator.AtLeastOneOf(
-			path.MatchRoot("query"),
-			path.MatchRoot("rule_clauses"),
-		),
 	}
 }
 

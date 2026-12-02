@@ -8,11 +8,17 @@ import (
 	"fmt"
 )
 
-// CampaignItemTargetTypeEnum - Type of access edge the campaign item reviews.
+// CampaignItemTargetTypeEnum - Type of access the campaign item reviews. ROLE_ASSIGNMENT is one direct
+// grant. EFFECTIVE_ACCESS is a principal's effective access to an entity at
+// one access level as of the campaign's snapshot, with every path that
+// grants it; see `effective_access`. EFFECTIVE_ACCESS is not generally
+// available yet. Clients with an exhaustive switch on this enum should
+// treat unknown values as a new target type.
 type CampaignItemTargetTypeEnum string
 
 const (
-	CampaignItemTargetTypeEnumRoleAssignment CampaignItemTargetTypeEnum = "ROLE_ASSIGNMENT"
+	CampaignItemTargetTypeEnumRoleAssignment  CampaignItemTargetTypeEnum = "ROLE_ASSIGNMENT"
+	CampaignItemTargetTypeEnumEffectiveAccess CampaignItemTargetTypeEnum = "EFFECTIVE_ACCESS"
 )
 
 func (e CampaignItemTargetTypeEnum) ToPointer() *CampaignItemTargetTypeEnum {
@@ -25,6 +31,8 @@ func (e *CampaignItemTargetTypeEnum) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "ROLE_ASSIGNMENT":
+		fallthrough
+	case "EFFECTIVE_ACCESS":
 		*e = CampaignItemTargetTypeEnum(v)
 		return nil
 	default:

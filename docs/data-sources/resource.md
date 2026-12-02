@@ -184,6 +184,7 @@ Read-Only:
 - `snowflake_table` (Attributes) Remote info for Snowflake table. (see [below for nested schema](#nestedatt--remote_info--snowflake_table))
 - `supabase_organization` (Attributes) Remote info for Supabase Organization. (see [below for nested schema](#nestedatt--remote_info--supabase_organization))
 - `supabase_project` (Attributes) Remote info for Supabase Project. (see [below for nested schema](#nestedatt--remote_info--supabase_project))
+- `tailscale_role` (Attributes) Remote info for Tailscale user role. (see [below for nested schema](#nestedatt--remote_info--tailscale_role))
 - `tailscale_ssh` (Attributes) Remote info for Tailscale SSH tag. (see [below for nested schema](#nestedatt--remote_info--tailscale_ssh))
 - `teleport_role` (Attributes) Remote info for Teleport role. (see [below for nested schema](#nestedatt--remote_info--teleport_role))
 - `tray_organization` (Attributes) Remote info for Tray Organization. (see [below for nested schema](#nestedatt--remote_info--tray_organization))
@@ -1074,6 +1075,14 @@ Read-Only:
 Read-Only:
 
 - `project_ref` (String) The project ref of the Supabase Project.
+
+
+<a id="nestedatt--remote_info--tailscale_role"></a>
+### Nested Schema for `remote_info.tailscale_role`
+
+Read-Only:
+
+- `role_name` (String) The name of the Tailscale user role.
 
 
 <a id="nestedatt--remote_info--tailscale_ssh"></a>

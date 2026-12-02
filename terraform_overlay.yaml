@@ -2330,13 +2330,24 @@ actions:
   # access_rule_query hook expands the TF jsonencode string and strips empty GET
   # ruleClauses so they are not re-sent; real selectors beside query are kept
   # (hybrid AND).
+  #
+  # Do NOT hand-edit generated provider files for these behaviors:
+  #   - contentMediaType + terraform-custom-type → jsontypes.Normalized
+  #   - x-speakeasy-plan-validators → AtLeastOneOf(query, rule_clauses)
+  #   - descriptions / examples → this overlay only
   - target: $["components"]["schemas"]["AccessRule"]["properties"]["query"]
     update:
       type: string
+      contentMediaType: application/json
       # Concrete example so Speakeasy does not invent "...my_query..." (invalid JSON).
       example: '{"nodeFilters":{"entityTag":{"key":"team","value":"eng"}}}'
       x-speakeasy-param-computed: false
       x-speakeasy-param-optional: true
+      x-speakeasy-terraform-custom-type:
+        imports:
+          - github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes
+        schemaType: "jsontypes.NormalizedType{}"
+        valueType: jsontypes.Normalized
       description: >
         JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set,
         when the REST dialect can express the filter. Omitted when the rule has
@@ -2346,9 +2357,19 @@ actions:
   - target: $["components"]["schemas"]["UpdateAccessRuleInfo"]["properties"]["query"]
     update:
       type: string
+      contentMediaType: application/json
       example: '{"nodeFilters":{"entityTag":{"key":"team","value":"eng"}}}'
       x-speakeasy-param-computed: false
       x-speakeasy-param-optional: true
+      x-speakeasy-terraform-custom-type:
+        imports:
+          - github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes
+        schemaType: "jsontypes.NormalizedType{}"
+        valueType: jsontypes.Normalized
+      # Resource-level AtLeastOneOf via attribute plan validator (hybrids allowed;
+      # do not use x-speakeasy-xor-with). Bootstraps
+      # internal/validators/stringvalidators/access_rule_query_or_clauses.go.
+      x-speakeasy-plan-validators: AccessRuleQueryOrClauses
       description: >
         JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})`
         (or another JSON string). At least one of `query` or `rule_clauses` is

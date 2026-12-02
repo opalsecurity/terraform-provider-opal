@@ -21,11 +21,7 @@ func (r *AccessRuleResourceModel) RefreshFromSharedAccessRule(ctx context.Contex
 		r.Description = types.StringValue(resp.Description)
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
-		if resp.Query != nil {
-			r.Query = jsontypes.NewNormalizedValue(*resp.Query)
-		} else {
-			r.Query = jsontypes.NewNormalizedNull()
-		}
+		r.Query = jsontypes.NewNormalizedPointerValue(resp.Query)
 		if resp.RuleClauses == nil {
 			r.RuleClauses = nil
 		} else {

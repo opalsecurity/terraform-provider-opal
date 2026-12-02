@@ -138,6 +138,7 @@ const (
 	ResourceTypeEnumBoxFolder                         ResourceTypeEnum = "BOX_FOLDER"
 	ResourceTypeEnumSlackWorkspace                    ResourceTypeEnum = "SLACK_WORKSPACE"
 	ResourceTypeEnumSlackOrganization                 ResourceTypeEnum = "SLACK_ORGANIZATION"
+	ResourceTypeEnumTailscaleRole                     ResourceTypeEnum = "TAILSCALE_ROLE"
 	ResourceTypeEnumAsanaWorkspace                    ResourceTypeEnum = "ASANA_WORKSPACE"
 	ResourceTypeEnumAsanaWorkspaceGuest               ResourceTypeEnum = "ASANA_WORKSPACE_GUEST"
 	ResourceTypeEnumAzureDevopsProject                ResourceTypeEnum = "AZURE_DEVOPS_PROJECT"
@@ -419,6 +420,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "SLACK_WORKSPACE":
 		fallthrough
 	case "SLACK_ORGANIZATION":
+		fallthrough
+	case "TAILSCALE_ROLE":
 		fallthrough
 	case "ASANA_WORKSPACE":
 		fallthrough
