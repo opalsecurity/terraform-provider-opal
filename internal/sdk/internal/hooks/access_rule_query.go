@@ -21,10 +21,11 @@ import (
 // Write semantics match REST: at least one of ruleClauses / query; both AND.
 // REST PUT omits a side to clear it; query / rule_clauses are optional-only in
 // TF so omit plans null and matches that. Empty GET ruleClauses
-// ({"when":{"clauses":[]}}) are left alone — the API always returns that shell
-// for OQ-only rules (required field; never null) and treats an empty shell next
-// to query as absent on PUT. Drops an explicit null query. Real tag selectors
-// next to a TF query string are kept (hybrid AND).
+// ({"when":{"clauses":[]}}) are left alone — the API returns that shell for
+// OQ-only rules and treats an empty shell next to query as absent on PUT.
+// Refresh still nil-guards RuleClauses because the SDK field is a nullable
+// pointer. Drops an explicit null query. Real tag selectors next to a TF query
+// string are kept (hybrid AND).
 type accessRuleQueryHook struct{}
 
 var (

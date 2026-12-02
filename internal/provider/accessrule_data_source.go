@@ -71,9 +71,10 @@ func (r *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Computed:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. For query-only rules, also expect ` + "`" + `rule_clauses = { when = { clauses = [] } }` + "`" + ` — the API's required empty shell on refresh; an empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API.`,
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
+				Description: `Tag/attribute CNF for the access rule. Query-only rules return the API's empty shell ` + "`" + `{ when = { clauses = [] } }` + "`" + `; an empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API.`,
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
 					"unless": schema.SingleNestedAttribute{

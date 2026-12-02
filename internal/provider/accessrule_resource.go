@@ -80,13 +80,14 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Optional:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + ` (or another JSON string). At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` in config will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) if you intend to keep the query.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + ` (or another JSON string). At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). For query-only rules, also set ` + "`" + `rule_clauses = { when = { clauses = [] } }` + "`" + ` so plan matches the API's required empty shell on refresh; omitting ` + "`" + `rule_clauses` + "`" + ` causes perpetual plan drift (an empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` in config will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) if you intend to keep the query.`,
 				Validators: []validator.String{
 					custom_stringvalidators.AccessRuleQueryOrClauses(),
 				},
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
-				Optional: true,
+				Optional:    true,
+				Description: `Tag/attribute CNF for the access rule. For query-only rules set ` + "`" + `rule_clauses = { when = { clauses = [] } }` + "`" + ` so Terraform matches the API's required empty shell on GET and avoids perpetual plan drift; an empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API. Omitting this block on PUT clears tag selectors.`,
 				Attributes: map[string]schema.Attribute{
 					"unless": schema.SingleNestedAttribute{
 						Computed: true,
