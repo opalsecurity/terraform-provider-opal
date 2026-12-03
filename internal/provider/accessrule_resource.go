@@ -15,6 +15,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
+	custom_objectplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/objectplanmodifier"
 	speakeasy_stringplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/opalsecurity/terraform-provider-opal/v3/internal/provider/types"
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk"
@@ -40,14 +41,14 @@ type AccessRuleResource struct {
 
 // AccessRuleResourceModel describes the resource data model.
 type AccessRuleResourceModel struct {
-	AdminOwnerID  types.String         `tfsdk:"admin_owner_id"`
-	Description   types.String         `tfsdk:"description"`
-	ID            types.String         `tfsdk:"id"`
-	Name          types.String         `tfsdk:"name"`
-	Query         jsontypes.Normalized `tfsdk:"query"`
-	RuleClauses   *tfTypes.RuleClauses `tfsdk:"rule_clauses"`
-	Status        types.String         `tfsdk:"status"`
-	UsesOpalQuery types.Bool           `tfsdk:"uses_opal_query"`
+	AdminOwnerID  types.String                             `tfsdk:"admin_owner_id"`
+	Description   types.String                             `tfsdk:"description"`
+	ID            types.String                             `tfsdk:"id"`
+	Name          types.String                             `tfsdk:"name"`
+	Query         jsontypes.Normalized                     `tfsdk:"query"`
+	RuleClauses   *tfTypes.UpdateAccessRuleInfoRuleClauses `tfsdk:"rule_clauses"`
+	Status        types.String                             `tfsdk:"status"`
+	UsesOpalQuery types.Bool                               `tfsdk:"uses_opal_query"`
 }
 
 func (r *AccessRuleResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -88,6 +89,9 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"rule_clauses": schema.SingleNestedAttribute{
 				Computed: true,
 				Optional: true,
+				PlanModifiers: []planmodifier.Object{
+					custom_objectplanmodifier.KeepEmptyAccessRuleClauses(),
+				},
 				Attributes: map[string]schema.Attribute{
 					"unless": schema.SingleNestedAttribute{
 						Computed: true,
@@ -276,6 +280,7 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 						},
 					},
 				},
+				Description: `Tag/attribute CNF for the access rule. Omitting this block on PUT clears tag selectors. For query-only rules, omitting it in config does not perpetual-drift: plan keeps the API's empty GET shell when ` + "`" + `query` + "`" + ` is set. An empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API.`,
 			},
 			"status": schema.StringAttribute{
 				Required:    true,

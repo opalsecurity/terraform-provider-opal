@@ -23,7 +23,7 @@ func (r *AccessRuleResourceModel) RefreshFromSharedAccessRule(ctx context.Contex
 		r.Name = types.StringValue(resp.Name)
 		r.Query = jsontypes.NewNormalizedPointerValue(resp.Query)
 		if r.RuleClauses == nil {
-			r.RuleClauses = &tfTypes.RuleClauses{}
+			r.RuleClauses = &tfTypes.UpdateAccessRuleInfoRuleClauses{}
 		}
 		if resp.RuleClauses.Unless == nil {
 			r.RuleClauses.Unless = nil
@@ -167,7 +167,7 @@ func (r *AccessRuleResourceModel) ToSharedUpdateAccessRuleInfo(ctx context.Conte
 	} else {
 		query = nil
 	}
-	var ruleClauses *shared.RuleClauses
+	var ruleClauses *shared.UpdateAccessRuleInfoRuleClauses
 	if r.RuleClauses != nil {
 		var unless *shared.RuleConjunction
 		if r.RuleClauses.Unless != nil {
@@ -250,7 +250,7 @@ func (r *AccessRuleResourceModel) ToSharedUpdateAccessRuleInfo(ctx context.Conte
 		when := shared.RuleConjunction{
 			Clauses: clauses1,
 		}
-		ruleClauses = &shared.RuleClauses{
+		ruleClauses = &shared.UpdateAccessRuleInfoRuleClauses{
 			Unless: unless,
 			When:   when,
 		}

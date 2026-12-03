@@ -22,7 +22,7 @@ func (r *AccessRuleDataSourceModel) RefreshFromSharedAccessRule(ctx context.Cont
 		r.ID = types.StringValue(resp.ID)
 		r.Name = types.StringValue(resp.Name)
 		r.Query = jsontypes.NewNormalizedPointerValue(resp.Query)
-		r.RuleClauses = &tfTypes.RuleClauses{}
+		r.RuleClauses = &tfTypes.UpdateAccessRuleInfoRuleClauses{}
 		if resp.RuleClauses.Unless == nil {
 			r.RuleClauses.Unless = nil
 		} else {

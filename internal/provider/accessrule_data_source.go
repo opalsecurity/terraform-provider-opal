@@ -31,14 +31,14 @@ type AccessRuleDataSource struct {
 
 // AccessRuleDataSourceModel describes the data model.
 type AccessRuleDataSourceModel struct {
-	AdminOwnerID  types.String         `tfsdk:"admin_owner_id"`
-	Description   types.String         `tfsdk:"description"`
-	ID            types.String         `tfsdk:"id"`
-	Name          types.String         `tfsdk:"name"`
-	Query         jsontypes.Normalized `tfsdk:"query"`
-	RuleClauses   *tfTypes.RuleClauses `tfsdk:"rule_clauses"`
-	Status        types.String         `tfsdk:"status"`
-	UsesOpalQuery types.Bool           `tfsdk:"uses_opal_query"`
+	AdminOwnerID  types.String                             `tfsdk:"admin_owner_id"`
+	Description   types.String                             `tfsdk:"description"`
+	ID            types.String                             `tfsdk:"id"`
+	Name          types.String                             `tfsdk:"name"`
+	Query         jsontypes.Normalized                     `tfsdk:"query"`
+	RuleClauses   *tfTypes.UpdateAccessRuleInfoRuleClauses `tfsdk:"rule_clauses"`
+	Status        types.String                             `tfsdk:"status"`
+	UsesOpalQuery types.Bool                               `tfsdk:"uses_opal_query"`
 }
 
 // Metadata returns the data source type name.
