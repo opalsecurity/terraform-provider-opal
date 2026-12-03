@@ -71,7 +71,7 @@ func (r *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Computed:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. For query-only rules, also set ` + "`" + `rule_clauses = { when = { clauses = [] } }` + "`" + ` so Terraform matches the API's required empty shell on refresh; omitting ` + "`" + `rule_clauses` + "`" + ` causes perpetual plan drift. An empty shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API.`,
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Computed: true,

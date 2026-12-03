@@ -58,7 +58,7 @@ type AccessRule struct {
 	ID string `json:"access_rule_id"`
 	// The name of the access rule.
 	Name string `json:"name"`
-	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.
+	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. For query-only rules, also set `rule_clauses = { when = { clauses = [] } }` so Terraform matches the API's required empty shell on refresh; omitting `rule_clauses` causes perpetual plan drift. An empty shell next to `query` is treated as absent by the API.
 	//
 	Query       *string     `json:"query,omitempty"`
 	RuleClauses RuleClauses `json:"ruleClauses"`
