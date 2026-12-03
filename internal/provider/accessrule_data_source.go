@@ -71,7 +71,7 @@ func (r *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Computed:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. Query-only rules also return an empty ` + "`" + `rule_clauses` + "`" + ` shell on refresh; omitting that block in config is fine (plan keeps the shell when ` + "`" + `query` + "`" + ` is set).`,
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Computed: true,

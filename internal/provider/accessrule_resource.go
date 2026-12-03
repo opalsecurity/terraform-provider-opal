@@ -15,6 +15,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
+	custom_objectplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/objectplanmodifier"
 	speakeasy_stringplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/opalsecurity/terraform-provider-opal/v3/internal/provider/types"
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk"
@@ -80,13 +81,16 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"query": schema.StringAttribute{
 				CustomType:  jsontypes.NormalizedType{},
 				Optional:    true,
-				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + ` (or another JSON string). At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` in config will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) if you intend to keep the query.`,
+				Description: `JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer ` + "`" + `jsonencode({...})` + "`" + ` (or another JSON string). At least one of ` + "`" + `query` + "`" + ` or ` + "`" + `rule_clauses` + "`" + ` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). An empty ` + "`" + `rule_clauses` + "`" + ` shell next to ` + "`" + `query` + "`" + ` is treated as absent by the API; omitting ` + "`" + `rule_clauses` + "`" + ` in a query-only config does not drift (plan keeps the GET shell). Existing rules with a UI-authored query that omit ` + "`" + `query` + "`" + ` in config will plan a clear on first apply after upgrade — add ` + "`" + `query = jsonencode(...)` + "`" + ` (or re-import) if you intend to keep the query.`,
 				Validators: []validator.String{
 					custom_stringvalidators.AccessRuleQueryOrClauses(),
 				},
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
 				Optional: true,
+				PlanModifiers: []planmodifier.Object{
+					custom_objectplanmodifier.KeepEmptyAccessRuleClauses(),
+				},
 				Attributes: map[string]schema.Attribute{
 					"unless": schema.SingleNestedAttribute{
 						Computed: true,
