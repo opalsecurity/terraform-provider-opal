@@ -32,7 +32,6 @@ data "opal_access_rule" "my_accessrule" {
 - `name` (String) The name of the access rule.
 - `query` (String) JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. For query-only rules, also expect `rule_clauses = { when = { clauses = [] } }` — the API's required empty shell on refresh; an empty shell next to `query` is treated as absent by the API.
 - `rule_clauses` (Attributes) Tag/attribute CNF for the access rule. Query-only rules return the API's empty shell `{ when = { clauses = [] } }`; an empty shell next to `query` is treated as absent by the API. (see [below for nested schema](#nestedatt--rule_clauses))
-
 - `status` (String) The status of the access rule.
 - `uses_opal_query` (Boolean) True when the access rule stores an Opal Query (including hybrids). `query` is set when the REST dialect can express that filter; it is omitted for filters the API cannot express (e.g. risk, identity detection, agent fields). Rely on this flag, not only on whether `query` is present.
 
