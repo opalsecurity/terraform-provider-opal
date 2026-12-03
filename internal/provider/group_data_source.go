@@ -32,6 +32,7 @@ type GroupDataSource struct {
 type GroupDataSourceModel struct {
 	AdminOwnerID                types.String                                 `tfsdk:"admin_owner_id"`
 	AppID                       types.String                                 `tfsdk:"app_id"`
+	BreakGlassUserIds           []types.String                               `tfsdk:"break_glass_user_ids"`
 	ConfigurationTemplateID     types.String                                 `tfsdk:"configuration_template_id"`
 	CustomAttributes            []tfTypes.CustomAttribute                    `tfsdk:"custom_attributes"`
 	CustomRequestNotification   types.String                                 `tfsdk:"custom_request_notification"`
@@ -79,6 +80,11 @@ func (r *GroupDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 			"app_id": schema.StringAttribute{
 				Computed:    true,
 				Description: `The ID of the group's app.`,
+			},
+			"break_glass_user_ids": schema.SetAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
+				Description: `Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.`,
 			},
 			"configuration_template_id": schema.StringAttribute{
 				Computed:    true,
@@ -1174,6 +1180,37 @@ func (r *GroupDataSource) Read(ctx context.Context, req datasource.ReadRequest, 
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetGroupVisibilityResponseBody(ctx, res3.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request4, request4Diags := data.ToOperationsGetGroupBreakGlassUsersRequest(ctx)
+	resp.Diagnostics.Append(request4Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res4, err := r.client.Groups.GetBreakGlassUsers(ctx, *request4)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res4 != nil && res4.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res4.RawResponse))
+		}
+		return
+	}
+	if res4 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res4))
+		return
+	}
+	if res4.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res4.StatusCode), debugResponse(res4.RawResponse))
+		return
+	}
+	if !(res4.BreakGlassUserIDList != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res4.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedBreakGlassUserIDList(ctx, res4.BreakGlassUserIDList)...)
 
 	if resp.Diagnostics.HasError() {
 		return
