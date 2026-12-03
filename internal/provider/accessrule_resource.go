@@ -15,7 +15,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
-	custom_objectplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/objectplanmodifier"
 	speakeasy_stringplanmodifier "github.com/opalsecurity/terraform-provider-opal/v3/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/opalsecurity/terraform-provider-opal/v3/internal/provider/types"
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk"
@@ -87,10 +86,8 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 				},
 			},
 			"rule_clauses": schema.SingleNestedAttribute{
+				Computed: true,
 				Optional: true,
-				PlanModifiers: []planmodifier.Object{
-					custom_objectplanmodifier.KeepEmptyAccessRuleClauses(),
-				},
 				Attributes: map[string]schema.Attribute{
 					"unless": schema.SingleNestedAttribute{
 						Computed: true,
@@ -184,10 +181,12 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 						},
 					},
 					"when": schema.SingleNestedAttribute{
-						Required: true,
+						Computed: true,
+						Optional: true,
 						Attributes: map[string]schema.Attribute{
 							"clauses": schema.ListNestedAttribute{
-								Required: true,
+								Computed: true,
+								Optional: true,
 								NestedObject: schema.NestedAttributeObject{
 									Validators: []validator.Object{
 										speakeasy_objectvalidators.NotNull(),
@@ -265,8 +264,15 @@ func (r *AccessRuleResource) Schema(ctx context.Context, req resource.SchemaRequ
 										},
 									},
 								},
-								Description: `May be empty for query-only rules (GET returns empty clauses). Non-empty for tag-only and hybrid rules that include a tag CNF.`,
+								Description: `May be empty for query-only rules (GET returns empty clauses). Non-empty for tag-only and hybrid rules that include a tag CNF. Not Null`,
+								Validators: []validator.List{
+									speakeasy_listvalidators.NotNull(),
+								},
 							},
+						},
+						Description: `Not Null`,
+						Validators: []validator.Object{
+							speakeasy_objectvalidators.NotNull(),
 						},
 					},
 				},
