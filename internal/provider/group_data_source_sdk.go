@@ -92,6 +92,19 @@ func (r *GroupDataSourceModel) RefreshFromOperationsGetGroupVisibilityResponseBo
 	return diags
 }
 
+func (r *GroupDataSourceModel) RefreshFromSharedBreakGlassUserIDList(ctx context.Context, resp *shared.BreakGlassUserIDList) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		r.BreakGlassUserIds = make([]types.String, 0, len(resp.BreakGlassUserIds))
+		for _, v := range resp.BreakGlassUserIds {
+			r.BreakGlassUserIds = append(r.BreakGlassUserIds, types.StringValue(v))
+		}
+	}
+
+	return diags
+}
+
 func (r *GroupDataSourceModel) RefreshFromSharedGroup(ctx context.Context, resp *shared.Group) diag.Diagnostics {
 	var diags diag.Diagnostics
 
@@ -589,6 +602,19 @@ func (r *GroupDataSourceModel) RefreshFromSharedGroup(ctx context.Context, resp 
 	}
 
 	return diags
+}
+
+func (r *GroupDataSourceModel) ToOperationsGetGroupBreakGlassUsersRequest(ctx context.Context) (*operations.GetGroupBreakGlassUsersRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.GetGroupBreakGlassUsersRequest{
+		ID: id,
+	}
+
+	return &out, diags
 }
 
 func (r *GroupDataSourceModel) ToOperationsGetGroupMessageChannelsRequest(ctx context.Context) (*operations.GetGroupMessageChannelsRequest, diag.Diagnostics) {
