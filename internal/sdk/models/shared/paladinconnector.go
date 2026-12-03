@@ -25,6 +25,24 @@ func (e PaladinConnector) ToPointer() *PaladinConnector {
 	return &e
 }
 
+// PaladinConnectorValues returns every known PaladinConnector value in schema order.
+func PaladinConnectorValues() []PaladinConnector {
+	return []PaladinConnector{
+		PaladinConnectorNotion,
+		PaladinConnectorJira,
+		PaladinConnectorLinear,
+		PaladinConnectorServiceNow,
+		PaladinConnectorNotionTickets,
+		PaladinConnectorFreshService,
+		PaladinConnectorShortcut,
+		PaladinConnectorSlack,
+		PaladinConnectorPagerDuty,
+		PaladinConnectorConfluence,
+		PaladinConnectorFleetDm,
+		PaladinConnectorFreshServiceKnowledge,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PaladinConnector) IsExact() bool {
 	if e != nil {

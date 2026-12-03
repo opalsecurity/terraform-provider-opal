@@ -18,6 +18,13 @@ const (
 func (e EventStreamConnectionTypeEnum) ToPointer() *EventStreamConnectionTypeEnum {
 	return &e
 }
+
+// EventStreamConnectionTypeEnumValues returns every known EventStreamConnectionTypeEnum value in schema order.
+func EventStreamConnectionTypeEnumValues() []EventStreamConnectionTypeEnum {
+	return []EventStreamConnectionTypeEnum{
+		EventStreamConnectionTypeEnumWebhook,
+	}
+}
 func (e *EventStreamConnectionTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

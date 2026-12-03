@@ -1721,6 +1721,19 @@ func (s *SupabaseProject) GetProjectRef() string {
 	return s.ProjectRef
 }
 
+// TailscaleRole - Remote info for Tailscale user role.
+type TailscaleRole struct {
+	// The name of the Tailscale user role.
+	RoleName string `json:"role_name"`
+}
+
+func (t *TailscaleRole) GetRoleName() string {
+	if t == nil {
+		return ""
+	}
+	return t.RoleName
+}
+
 // TailscaleSSH - Remote info for Tailscale SSH tag.
 type TailscaleSSH struct {
 	// The name of the tag.
@@ -2089,6 +2102,8 @@ type ResourceRemoteInfo struct {
 	SupabaseOrganization *SupabaseOrganization `json:"supabase_organization,omitempty"`
 	// Remote info for Supabase Project.
 	SupabaseProject *SupabaseProject `json:"supabase_project,omitempty"`
+	// Remote info for Tailscale user role.
+	TailscaleRole *TailscaleRole `json:"tailscale_role,omitempty"`
 	// Remote info for Tailscale SSH tag.
 	TailscaleSSH *TailscaleSSH `json:"tailscale_ssh,omitempty"`
 	// Remote info for Teleport role.
@@ -2848,6 +2863,13 @@ func (r *ResourceRemoteInfo) GetSupabaseProject() *SupabaseProject {
 		return nil
 	}
 	return r.SupabaseProject
+}
+
+func (r *ResourceRemoteInfo) GetTailscaleRole() *TailscaleRole {
+	if r == nil {
+		return nil
+	}
+	return r.TailscaleRole
 }
 
 func (r *ResourceRemoteInfo) GetTailscaleSSH() *TailscaleSSH {

@@ -28,6 +28,22 @@ const (
 func (e RequestabilityReasonEnum) ToPointer() *RequestabilityReasonEnum {
 	return &e
 }
+
+// RequestabilityReasonEnumValues returns every known RequestabilityReasonEnum value in schema order.
+func RequestabilityReasonEnumValues() []RequestabilityReasonEnum {
+	return []RequestabilityReasonEnum{
+		RequestabilityReasonEnumAssetDeleted,
+		RequestabilityReasonEnumRequesterCannotRequestForUser,
+		RequestabilityReasonEnumUnsupportedAssetType,
+		RequestabilityReasonEnumLinkedGroupNotRequestable,
+		RequestabilityReasonEnumConditionScriptFailed,
+		RequestabilityReasonEnumRequestsDisabled,
+		RequestabilityReasonEnumNoRequestableAccessLevel,
+		RequestabilityReasonEnumNoRequestableItems,
+		RequestabilityReasonEnumNotFound,
+		RequestabilityReasonEnumRequestable,
+	}
+}
 func (e *RequestabilityReasonEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

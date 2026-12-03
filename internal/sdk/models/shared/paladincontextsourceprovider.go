@@ -17,6 +17,16 @@ func (e PaladinContextSourceProvider) ToPointer() *PaladinContextSourceProvider 
 	return &e
 }
 
+// PaladinContextSourceProviderValues returns every known PaladinContextSourceProvider value in schema order.
+func PaladinContextSourceProviderValues() []PaladinContextSourceProvider {
+	return []PaladinContextSourceProvider{
+		PaladinContextSourceProviderSlack,
+		PaladinContextSourceProviderNotion,
+		PaladinContextSourceProviderConfluence,
+		PaladinContextSourceProviderFreshService,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PaladinContextSourceProvider) IsExact() bool {
 	if e != nil {
