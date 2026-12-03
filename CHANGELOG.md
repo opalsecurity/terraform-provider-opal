@@ -2,8 +2,9 @@
 
 ## v3.11.15
  - Actually ships the `opal_access_rule` Opal Query write path. v3.11.14 advertised `query` + the SDK expand hook, but the tag was cut from the Speakeasy regen commit (#240) a couple of minutes before the hook (#241) landed, so Terraform sent `query` as a JSON **string** and the API returned `400 Invalid request body`. Creating query-based rules via curl/API worked; Terraform did not.
- - Moves `jsontypes.Normalized`, the `query`/`rule_clauses` AtLeastOneOf check, and optional-only `rule_clauses` into `terraform_overlay.yaml` (`x-speakeasy-terraform-custom-type`, `x-speakeasy-plan-validators: AccessRuleQueryOrClauses`, and `x-speakeasy-param-computed: false` on the `RuleClauses` **component** — property-level alone was ignored for that nested `$ref`).
- - Aligns TF with the REST GET shape for OQ-only rules: keeps the API's empty `ruleClauses` shell (`when.clauses = []`) instead of stripping it to null (no Speakeasy refresh nil-guard — API always returns the shell). Query-only configs must include that empty shell (`rule_clauses = { when = { clauses = [] } }`) to avoid perpetual plan drift — documented on `query` / `rule_clauses` and in the resource example.
+ - Moves `jsontypes.Normalized` and the `query`/`rule_clauses` AtLeastOneOf check into `terraform_overlay.yaml` (`x-speakeasy-terraform-custom-type`, `x-speakeasy-plan-validators: AccessRuleQueryOrClauses`). `query` stays optional-only (omit≡clear).
+ - Aligns TF with the REST GET shape for OQ-only rules: keeps the API's empty `ruleClauses` shell (`when.clauses = []`) instead of stripping it to null (no Speakeasy refresh nil-guard — API always returns the shell). `rule_clauses` is Optional+Computed with owned `KeepEmptyAccessRuleClauses` (via `x-speakeasy-plan-modifiers`): omit with `query` set keeps the empty GET shell (no perpetual drift); omit otherwise plans null so real tag selectors still clear. TF requires Computed to plan a value when config is null.
+ - Nested `rule_clauses.when` / `when.clauses` stay present-when-parent-is (NotNull validators under Optional+Computed, matching OpenAPI `required: [when]` / `[clauses]`). Configs with only `unless` and no `when` fail at plan.
  - Unblocks nightly Generate conflicts on `accessrule_resource.go` / the access-rule example that had been red since the OQ overlay landed.
 
 ## v3.11.14

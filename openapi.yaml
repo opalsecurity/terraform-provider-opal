@@ -20560,14 +20560,16 @@ components:
           example: ACTIVE
         ruleClauses:
           description: >
-            Tag-based CNF conditions. May be sent with `query` (AND). On PUT, omitting this field while sending `query` clears tags.
+            Tag/attribute CNF for the access rule. Omitting this block on PUT clears tag selectors. For query-only rules, omitting it in config does not perpetual-drift: plan keeps the API's empty GET shell when `query` is set. An empty shell next to `query` is treated as absent by the API.
 
-          $ref: "#/components/schemas/RuleClauses"
-          x-speakeasy-param-computed: false
+          allOf:
+            - $ref: "#/components/schemas/RuleClauses"
           x-speakeasy-param-optional: true
+          x-speakeasy-plan-modifiers:
+            - KeepEmptyAccessRuleClauses
         query:
           description: >
-            JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
+            JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). An empty `rule_clauses` shell next to `query` is treated as absent by the API; omitting `rule_clauses` in a query-only config does not drift (plan keeps the GET shell). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
 
           type: string
           contentMediaType: application/json
@@ -20645,15 +20647,14 @@ components:
           example: ACTIVE
         ruleClauses:
           description: >
-            Tag-based CNF conditions. Present for tag-only rules, tags-as-query rules, and hybrids (tags AND an Opal Query). Empty `when.clauses` for pure Opal Query rules.
+            Tag/attribute CNF for the access rule. Query-only rules return an empty shell `{ when = { clauses = [] } }` on GET; an empty shell next to `query` is treated as absent by the API. Omitting this block clears tag selectors on PUT (real tags); for query-only configs the empty shell is kept in plan when omitted.
 
           $ref: "#/components/schemas/RuleClauses"
           nullable: true
-          x-speakeasy-param-computed: false
           x-speakeasy-param-optional: true
         query:
           description: >
-            JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.
+            JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. Query-only rules also return an empty `rule_clauses` shell on refresh; omitting that block in config is fine (plan keeps the shell when `query` is set).
 
           type: string
           contentMediaType: application/json
@@ -20696,7 +20697,9 @@ components:
       required:
         - when
       x-speakeasy-entity: RuleClauses
-      x-speakeasy-param-computed: false
+      # Plan modifiers live on UpdateAccessRuleInfo.ruleClauses (property). Do not
+      # set x-speakeasy-param-computed: false here — Optional+Computed is required
+      # so KeepEmptyAccessRuleClauses can plan the empty shell when config is null.
     RuleConjunction:
       properties:
         clauses:

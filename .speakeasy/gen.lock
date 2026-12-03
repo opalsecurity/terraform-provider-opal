@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: b5c8bf75-06e1-47c8-b9ae-ce49ba56069d
 management:
-  docChecksum: 535841c2e324a00562828530505a37d2
+  docChecksum: b9240da13d650c92101fd75f88a2bafd
   docVersion: "1.0"
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
@@ -12,9 +12,9 @@ management:
   installationURL: https://github.com/opalsecurity/terraform-provider-opal
   published: true
 persistentEdits:
-  generation_id: 07ba5133-c047-4189-9dc6-9351136d946c
-  pristine_commit_hash: bad6f6e25f73b9549b1c6438ca7bb2b592576cb4
-  pristine_tree_hash: 16904e9a4d49853a21953684e4b138ae78a65f7b
+  generation_id: 617bcb7f-2f06-483b-be2c-91f439d4f367
+  pristine_commit_hash: f12ae45e60261904f68151dca1b93723356ddeeb
+  pristine_tree_hash: 5a18d1f71bb4c0c389bac5294c554e46dd5b552b
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -637,20 +637,20 @@ trackedFiles:
     pristine_git_object: cd0dbf813362d30f2c7b2f489f99a65ea2d528e0
   internal/provider/accessrule_data_source.go:
     id: cc9da9191345
-    last_write_checksum: sha1:be1999ab6ec9b607994a3ab7cebfe8d9cb56241e
-    pristine_git_object: 2788c47ec73494c2af42e14eb86276269ff7d94f
+    last_write_checksum: sha1:29ceed19dfd74d7b06f5b716fec3df779b57d932
+    pristine_git_object: 5c44d54d239e1a39cf90df082e06d50714bf4efc
   internal/provider/accessrule_data_source_sdk.go:
     id: 3fd8fd0fc1d0
-    last_write_checksum: sha1:8c815dbb6e1eff86ea005af571e78e8b07034e92
-    pristine_git_object: a2ea807a0effd262add9e3810c2c0a7fe1637b3a
+    last_write_checksum: sha1:0b089b97ad3d04c72c174ce2665e5253cac01b6e
+    pristine_git_object: 942b2a22524c298376d5d96ac5a0779942e3b5f2
   internal/provider/accessrule_resource.go:
     id: 0600585b7848
-    last_write_checksum: sha1:9abbbd7824ec91d23890e210ec21aaab312dcbff
-    pristine_git_object: b71292886c3ea5e0ec94742fb920181d3f762554
+    last_write_checksum: sha1:02b44bb49af6b9a8e116fb75015865a48d03eedb
+    pristine_git_object: 0a440d331e8f627cfd30c861a3044cd3159a7f54
   internal/provider/accessrule_resource_sdk.go:
     id: 2d3887250b32
-    last_write_checksum: sha1:5e4c981f867e54b92de3880ac207df1a77013f36
-    pristine_git_object: 355968663f34e80409b90bd1c6286014b069cca7
+    last_write_checksum: sha1:75c7dda717d035bc4b44b1f76feac8a18059456a
+    pristine_git_object: cf3c3611b7942949e278a09394b55ecf6dd7e183
   internal/provider/app_data_source.go:
     id: 9be0efb8662d
     last_write_checksum: sha1:ed1ca57d8a1e615cb65e7ceb2a94cbb3e06f07ee
@@ -1711,10 +1711,6 @@ trackedFiles:
     id: 1e2452ee285f
     last_write_checksum: sha1:02db842a87160f902120f4f905e2737b3257a10f
     pristine_git_object: 3aa67f4233f428b7fb90b3c754fad2d4c4b5a6a7
-  internal/provider/types/rule_clauses.go:
-    id: 942f2d418006
-    last_write_checksum: sha1:25ae3db5f3f1d586e1c318603367daff286e42f9
-    pristine_git_object: 5f650c8dfbe1ee85ba5ebaa0c0635f1bd1660a3c
   internal/provider/types/rule_conjunction.go:
     id: 87a6436995a3
     last_write_checksum: sha1:171ff94887918d4b840dcb76fcd587d9639c7c36
@@ -1787,6 +1783,10 @@ trackedFiles:
     id: f6a774b3edac
     last_write_checksum: sha1:7df49fcca7105aa55a917eb8fb20874bac4a80f3
     pristine_git_object: e38d96b9ce7aecec8ff91c52b6d3908ea338d608
+  internal/provider/types/update_access_rule_info_rule_clauses.go:
+    id: 7cd666ba2867
+    last_write_checksum: sha1:e611b3731fbd58bbe84977f5de438c5290e4c81b
+    pristine_git_object: e51d06d552b0b4dd27fe34e285e5630f5d56952e
   internal/provider/types/user.go:
     id: 76bcb6fc77f1
     last_write_checksum: sha1:2549bc94a49213702b950db4406fbb279f59a977
@@ -2957,8 +2957,8 @@ trackedFiles:
     pristine_git_object: 58d1ff3b31a7ed21374af600c2204de50af7a834
   internal/sdk/models/shared/accessrule.go:
     id: ad30b36bf74c
-    last_write_checksum: sha1:2063a3fc3b9f7a69cef672618841d910086695d5
-    pristine_git_object: 0e8f5997327f8045d546974b68c9748fe3b6c632
+    last_write_checksum: sha1:5c8295654843933bf15c0689b67db3dfa7d9ec65
+    pristine_git_object: e0f3f1748dd4517ab3b8cad2942bcf45b88f271e
   internal/sdk/models/shared/addroleassignmentinput.go:
     id: 8ecf4a3b7194
     last_write_checksum: sha1:6454160bf816ac4337fcde872b5a6d5f6fd7f208
@@ -4025,8 +4025,8 @@ trackedFiles:
     pristine_git_object: 95329e6531702a4056ac1ccf0218859698a2a78d
   internal/sdk/models/shared/updateaccessruleinfo.go:
     id: d30c0f110b34
-    last_write_checksum: sha1:05c11c2dad1f3aa4ee3dcf7649e5003aa5421dc5
-    pristine_git_object: 9a97fc39edbb9e0af73db16034c687675c662a68
+    last_write_checksum: sha1:971ecfa2125db1c917084375565d0d466d35335a
+    pristine_git_object: 123f52332fdb1f134db566eb7f2bac7d7a3ba7af
   internal/sdk/models/shared/updateappinfo.go:
     id: 2d5aa3fd9de5
     last_write_checksum: sha1:2fb12d2ecbc1f3cc1d9e7c15c164088992a7782b
