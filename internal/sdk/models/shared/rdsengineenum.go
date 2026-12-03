@@ -19,14 +19,6 @@ const (
 func (e RDSEngineEnum) ToPointer() *RDSEngineEnum {
 	return &e
 }
-
-// RDSEngineEnumValues returns every known RDSEngineEnum value in schema order.
-func RDSEngineEnumValues() []RDSEngineEnum {
-	return []RDSEngineEnum{
-		RDSEngineEnumMysql,
-		RDSEngineEnumPostgresql,
-	}
-}
 func (e *RDSEngineEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

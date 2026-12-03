@@ -20,15 +20,6 @@ const (
 func (e CampaignGroupAssetVisibilityPolicyEnum) ToPointer() *CampaignGroupAssetVisibilityPolicyEnum {
 	return &e
 }
-
-// CampaignGroupAssetVisibilityPolicyEnumValues returns every known CampaignGroupAssetVisibilityPolicyEnum value in schema order.
-func CampaignGroupAssetVisibilityPolicyEnumValues() []CampaignGroupAssetVisibilityPolicyEnum {
-	return []CampaignGroupAssetVisibilityPolicyEnum{
-		CampaignGroupAssetVisibilityPolicyEnumStrict,
-		CampaignGroupAssetVisibilityPolicyEnumViewVisibleAndAssigned,
-		CampaignGroupAssetVisibilityPolicyEnumViewAll,
-	}
-}
 func (e *CampaignGroupAssetVisibilityPolicyEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

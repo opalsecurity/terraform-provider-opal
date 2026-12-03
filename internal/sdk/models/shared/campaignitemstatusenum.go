@@ -27,20 +27,6 @@ const (
 func (e CampaignItemStatusEnum) ToPointer() *CampaignItemStatusEnum {
 	return &e
 }
-
-// CampaignItemStatusEnumValues returns every known CampaignItemStatusEnum value in schema order.
-func CampaignItemStatusEnumValues() []CampaignItemStatusEnum {
-	return []CampaignItemStatusEnum{
-		CampaignItemStatusEnumPending,
-		CampaignItemStatusEnumCompleted,
-		CampaignItemStatusEnumApproved,
-		CampaignItemStatusEnumRevoked,
-		CampaignItemStatusEnumNoAction,
-		CampaignItemStatusEnumChangedRole,
-		CampaignItemStatusEnumExpirationReduced,
-		CampaignItemStatusEnumAdminRevoked,
-	}
-}
 func (e *CampaignItemStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

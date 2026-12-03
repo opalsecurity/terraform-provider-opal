@@ -66,65 +66,6 @@ func (e Type) ToPointer() *Type {
 	return &e
 }
 
-// TypeValues returns every known Type value in schema order.
-func TypeValues() []Type {
-	return []Type{
-		TypeActiveDirectory,
-		TypeAnthropic,
-		TypeAzureAd,
-		TypeAws,
-		TypeAwsSso,
-		TypeClickhouse,
-		TypeCoupa,
-		TypeCursor,
-		TypeCustom,
-		TypeConfluence,
-		TypeCustomConnector,
-		TypeDatabricks,
-		TypeDatastaxAstra,
-		TypeAlicloud,
-		TypeDevin,
-		TypeDocusign,
-		TypeDuo,
-		TypeGcp,
-		TypeGitHub,
-		TypeGitLab,
-		TypeGoogleGroups,
-		TypeGoogleWorkspace,
-		TypeGrafana,
-		TypeHubspot,
-		TypeIlevel,
-		TypeIncidentio,
-		TypeJira,
-		TypeLdap,
-		TypeMariadb,
-		TypeMongo,
-		TypeMongoAtlas,
-		TypeMysql,
-		TypeNetsuite,
-		TypeDatadog,
-		TypeOktaCiam,
-		TypeOktaDirectory,
-		TypeOpenaiPlatform,
-		TypeOpal,
-		TypeOracleFusion,
-		TypePagerduty,
-		TypePostgres,
-		TypeRootly,
-		TypeSalesforce,
-		TypeSnowflake,
-		TypeSlack,
-		TypeTableau,
-		TypeTailscale,
-		TypeTeleport,
-		TypeTwingate,
-		TypeVault,
-		TypeWorkday,
-		TypeZendesk,
-		TypeZoom,
-	}
-}
-
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Type) IsExact() bool {
 	if e != nil {

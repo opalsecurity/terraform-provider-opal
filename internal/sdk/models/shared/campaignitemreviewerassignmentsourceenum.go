@@ -21,16 +21,6 @@ const (
 func (e CampaignItemReviewerAssignmentSourceEnum) ToPointer() *CampaignItemReviewerAssignmentSourceEnum {
 	return &e
 }
-
-// CampaignItemReviewerAssignmentSourceEnumValues returns every known CampaignItemReviewerAssignmentSourceEnum value in schema order.
-func CampaignItemReviewerAssignmentSourceEnumValues() []CampaignItemReviewerAssignmentSourceEnum {
-	return []CampaignItemReviewerAssignmentSourceEnum{
-		CampaignItemReviewerAssignmentSourceEnumManual,
-		CampaignItemReviewerAssignmentSourceEnumPrincipalManager,
-		CampaignItemReviewerAssignmentSourceEnumAssetAdminOwner,
-		CampaignItemReviewerAssignmentSourceEnumPrincipalSelf,
-	}
-}
 func (e *CampaignItemReviewerAssignmentSourceEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

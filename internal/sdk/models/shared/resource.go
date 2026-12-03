@@ -58,18 +58,6 @@ const (
 func (e ResourceRiskSensitivity) ToPointer() *ResourceRiskSensitivity {
 	return &e
 }
-
-// ResourceRiskSensitivityValues returns every known ResourceRiskSensitivity value in schema order.
-func ResourceRiskSensitivityValues() []ResourceRiskSensitivity {
-	return []ResourceRiskSensitivity{
-		ResourceRiskSensitivityUnknown,
-		ResourceRiskSensitivityCritical,
-		ResourceRiskSensitivityHigh,
-		ResourceRiskSensitivityMedium,
-		ResourceRiskSensitivityLow,
-		ResourceRiskSensitivityNone,
-	}
-}
 func (e *ResourceRiskSensitivity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -108,18 +96,6 @@ const (
 
 func (e ResourceRiskSensitivityOverride) ToPointer() *ResourceRiskSensitivityOverride {
 	return &e
-}
-
-// ResourceRiskSensitivityOverrideValues returns every known ResourceRiskSensitivityOverride value in schema order.
-func ResourceRiskSensitivityOverrideValues() []ResourceRiskSensitivityOverride {
-	return []ResourceRiskSensitivityOverride{
-		ResourceRiskSensitivityOverrideUnknown,
-		ResourceRiskSensitivityOverrideCritical,
-		ResourceRiskSensitivityOverrideHigh,
-		ResourceRiskSensitivityOverrideMedium,
-		ResourceRiskSensitivityOverrideLow,
-		ResourceRiskSensitivityOverrideNone,
-	}
 }
 func (e *ResourceRiskSensitivityOverride) UnmarshalJSON(data []byte) error {
 	var v string

@@ -19,14 +19,6 @@ const (
 func (e RequestApprovalEnum) ToPointer() *RequestApprovalEnum {
 	return &e
 }
-
-// RequestApprovalEnumValues returns every known RequestApprovalEnum value in schema order.
-func RequestApprovalEnumValues() []RequestApprovalEnum {
-	return []RequestApprovalEnum{
-		RequestApprovalEnumRegular,
-		RequestApprovalEnumAdmin,
-	}
-}
 func (e *RequestApprovalEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
