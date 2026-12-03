@@ -19,6 +19,14 @@ const (
 func (e VisibilityTypeEnum) ToPointer() *VisibilityTypeEnum {
 	return &e
 }
+
+// VisibilityTypeEnumValues returns every known VisibilityTypeEnum value in schema order.
+func VisibilityTypeEnumValues() []VisibilityTypeEnum {
+	return []VisibilityTypeEnum{
+		VisibilityTypeEnumGlobal,
+		VisibilityTypeEnumLimited,
+	}
+}
 func (e *VisibilityTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

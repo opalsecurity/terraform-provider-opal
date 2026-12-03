@@ -20,6 +20,15 @@ const (
 func (e ResourceUserAccessStatusEnum) ToPointer() *ResourceUserAccessStatusEnum {
 	return &e
 }
+
+// ResourceUserAccessStatusEnumValues returns every known ResourceUserAccessStatusEnum value in schema order.
+func ResourceUserAccessStatusEnumValues() []ResourceUserAccessStatusEnum {
+	return []ResourceUserAccessStatusEnum{
+		ResourceUserAccessStatusEnumAuthorized,
+		ResourceUserAccessStatusEnumRequested,
+		ResourceUserAccessStatusEnumUnauthorized,
+	}
+}
 func (e *ResourceUserAccessStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

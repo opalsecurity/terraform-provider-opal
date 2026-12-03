@@ -74,6 +74,101 @@ func (a *AdminOverride) GetDecision() CampaignItemReviewDecisionEnum {
 	return a.Decision
 }
 
+// EffectiveAccess - The snapshotted access an EFFECTIVE_ACCESS item reviews, with every
+// path as of the snapshot. Null for other target types.
+type EffectiveAccess struct {
+	AccessLevelRemoteID string `json:"access_level_remote_id"`
+	// The snapshot ID (`target_id` of an EFFECTIVE_ACCESS campaign item).
+	EffectiveAccessSnapshotID string `json:"effective_access_snapshot_id"`
+	// The latest expiry across the paths as of the snapshot. Null when a path
+	// never expires.
+	//
+	EffectiveExpiration *time.Time `json:"effective_expiration,omitempty"`
+	EntityID            string     `json:"entity_id"`
+	// The type of an entity.
+	EntityType  EntityTypeEnum        `json:"entity_type"`
+	Paths       []EffectiveAccessPath `json:"paths"`
+	PrincipalID string                `json:"principal_id"`
+	// The type of an entity.
+	PrincipalType EntityTypeEnum `json:"principal_type"`
+	// When the paths were captured from the live graph.
+	SnapshotAt time.Time `json:"snapshot_at"`
+}
+
+func (e EffectiveAccess) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EffectiveAccess) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EffectiveAccess) GetAccessLevelRemoteID() string {
+	if e == nil {
+		return ""
+	}
+	return e.AccessLevelRemoteID
+}
+
+func (e *EffectiveAccess) GetEffectiveAccessSnapshotID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EffectiveAccessSnapshotID
+}
+
+func (e *EffectiveAccess) GetEffectiveExpiration() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.EffectiveExpiration
+}
+
+func (e *EffectiveAccess) GetEntityID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EntityID
+}
+
+func (e *EffectiveAccess) GetEntityType() EntityTypeEnum {
+	if e == nil {
+		return EntityTypeEnum("")
+	}
+	return e.EntityType
+}
+
+func (e *EffectiveAccess) GetPaths() []EffectiveAccessPath {
+	if e == nil {
+		return []EffectiveAccessPath{}
+	}
+	return e.Paths
+}
+
+func (e *EffectiveAccess) GetPrincipalID() string {
+	if e == nil {
+		return ""
+	}
+	return e.PrincipalID
+}
+
+func (e *EffectiveAccess) GetPrincipalType() EntityTypeEnum {
+	if e == nil {
+		return EntityTypeEnum("")
+	}
+	return e.PrincipalType
+}
+
+func (e *EffectiveAccess) GetSnapshotAt() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.SnapshotAt
+}
+
 // EntityType - Entitlement entity type. Null if the RA is missing.
 type EntityType string
 
@@ -85,6 +180,15 @@ const (
 
 func (e EntityType) ToPointer() *EntityType {
 	return &e
+}
+
+// EntityTypeValues returns every known EntityType value in schema order.
+func EntityTypeValues() []EntityType {
+	return []EntityType{
+		EntityTypeGroup,
+		EntityTypeResource,
+		EntityTypeUser,
+	}
 }
 func (e *EntityType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -117,6 +221,15 @@ const (
 
 func (e PrincipalType) ToPointer() *PrincipalType {
 	return &e
+}
+
+// PrincipalTypeValues returns every known PrincipalType value in schema order.
+func PrincipalTypeValues() []PrincipalType {
+	return []PrincipalType{
+		PrincipalTypeGroup,
+		PrincipalTypeResource,
+		PrincipalTypeUser,
+	}
 }
 func (e *PrincipalType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -151,6 +264,15 @@ const (
 func (e PrincipalUserKind) ToPointer() *PrincipalUserKind {
 	return &e
 }
+
+// PrincipalUserKindValues returns every known PrincipalUserKind value in schema order.
+func PrincipalUserKindValues() []PrincipalUserKind {
+	return []PrincipalUserKind{
+		PrincipalUserKindHuman,
+		PrincipalUserKindServiceAccount,
+		PrincipalUserKindAgentic,
+	}
+}
 func (e *PrincipalUserKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -169,8 +291,10 @@ func (e *PrincipalUserKind) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// CampaignItem - A campaign review item — one direct access edge under review, matching
-// a row on the admin Reviews tab.
+// CampaignItem - A campaign review item — one access under review, matching a row on the
+// admin Reviews tab: a direct grant (ROLE_ASSIGNMENT) or a principal's
+// effective access as of the campaign's snapshot (EFFECTIVE_ACCESS).
+// EFFECTIVE_ACCESS is not generally available yet.
 type CampaignItem struct {
 	// Access level on the role assignment, if any.
 	AccessLevel *AccessLevel `json:"access_level,omitempty"`
@@ -184,6 +308,10 @@ type CampaignItem struct {
 	CampaignItemID string `json:"campaign_item_id"`
 	// When the item was created (snapshotted into the campaign).
 	CreatedAt time.Time `json:"created_at"`
+	// The snapshotted access an EFFECTIVE_ACCESS item reviews, with every
+	// path as of the snapshot. Null for other target types.
+	//
+	EffectiveAccess *EffectiveAccess `json:"effective_access,omitempty"`
 	// Entitlement entity ID. Null if the RA is missing.
 	EntityID *string `json:"entity_id,omitempty"`
 	// Denormalized display name of the entitlement entity (resource or
@@ -193,14 +321,21 @@ type CampaignItem struct {
 	EntityName *string `json:"entity_name,omitempty"`
 	// Entitlement entity type. Null if the RA is missing.
 	EntityType *EntityType `json:"entity_type,omitempty"`
-	// True when the underlying role assignment is soft-deleted.
+	// True when the item's direct grant is soft-deleted.
 	IsTargetDeleted bool `json:"is_target_deleted"`
+	// True when a revoke on this item leaves the access in place: the
+	// decision is a revoke and the snapshot has a path the revoke push
+	// cannot remove (a group, an inherited or an end-system path). The
+	// access is still in place until that path is remediated. Always false
+	// for a ROLE_ASSIGNMENT item.
+	//
+	NeedsRemediation bool `json:"needs_remediation"`
 	// Denormalized email of the principal when `principal_type` is USER.
 	// Null for non-USER principals, missing RAs, or when the user row
 	// cannot be loaded.
 	//
 	PrincipalEmail *string `json:"principal_email,omitempty"`
-	// Principal ID from the role assignment. Null if the RA is missing.
+	// Principal ID of the reviewed access. Null if the target is missing.
 	PrincipalID *string `json:"principal_id,omitempty"`
 	// Denormalized display name of the principal: user full name, group
 	// name, or resource name. Null when the principal row cannot be loaded
@@ -220,8 +355,9 @@ type CampaignItem struct {
 	PrincipalUserKind *PrincipalUserKind `json:"principal_user_kind,omitempty"`
 	// Reviewer assignments and decisions for this item.
 	Reviews []CampaignItemReview `json:"reviews"`
-	// The role assignment ID this item reviews (`target_id` when
-	// `target_type` is ROLE_ASSIGNMENT).
+	// The item's `target_id`: the role assignment ID when `target_type` is
+	// ROLE_ASSIGNMENT, the effective access snapshot ID when it is
+	// EFFECTIVE_ACCESS.
 	//
 	RoleAssignmentID string `json:"role_assignment_id"`
 	// Derived aggregate status for a campaign item. Matches the admin Reviews
@@ -229,7 +365,13 @@ type CampaignItem struct {
 	// PENDING, not a separate stopped status).
 	//
 	Status CampaignItemStatusEnum `json:"status"`
-	// Type of access edge the campaign item reviews.
+	// Type of access the campaign item reviews. ROLE_ASSIGNMENT is one direct
+	// grant. EFFECTIVE_ACCESS is a principal's effective access to an entity at
+	// one access level as of the campaign's snapshot, with every path that
+	// grants it; see `effective_access`. EFFECTIVE_ACCESS is not generally
+	// available yet. Clients with an exhaustive switch on this enum should
+	// treat unknown values as a new target type.
+	//
 	TargetType CampaignItemTargetTypeEnum `json:"target_type"`
 }
 
@@ -286,6 +428,13 @@ func (c *CampaignItem) GetCreatedAt() time.Time {
 	return c.CreatedAt
 }
 
+func (c *CampaignItem) GetEffectiveAccess() *EffectiveAccess {
+	if c == nil {
+		return nil
+	}
+	return c.EffectiveAccess
+}
+
 func (c *CampaignItem) GetEntityID() *string {
 	if c == nil {
 		return nil
@@ -312,6 +461,13 @@ func (c *CampaignItem) GetIsTargetDeleted() bool {
 		return false
 	}
 	return c.IsTargetDeleted
+}
+
+func (c *CampaignItem) GetNeedsRemediation() bool {
+	if c == nil {
+		return false
+	}
+	return c.NeedsRemediation
 }
 
 func (c *CampaignItem) GetPrincipalEmail() *string {

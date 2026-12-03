@@ -746,6 +746,12 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 				r.RemoteInfo.SupabaseProject = &tfTypes.SupabaseProject{}
 				r.RemoteInfo.SupabaseProject.ProjectRef = types.StringValue(resp.RemoteInfo.SupabaseProject.ProjectRef)
 			}
+			if resp.RemoteInfo.TailscaleRole == nil {
+				r.RemoteInfo.TailscaleRole = nil
+			} else {
+				r.RemoteInfo.TailscaleRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.TailscaleRole.RoleName = types.StringValue(resp.RemoteInfo.TailscaleRole.RoleName)
+			}
 			if resp.RemoteInfo.TailscaleSSH == nil {
 				r.RemoteInfo.TailscaleSSH = nil
 			} else {

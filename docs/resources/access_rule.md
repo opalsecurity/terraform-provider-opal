@@ -85,8 +85,8 @@ resource "opal_access_rule" "my_accessrule" {
 
 ### Optional
 
-- `query` (String) JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})`. At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit `query` will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) to keep it.
-- `rule_clauses` (Attributes) (see [below for nested schema](#nestedatt--rule_clauses))
+- `query` (String) JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). An empty `rule_clauses` shell next to `query` is treated as absent by the API; omitting `rule_clauses` in a query-only config does not drift (plan keeps the GET shell). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
+- `rule_clauses` (Attributes) Tag/attribute CNF for the access rule. Omitting this block on PUT clears tag selectors. For query-only rules, omitting it in config does not perpetual-drift: plan keeps the API's empty GET shell when `query` is set. An empty shell next to `query` is treated as absent by the API. (see [below for nested schema](#nestedatt--rule_clauses))
 
 ### Read-Only
 

@@ -19,6 +19,14 @@ const (
 func (e RoleAssignmentEntityTypeEnum) ToPointer() *RoleAssignmentEntityTypeEnum {
 	return &e
 }
+
+// RoleAssignmentEntityTypeEnumValues returns every known RoleAssignmentEntityTypeEnum value in schema order.
+func RoleAssignmentEntityTypeEnumValues() []RoleAssignmentEntityTypeEnum {
+	return []RoleAssignmentEntityTypeEnum{
+		RoleAssignmentEntityTypeEnumGroup,
+		RoleAssignmentEntityTypeEnumResource,
+	}
+}
 func (e *RoleAssignmentEntityTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -22,6 +22,17 @@ const (
 func (e UserHrIdpStatusEnum) ToPointer() *UserHrIdpStatusEnum {
 	return &e
 }
+
+// UserHrIdpStatusEnumValues returns every known UserHrIdpStatusEnum value in schema order.
+func UserHrIdpStatusEnumValues() []UserHrIdpStatusEnum {
+	return []UserHrIdpStatusEnum{
+		UserHrIdpStatusEnumActive,
+		UserHrIdpStatusEnumSuspended,
+		UserHrIdpStatusEnumDeprovisioned,
+		UserHrIdpStatusEnumDeleted,
+		UserHrIdpStatusEnumNotFound,
+	}
+}
 func (e *UserHrIdpStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

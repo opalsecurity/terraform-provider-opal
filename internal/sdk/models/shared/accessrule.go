@@ -19,6 +19,14 @@ const (
 func (e Status) ToPointer() *Status {
 	return &e
 }
+
+// StatusValues returns every known Status value in schema order.
+func StatusValues() []Status {
+	return []Status{
+		StatusActive,
+		StatusPaused,
+	}
+}
 func (e *Status) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -50,7 +58,7 @@ type AccessRule struct {
 	ID string `json:"access_rule_id"`
 	// The name of the access rule.
 	Name string `json:"name"`
-	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter.
+	// JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set, when the REST dialect can express the filter. Omitted when the rule has no Opal Query, or when the API cannot express the stored filter. Query-only rules also return an empty `rule_clauses` shell on refresh; omitting that block in config is fine (plan keeps the shell when `query` is set).
 	//
 	Query       *string      `json:"query,omitempty"`
 	RuleClauses *RuleClauses `json:"ruleClauses,omitempty"`

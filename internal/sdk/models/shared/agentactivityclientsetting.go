@@ -20,6 +20,15 @@ const (
 func (e ConversationContent) ToPointer() *ConversationContent {
 	return &e
 }
+
+// ConversationContentValues returns every known ConversationContent value in schema order.
+func ConversationContentValues() []ConversationContent {
+	return []ConversationContent{
+		ConversationContentAlways,
+		ConversationContentNever,
+		ConversationContentPersonDecides,
+	}
+}
 func (e *ConversationContent) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -38,7 +47,7 @@ func (e *ConversationContent) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PromptSecrets - What the client's hook does with a prompt it finds a secret in, on the machine, before the prompt goes on. `block` (the client's mode enforces and the organization enforces client policy) stops a prompt that holds a credential recognized by its shape, and flags one that holds only a secret recognized by its name. `flag` (any other mode that reports) lets the prompt go on. Either way the hook reports the prompt with `opal_prompt_check`. Absent for a client that reports nothing (Off), and from an Opal that predates the check; the hook then does not look.
+// PromptSecrets - What the client's hook does with a prompt it finds a secret in, on the machine, before the prompt goes on. `block` (the client's mode enforces and the organization enforces client policy) stops a prompt that holds a credential recognized by its shape, and flags one that holds only a secret recognized by its name. `flag` (any other mode that reports) lets the prompt go on. Either way the hook reports the prompt with `opal_prompt_check`. Absent for a client that reports nothing (Off), and from an Opal that predates the check; the hook then does not look. ChatGPT's browser extension follows it the same way in the page, with Enforce meaning only this check. It reports a stopped prompt as a denied `SubmitPrompt` call, and a flagged one with `opal_prompt_check`.
 type PromptSecrets string
 
 const (
@@ -48,6 +57,14 @@ const (
 
 func (e PromptSecrets) ToPointer() *PromptSecrets {
 	return &e
+}
+
+// PromptSecretsValues returns every known PromptSecrets value in schema order.
+func PromptSecretsValues() []PromptSecrets {
+	return []PromptSecrets{
+		PromptSecretsBlock,
+		PromptSecretsFlag,
+	}
 }
 func (e *PromptSecrets) UnmarshalJSON(data []byte) error {
 	var v string
@@ -71,7 +88,7 @@ func (e *PromptSecrets) UnmarshalJSON(data []byte) error {
 type AgentActivityClientSetting struct {
 	// Who decides whether the client's conversation content (prompts, what each tool returned, the model's replies) is sent and stored. `always` sends it from every machine; `never` sends none, even from a machine installed with --content, and Opal stores none; `person_decides` leaves it to whether the machine was installed with --content. For codex it is the prompts and replies the Codex hooks send, unless the Codex kit was rendered with --no-prompts. Absent for a client that sends no conversation content.
 	ConversationContent *ConversationContent `json:"conversation_content,omitempty"`
-	// What the client's hook does with a prompt it finds a secret in, on the machine, before the prompt goes on. `block` (the client's mode enforces and the organization enforces client policy) stops a prompt that holds a credential recognized by its shape, and flags one that holds only a secret recognized by its name. `flag` (any other mode that reports) lets the prompt go on. Either way the hook reports the prompt with `opal_prompt_check`. Absent for a client that reports nothing (Off), and from an Opal that predates the check; the hook then does not look.
+	// What the client's hook does with a prompt it finds a secret in, on the machine, before the prompt goes on. `block` (the client's mode enforces and the organization enforces client policy) stops a prompt that holds a credential recognized by its shape, and flags one that holds only a secret recognized by its name. `flag` (any other mode that reports) lets the prompt go on. Either way the hook reports the prompt with `opal_prompt_check`. Absent for a client that reports nothing (Off), and from an Opal that predates the check; the hook then does not look. ChatGPT's browser extension follows it the same way in the page, with Enforce meaning only this check. It reports a stopped prompt as a denied `SubmitPrompt` call, and a flagged one with `opal_prompt_check`.
 	PromptSecrets *PromptSecrets `json:"prompt_secrets,omitempty"`
 	// Whether the client reports tool calls. When false its hook sends nothing and lets every tool call run, and Opal stores nothing the client still sends.
 	ReportsToolCalls bool `json:"reports_tool_calls"`

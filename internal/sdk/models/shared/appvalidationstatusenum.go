@@ -19,6 +19,14 @@ const (
 func (e AppValidationStatusEnum) ToPointer() *AppValidationStatusEnum {
 	return &e
 }
+
+// AppValidationStatusEnumValues returns every known AppValidationStatusEnum value in schema order.
+func AppValidationStatusEnumValues() []AppValidationStatusEnum {
+	return []AppValidationStatusEnum{
+		AppValidationStatusEnumSuccess,
+		AppValidationStatusEnumFailed,
+	}
+}
 func (e *AppValidationStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

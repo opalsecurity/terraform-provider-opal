@@ -20,6 +20,14 @@ const (
 func (e Operator) ToPointer() *Operator {
 	return &e
 }
+
+// OperatorValues returns every known Operator value in schema order.
+func OperatorValues() []Operator {
+	return []Operator{
+		OperatorAnd,
+		OperatorOr,
+	}
+}
 func (e *Operator) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

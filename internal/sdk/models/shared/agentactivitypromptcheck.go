@@ -8,6 +8,8 @@ package shared
 // What Opal's hook kit found when it looked for secrets in a prompt on the machine, before the
 // prompt went on (`UserPromptSubmit`). Sent only for a prompt it found a secret in. The prompt's
 // text is sent with it only when the sender collects conversation content, already masked.
+// ChatGPT's browser extension sends it, flagged, for a prompt it let go on; a prompt it stopped
+// is a denied `SubmitPrompt` call instead.
 //
 // Read only on a `UserPromptSubmit` event. The prompt's row is stored with the outcome as its
 // decision (`FLAGGED` or `BLOCKED`) and the kinds as its reason, and the activity list shows it.

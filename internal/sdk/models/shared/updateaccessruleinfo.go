@@ -8,6 +8,26 @@ import (
 	"fmt"
 )
 
+// UpdateAccessRuleInfoRuleClauses - Tag/attribute CNF for the access rule. Omitting this block on PUT clears tag selectors. For query-only rules, omitting it in config does not perpetual-drift: plan keeps the API's empty GET shell when `query` is set. An empty shell next to `query` is treated as absent by the API.
+type UpdateAccessRuleInfoRuleClauses struct {
+	Unless *RuleConjunction `json:"unless,omitempty"`
+	When   RuleConjunction  `json:"when"`
+}
+
+func (u *UpdateAccessRuleInfoRuleClauses) GetUnless() *RuleConjunction {
+	if u == nil {
+		return nil
+	}
+	return u.Unless
+}
+
+func (u *UpdateAccessRuleInfoRuleClauses) GetWhen() RuleConjunction {
+	if u == nil {
+		return RuleConjunction{}
+	}
+	return u.When
+}
+
 // UpdateAccessRuleInfoStatus - The status of the access rule.
 type UpdateAccessRuleInfoStatus string
 
@@ -18,6 +38,14 @@ const (
 
 func (e UpdateAccessRuleInfoStatus) ToPointer() *UpdateAccessRuleInfoStatus {
 	return &e
+}
+
+// UpdateAccessRuleInfoStatusValues returns every known UpdateAccessRuleInfoStatus value in schema order.
+func UpdateAccessRuleInfoStatusValues() []UpdateAccessRuleInfoStatus {
+	return []UpdateAccessRuleInfoStatus{
+		UpdateAccessRuleInfoStatusActive,
+		UpdateAccessRuleInfoStatusPaused,
+	}
 }
 func (e *UpdateAccessRuleInfoStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -50,10 +78,12 @@ type UpdateAccessRuleInfo struct {
 	Description string `json:"description"`
 	// The name of the access rule.
 	Name string `json:"name"`
-	// JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
+	// JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})` (or another JSON string). At least one of `query` or `rule_clauses` is required; both AND. Omitting this attribute plans null and omits it on PUT, which clears that side (optional-only so Terraform omit matches REST omit=clear). An empty `rule_clauses` shell next to `query` is treated as absent by the API; omitting `rule_clauses` in a query-only config does not drift (plan keeps the GET shell). Existing rules with a UI-authored query that omit `query` in config will plan a clear on first apply after upgrade — add `query = jsonencode(...)` (or re-import) if you intend to keep the query.
 	//
-	Query       *string      `json:"query,omitempty"`
-	RuleClauses *RuleClauses `json:"ruleClauses,omitempty"`
+	Query *string `json:"query,omitempty"`
+	// Tag/attribute CNF for the access rule. Omitting this block on PUT clears tag selectors. For query-only rules, omitting it in config does not perpetual-drift: plan keeps the API's empty GET shell when `query` is set. An empty shell next to `query` is treated as absent by the API.
+	//
+	RuleClauses *UpdateAccessRuleInfoRuleClauses `json:"ruleClauses,omitempty"`
 	// The status of the access rule.
 	Status UpdateAccessRuleInfoStatus `json:"status"`
 }
@@ -86,7 +116,7 @@ func (u *UpdateAccessRuleInfo) GetQuery() *string {
 	return u.Query
 }
 
-func (u *UpdateAccessRuleInfo) GetRuleClauses() *RuleClauses {
+func (u *UpdateAccessRuleInfo) GetRuleClauses() *UpdateAccessRuleInfoRuleClauses {
 	if u == nil {
 		return nil
 	}

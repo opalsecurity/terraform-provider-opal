@@ -2324,53 +2324,103 @@ actions:
   # and overflows Speakeasy's terraform type walker.
   #
   # REST accepts at least one of ruleClauses/query (both = AND; PUT omit clears a
-  # side). Mark query / ruleClauses optional-only (x-speakeasy-param-computed:
-  # false) so Terraform omit plans null and matches REST omit=clear — Optional+
-  # Computed would keep prior state and silently re-send the omitted side. The
-  # access_rule_query hook expands the TF jsonencode string and strips empty GET
-  # ruleClauses so they are not re-sent; real selectors beside query are kept
-  # (hybrid AND).
+  # side). query stays optional-only (omit≡clear). rule_clauses is Optional+
+  # Computed so KeepEmptyAccessRuleClauses can plan the empty GET shell when
+  # config omits the block (TF forbids non-null plans for non-computed attrs
+  # when config is null). That single modifier also plans null on omit when
+  # state has real tags (omit≡clear) — do not pair with UseConfigValue; Speakeasy
+  # dropped both modifiers when listed together.
+  #
+  # Wire plan modifiers via allOf+$ref (not $ref siblings): OpenAPI ignores most
+  # keywords next to $ref, and Speakeasy silently skipped x-speakeasy-plan-
+  # modifiers as a $ref sibling. Remove the $ref key, then allOf: [$ref] + the
+  # annotation on the property (same pattern as inlining query for validators).
+  #
+  # Do NOT hand-edit generated provider files for these behaviors:
+  #   - contentMediaType + terraform-custom-type → jsontypes.Normalized
+  #   - x-speakeasy-plan-validators → AtLeastOneOf(query, rule_clauses)
+  #   - x-speakeasy-plan-modifiers → KeepEmptyAccessRuleClauses (allOf unwrap)
+  #   - descriptions / examples → this overlay only
   - target: $["components"]["schemas"]["AccessRule"]["properties"]["query"]
     update:
       type: string
+      contentMediaType: application/json
       # Concrete example so Speakeasy does not invent "...my_query..." (invalid JSON).
       example: '{"nodeFilters":{"entityTag":{"key":"team","value":"eng"}}}'
       x-speakeasy-param-computed: false
       x-speakeasy-param-optional: true
+      x-speakeasy-terraform-custom-type:
+        imports:
+          - github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes
+        schemaType: "jsontypes.NormalizedType{}"
+        valueType: jsontypes.Normalized
       description: >
         JSON-encoded Opal Query body (OpalNodeQueryBody) defining the user set,
         when the REST dialect can express the filter. Omitted when the rule has
-        no Opal Query, or when the API cannot express the stored filter.
+        no Opal Query, or when the API cannot express the stored filter. Query-only
+        rules also return an empty `rule_clauses` shell on refresh; omitting that
+        block in config is fine (plan keeps the shell when `query` is set).
   - target: $["components"]["schemas"]["AccessRule"]["properties"]["query"]["$ref"]
     remove: true
   - target: $["components"]["schemas"]["UpdateAccessRuleInfo"]["properties"]["query"]
     update:
       type: string
+      contentMediaType: application/json
       example: '{"nodeFilters":{"entityTag":{"key":"team","value":"eng"}}}'
       x-speakeasy-param-computed: false
       x-speakeasy-param-optional: true
+      x-speakeasy-terraform-custom-type:
+        imports:
+          - github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes
+        schemaType: "jsontypes.NormalizedType{}"
+        valueType: jsontypes.Normalized
+      # Resource-level AtLeastOneOf via attribute plan validator (hybrids allowed;
+      # do not use x-speakeasy-xor-with). Bootstraps
+      # internal/validators/stringvalidators/access_rule_query_or_clauses.go.
+      x-speakeasy-plan-validators: AccessRuleQueryOrClauses
       description: >
         JSON-encoded Opal Query body (OpalNodeQueryBody). Prefer `jsonencode({...})`
         (or another JSON string). At least one of `query` or `rule_clauses` is
         required; both AND. Omitting this attribute plans null and omits it on
         PUT, which clears that side (optional-only so Terraform omit matches REST
-        omit=clear). Existing rules with a UI-authored query that omit `query` in
-        config will plan a clear on first apply after upgrade — add
-        `query = jsonencode(...)` (or re-import) if you intend to keep the query.
+        omit=clear). An empty `rule_clauses` shell next to `query` is treated as
+        absent by the API; omitting `rule_clauses` in a query-only config does
+        not drift (plan keeps the GET shell). Existing rules with a UI-authored
+        query that omit `query` in config will plan a clear on first apply after
+        upgrade — add `query = jsonencode(...)` (or re-import) if you intend to
+        keep the query.
   - target: $["components"]["schemas"]["UpdateAccessRuleInfo"]["properties"]["query"]["$ref"]
     remove: true
   # Response schema marks ruleClauses required; for TF either rule_clauses or
-  # query is enough (REST accepts at least one; both AND). Optional-only so
-  # omitting the block clears tags on PUT (same as query).
+  # query is enough (REST accepts at least one; both AND). Optional+Computed +
+  # KeepEmptyAccessRuleClauses (keep empty GET shell when query is set; null
+  # otherwise on omit). See comment block above.
   - target: $["components"]["schemas"]["AccessRule"]["properties"]["ruleClauses"]
     update:
       nullable: true
-      x-speakeasy-param-computed: false
       x-speakeasy-param-optional: true
+      description: >
+        Tag/attribute CNF for the access rule. Query-only rules return an empty
+        shell `{ when = { clauses = [] } }` on GET; an empty shell next to
+        `query` is treated as absent by the API. Omitting this block clears tag
+        selectors on PUT (real tags); for query-only configs the empty shell is
+        kept in plan when omitted.
+  # Unwrap $ref so x-speakeasy-plan-modifiers is not a $ref sibling (OpenAPI
+  # siblings of $ref are often ignored; validators on inline query work).
+  - target: $["components"]["schemas"]["UpdateAccessRuleInfo"]["properties"]["ruleClauses"]["$ref"]
+    remove: true
   - target: $["components"]["schemas"]["UpdateAccessRuleInfo"]["properties"]["ruleClauses"]
     update:
-      x-speakeasy-param-computed: false
+      allOf:
+        - $ref: "#/components/schemas/RuleClauses"
       x-speakeasy-param-optional: true
+      x-speakeasy-plan-modifiers:
+        - KeepEmptyAccessRuleClauses
+      description: >
+        Tag/attribute CNF for the access rule. Omitting this block on PUT clears
+        tag selectors. For query-only rules, omitting it in config does not
+        perpetual-drift: plan keeps the API's empty GET shell when `query` is
+        set. An empty shell next to `query` is treated as absent by the API.
   - target: $["components"]["schemas"]["AccessRule"]["required"]
     update:
       - status
@@ -2406,6 +2456,9 @@ actions:
   - target: $["components"]["schemas"]["RuleClauses"]
     update:
       x-speakeasy-entity: RuleClauses
+      # Plan modifiers live on UpdateAccessRuleInfo.ruleClauses (property). Do not
+      # set x-speakeasy-param-computed: false here — Optional+Computed is required
+      # so KeepEmptyAccessRuleClauses can plan the empty shell when config is null.
   - target: $["components"]["schemas"]["RuleConjunction"]["properties"]["clauses"]
     update:
       description: >

@@ -746,6 +746,12 @@ func (r *ResourceResourceModel) RefreshFromSharedResource(ctx context.Context, r
 				r.RemoteInfo.SupabaseProject = &tfTypes.SupabaseProject{}
 				r.RemoteInfo.SupabaseProject.ProjectRef = types.StringValue(resp.RemoteInfo.SupabaseProject.ProjectRef)
 			}
+			if resp.RemoteInfo.TailscaleRole == nil {
+				r.RemoteInfo.TailscaleRole = nil
+			} else {
+				r.RemoteInfo.TailscaleRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.TailscaleRole.RoleName = types.StringValue(resp.RemoteInfo.TailscaleRole.RoleName)
+			}
 			if resp.RemoteInfo.TailscaleSSH == nil {
 				r.RemoteInfo.TailscaleSSH = nil
 			} else {
@@ -2315,6 +2321,15 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 				ProjectRef: projectRef,
 			}
 		}
+		var tailscaleRole *shared.TailscaleRole
+		if r.RemoteInfo.TailscaleRole != nil {
+			var roleName2 string
+			roleName2 = r.RemoteInfo.TailscaleRole.RoleName.ValueString()
+
+			tailscaleRole = &shared.TailscaleRole{
+				RoleName: roleName2,
+			}
+		}
 		var tailscaleSSH *shared.TailscaleSSH
 		if r.RemoteInfo.TailscaleSSH != nil {
 			var tagName string
@@ -2326,11 +2341,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var teleportRole *shared.TeleportRole
 		if r.RemoteInfo.TeleportRole != nil {
-			var roleName2 string
-			roleName2 = r.RemoteInfo.TeleportRole.RoleName.ValueString()
+			var roleName3 string
+			roleName3 = r.RemoteInfo.TeleportRole.RoleName.ValueString()
 
 			teleportRole = &shared.TeleportRole{
-				RoleName: roleName2,
+				RoleName: roleName3,
 			}
 		}
 		var trayOrganization *shared.TrayOrganization
@@ -2529,6 +2544,7 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			SnowflakeTable:                    snowflakeTable,
 			SupabaseOrganization:              supabaseOrganization,
 			SupabaseProject:                   supabaseProject,
+			TailscaleRole:                     tailscaleRole,
 			TailscaleSSH:                      tailscaleSSH,
 			TeleportRole:                      teleportRole,
 			TrayOrganization:                  trayOrganization,

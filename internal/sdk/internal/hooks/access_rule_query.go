@@ -20,10 +20,11 @@ import (
 //
 // Write semantics match REST: at least one of ruleClauses / query; both AND.
 // REST PUT omits a side to clear it; query / rule_clauses are optional-only in
-// TF so omit plans null and matches that. This hook expands encoding, strips
-// empty GET ruleClauses on write and read (no when/unless selectors) so they
-// are not re-sent or retained in state beside query, and drops an explicit null
-// query. Real tag selectors next to a TF query string are kept (hybrid AND).
+// TF so omit plans null and matches that. Empty GET ruleClauses
+// ({"when":{"clauses":[]}}) are left alone — the API always returns that shell
+// for OQ-only rules (required field; never null) and treats an empty shell next
+// to query as absent on PUT. Drops an explicit null query. Real tag selectors
+// next to a TF query string are kept (hybrid AND).
 type accessRuleQueryHook struct{}
 
 var (
@@ -113,34 +114,6 @@ func (h *accessRuleQueryHook) AfterSuccess(
 	return res, nil
 }
 
-// ruleClausesHasSelectors reports whether ruleClauses carries any tag/attribute
-// selectors under when or unless (a real tag-based condition). Empty
-// when.clauses from an OQ GET must not count — those are stripped so they do
-// not ride along on PUT.
-func ruleClausesHasSelectors(raw json.RawMessage) bool {
-	type clause struct {
-		Selectors          []json.RawMessage `json:"selectors"`
-		AttributeSelectors []json.RawMessage `json:"attribute_selectors"`
-	}
-	var clauses struct {
-		When struct {
-			Clauses []clause `json:"clauses"`
-		} `json:"when"`
-		Unless struct {
-			Clauses []clause `json:"clauses"`
-		} `json:"unless"`
-	}
-	if err := json.Unmarshal(raw, &clauses); err != nil {
-		return false
-	}
-	for _, c := range append(clauses.When.Clauses, clauses.Unless.Clauses...) {
-		if len(c.Selectors) > 0 || len(c.AttributeSelectors) > 0 {
-			return true
-		}
-	}
-	return false
-}
-
 // prepareAccessRuleWriteBody expands a TF query string into a REST object and
 // aligns the body with REST at-least-one / AND / PUT-omit semantics.
 func prepareAccessRuleWriteBody(body []byte) ([]byte, bool, error) {
@@ -152,11 +125,6 @@ func prepareAccessRuleWriteBody(body []byte) ([]byte, bool, error) {
 	changed := false
 
 	raw, hasQuery := payload["query"]
-	clauses, hasClauses := payload["ruleClauses"]
-	hasSelectors := hasClauses && ruleClausesHasSelectors(clauses)
-
-	// True when a non-null query remains after expand / null-omit.
-	queryPresent := false
 
 	if hasQuery && len(raw) > 0 {
 		switch {
@@ -180,19 +148,7 @@ func prepareAccessRuleWriteBody(body []byte) ([]byte, bool, error) {
 			} else {
 				payload["query"] = json.RawMessage(encoded)
 				changed = true
-				queryPresent = true
 			}
-		default:
-			queryPresent = true
-		}
-	}
-
-	if queryPresent {
-		// Empty GET clauses must not ride along (omit = clear tags under PUT).
-		// Real selectors stay — hybrid AND with query.
-		if hasClauses && !hasSelectors {
-			delete(payload, "ruleClauses")
-			changed = true
 		}
 	}
 
@@ -206,8 +162,8 @@ func prepareAccessRuleWriteBody(body []byte) ([]byte, bool, error) {
 	return out, true, nil
 }
 
-// normalizeAccessRuleReadBody collapses query objects to strings and drops empty
-// GET ruleClauses so optional-only TF state does not retain a phantom block.
+// normalizeAccessRuleReadBody collapses query objects to strings. Empty GET
+// ruleClauses are kept so TF state matches the API's required shell.
 func normalizeAccessRuleReadBody(body []byte) ([]byte, bool, error) {
 	decoder := json.NewDecoder(bytes.NewReader(body))
 	decoder.UseNumber()
@@ -218,9 +174,6 @@ func normalizeAccessRuleReadBody(body []byte) ([]byte, bool, error) {
 	}
 
 	changed := collapseQueryObjects(payload)
-	if stripEmptyRuleClauses(payload) {
-		changed = true
-	}
 	if !changed {
 		return body, false, nil
 	}
@@ -238,34 +191,6 @@ func normalizeAccessRuleReadBody(body []byte) ([]byte, bool, error) {
 // query object→string collapsing.
 func collapseAccessRuleQueryObjects(body []byte) ([]byte, bool, error) {
 	return normalizeAccessRuleReadBody(body)
-}
-
-// stripEmptyRuleClauses removes ruleClauses with no when/unless selectors so
-// OQ-only GETs do not leave an empty block in optional-only Terraform state.
-func stripEmptyRuleClauses(node any) bool {
-	changed := false
-	switch value := node.(type) {
-	case map[string]any:
-		if raw, ok := value["ruleClauses"]; ok && raw != nil {
-			encoded, err := json.Marshal(raw)
-			if err == nil && !ruleClausesHasSelectors(encoded) {
-				delete(value, "ruleClauses")
-				changed = true
-			}
-		}
-		for _, child := range value {
-			if stripEmptyRuleClauses(child) {
-				changed = true
-			}
-		}
-	case []any:
-		for _, child := range value {
-			if stripEmptyRuleClauses(child) {
-				changed = true
-			}
-		}
-	}
-	return changed
 }
 
 func collapseQueryObjects(node any) bool {

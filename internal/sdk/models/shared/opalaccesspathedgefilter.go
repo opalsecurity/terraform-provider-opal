@@ -19,6 +19,14 @@ const (
 func (e AccessDurationType) ToPointer() *AccessDurationType {
 	return &e
 }
+
+// AccessDurationTypeValues returns every known AccessDurationType value in schema order.
+func AccessDurationTypeValues() []AccessDurationType {
+	return []AccessDurationType{
+		AccessDurationTypeExpiringOnly,
+		AccessDurationTypePermanentOnly,
+	}
+}
 func (e *AccessDurationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
