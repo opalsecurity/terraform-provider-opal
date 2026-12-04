@@ -39,9 +39,12 @@ type CreateCampaignConfigurationInfo struct {
 	// ACCESS OpalQuery. Must include at least one of
 	// principalFilter or entitlementFilter.
 	//
-	// Campaign scope only supports direct access edges:
+	// Unless the organization reviews indirect access in campaigns,
+	// campaign scope only supports direct access edges:
 	// `edgeFilter.directOnly` defaults to `true`, is always stored as
-	// `true`, and passing `false` returns 400.
+	// `true`, and passing `false` returns 400. When it does,
+	// `directOnly: true` reviews direct grants only, and `false` or an
+	// omitted value reviews every access path.
 	//
 	Query OpalAccessPathQueryBody `json:"query"`
 	// Deadline window in days applied to each draft generated from this template.
