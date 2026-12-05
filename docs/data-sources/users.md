@@ -14,8 +14,9 @@ Users DataSource
 
 ```terraform
 data "opal_users" "my_users" {
-  cursor    = "cD0yMDIxLTAxLTA2KzAzJTNBMjQlM0E1My40MzQzMjYlMkIwMCUzQTAw"
-  page_size = 200
+  cursor          = "cD0yMDIxLTAxLTA2KzAzJTNBMjQlM0E1My40MzQzMjYlMkIwMCUzQTAw"
+  include_deleted = false
+  page_size       = 200
 }
 ```
 
@@ -25,6 +26,7 @@ data "opal_users" "my_users" {
 ### Optional
 
 - `cursor` (String) The pagination cursor value.
+- `include_deleted` (Boolean) Whether to include soft-deleted users. Subject to the same read permissions as active users. Soft-deleted rows still follow this endpoint's usual membership rules (agent-labeled identities that appear on the Users page; classic service accounts are not included). Defaults to false.
 - `page_size` (Number) Number of results to return per page. Default is 200.
 
 ### Read-Only
@@ -42,6 +44,7 @@ Read-Only:
 - `first_name` (String) The first name of the user.
 - `hr_idp_status` (String) User status pulled from an HR/IDP provider.
 - `id` (String) The ID of the user.
+- `is_deleted` (Boolean) True if the user has been soft-deleted. Omitted otherwise. Deleted users are only returned when the request sets `include_deleted`.
 - `last_name` (String) The last name of the user.
 - `manager_id` (String) The ID of the user's manager. Null if the user has no manager.
 - `name` (String) The full name of the user.

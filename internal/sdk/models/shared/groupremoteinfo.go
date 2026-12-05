@@ -42,6 +42,19 @@ func (a *AhaTeam) GetGroupID() string {
 	return a.GroupID
 }
 
+// AnthropicRbacGroup - Remote info for an Anthropic RBAC group.
+type AnthropicRbacGroup struct {
+	// The id of the RBAC group.
+	GroupID string `json:"group_id"`
+}
+
+func (a *AnthropicRbacGroup) GetGroupID() string {
+	if a == nil {
+		return ""
+	}
+	return a.GroupID
+}
+
 // AsanaTeam - Remote info for Asana Team.
 type AsanaTeam struct {
 	// The team gid of the Asana Team.
@@ -786,6 +799,8 @@ type GroupRemoteInfo struct {
 	ActivecampaignGroup *ActivecampaignGroup `json:"activecampaign_group,omitempty"`
 	// Remote info for Aha Team.
 	AhaTeam *AhaTeam `json:"aha_team,omitempty"`
+	// Remote info for an Anthropic RBAC group.
+	AnthropicRbacGroup *AnthropicRbacGroup `json:"anthropic_rbac_group,omitempty"`
 	// Remote info for Asana Team.
 	AsanaTeam *AsanaTeam `json:"asana_team,omitempty"`
 	// Remote info for AWS SSO group.
@@ -917,6 +932,13 @@ func (g *GroupRemoteInfo) GetAhaTeam() *AhaTeam {
 		return nil
 	}
 	return g.AhaTeam
+}
+
+func (g *GroupRemoteInfo) GetAnthropicRbacGroup() *AnthropicRbacGroup {
+	if g == nil {
+		return nil
+	}
+	return g.AnthropicRbacGroup
 }
 
 func (g *GroupRemoteInfo) GetAsanaTeam() *AsanaTeam {

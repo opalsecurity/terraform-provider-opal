@@ -33,9 +33,12 @@ func newCampaigns(rootSDK *OpalAPI, sdkConfig config.SDKConfiguration, hooks *ho
 	}
 }
 
-// CreateCampaign - Creates a campaign. Campaign scope only supports direct access edges:
+// CreateCampaign - Creates a campaign. Unless the organization reviews indirect access in
+// campaigns, campaign scope only supports direct access edges:
 // `configuration.query.edgeFilter.directOnly` defaults to `true`, is
-// always stored as `true`, and passing `false` returns 400.
+// always stored as `true`, and passing `false` returns 400. When it
+// does, `directOnly: true` reviews direct grants only, and `false` or
+// an omitted value reviews every access path.
 func (s *Campaigns) CreateCampaign(ctx context.Context, request shared.CreateCampaignInfo, opts ...operations.Option) (*operations.CreateCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

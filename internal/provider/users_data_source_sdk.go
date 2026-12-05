@@ -31,6 +31,7 @@ func (r *UsersDataSourceModel) RefreshFromSharedPaginatedUsersList(ctx context.C
 				results.HrIdpStatus = types.StringNull()
 			}
 			results.ID = types.StringValue(resultsItem.ID)
+			results.IsDeleted = types.BoolPointerValue(resultsItem.IsDeleted)
 			results.LastName = types.StringValue(resultsItem.LastName)
 			results.ManagerID = types.StringPointerValue(resultsItem.ManagerID)
 			results.Name = types.StringValue(resultsItem.Name)
@@ -52,6 +53,12 @@ func (r *UsersDataSourceModel) ToOperationsGetUsersRequest(ctx context.Context) 
 	} else {
 		cursor = nil
 	}
+	includeDeleted := new(bool)
+	if !r.IncludeDeleted.IsUnknown() && !r.IncludeDeleted.IsNull() {
+		*includeDeleted = r.IncludeDeleted.ValueBool()
+	} else {
+		includeDeleted = nil
+	}
 	pageSize := new(int64)
 	if !r.PageSize.IsUnknown() && !r.PageSize.IsNull() {
 		*pageSize = r.PageSize.ValueInt64()
@@ -59,8 +66,9 @@ func (r *UsersDataSourceModel) ToOperationsGetUsersRequest(ctx context.Context) 
 		pageSize = nil
 	}
 	out := operations.GetUsersRequest{
-		Cursor:   cursor,
-		PageSize: pageSize,
+		Cursor:         cursor,
+		IncludeDeleted: includeDeleted,
+		PageSize:       pageSize,
 	}
 
 	return &out, diags

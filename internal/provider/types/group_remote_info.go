@@ -7,6 +7,7 @@ type GroupRemoteInfo struct {
 	ActiveDirectoryGroup     *ActiveDirectoryGroup  `tfsdk:"active_directory_group"`
 	ActivecampaignGroup      *ActiveDirectoryGroup  `tfsdk:"activecampaign_group"`
 	AhaTeam                  *ActiveDirectoryGroup  `tfsdk:"aha_team"`
+	AnthropicRbacGroup       *ActiveDirectoryGroup  `tfsdk:"anthropic_rbac_group"`
 	AsanaTeam                *AsanaTeam             `tfsdk:"asana_team"`
 	AwsSsoGroup              *ActiveDirectoryGroup  `tfsdk:"aws_sso_group"`
 	AxiomGroup               *ActiveDirectoryGroup  `tfsdk:"axiom_group"`

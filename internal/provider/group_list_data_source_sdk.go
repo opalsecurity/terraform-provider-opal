@@ -91,6 +91,12 @@ func (r *GroupListDataSourceModel) RefreshFromSharedPaginatedGroupsList(ctx cont
 					results.RemoteInfo.AhaTeam = &tfTypes.ActiveDirectoryGroup{}
 					results.RemoteInfo.AhaTeam.GroupID = types.StringValue(resultsItem.RemoteInfo.AhaTeam.GroupID)
 				}
+				if resultsItem.RemoteInfo.AnthropicRbacGroup == nil {
+					results.RemoteInfo.AnthropicRbacGroup = nil
+				} else {
+					results.RemoteInfo.AnthropicRbacGroup = &tfTypes.ActiveDirectoryGroup{}
+					results.RemoteInfo.AnthropicRbacGroup.GroupID = types.StringValue(resultsItem.RemoteInfo.AnthropicRbacGroup.GroupID)
+				}
 				if resultsItem.RemoteInfo.AsanaTeam == nil {
 					results.RemoteInfo.AsanaTeam = nil
 				} else {
