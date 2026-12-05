@@ -279,6 +279,16 @@ func (r *GroupDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 						},
 						Description: `Remote info for Aha Team.`,
 					},
+					"anthropic_rbac_group": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"group_id": schema.StringAttribute{
+								Computed:    true,
+								Description: `The id of the RBAC group.`,
+							},
+						},
+						Description: `Remote info for an Anthropic RBAC group.`,
+					},
 					"asana_team": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{

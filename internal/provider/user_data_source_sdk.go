@@ -23,6 +23,7 @@ func (r *UserDataSourceModel) RefreshFromSharedUser(ctx context.Context, resp *s
 			r.HrIdpStatus = types.StringNull()
 		}
 		r.ID = types.StringValue(resp.ID)
+		r.IsDeleted = types.BoolPointerValue(resp.IsDeleted)
 		r.LastName = types.StringValue(resp.LastName)
 		r.ManagerID = types.StringPointerValue(resp.ManagerID)
 		r.Name = types.StringValue(resp.Name)

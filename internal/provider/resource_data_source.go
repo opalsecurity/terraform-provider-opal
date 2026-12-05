@@ -192,6 +192,16 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 						},
 						Description: `Remote info for AliCloud RAM role.`,
 					},
+					"anthropic_rbac_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_id": schema.StringAttribute{
+								Computed:    true,
+								Description: `The id of the RBAC role.`,
+							},
+						},
+						Description: `Remote info for an Anthropic RBAC role.`,
+					},
 					"anthropic_workspace": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{
@@ -924,6 +934,14 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 							"cluster_name": schema.StringAttribute{
 								Computed:    true,
 								Description: `The name of the GKE cluster.`,
+							},
+							"location": schema.StringAttribute{
+								Computed:    true,
+								Description: `The region or zone of the cluster.`,
+							},
+							"project_id": schema.StringAttribute{
+								Computed:    true,
+								Description: `The id of the project the cluster is in.`,
 							},
 						},
 						Description: `Remote info for GCP GKE cluster.`,

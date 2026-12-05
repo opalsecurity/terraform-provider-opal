@@ -81,6 +81,7 @@ Read-Only:
 
 - `alicloud_ecs_instance` (Attributes) Remote info for AliCloud ECS instance. (see [below for nested schema](#nestedatt--remote_info--alicloud_ecs_instance))
 - `alicloud_ram_role` (Attributes) Remote info for AliCloud RAM role. (see [below for nested schema](#nestedatt--remote_info--alicloud_ram_role))
+- `anthropic_rbac_role` (Attributes) Remote info for an Anthropic RBAC role. (see [below for nested schema](#nestedatt--remote_info--anthropic_rbac_role))
 - `anthropic_workspace` (Attributes) Remote info for Anthropic workspace. (see [below for nested schema](#nestedatt--remote_info--anthropic_workspace))
 - `asana_workspace` (Attributes) Remote info for Asana Workspace. (see [below for nested schema](#nestedatt--remote_info--asana_workspace))
 - `aws_account` (Attributes) Remote info for AWS account. (see [below for nested schema](#nestedatt--remote_info--aws_account))
@@ -212,6 +213,14 @@ Read-Only:
 Read-Only:
 
 - `role_arn` (String) The ARN of the AliCloud RAM role.
+
+
+<a id="nestedatt--remote_info--anthropic_rbac_role"></a>
+### Nested Schema for `remote_info.anthropic_rbac_role`
+
+Read-Only:
+
+- `role_id` (String) The id of the RBAC role.
 
 
 <a id="nestedatt--remote_info--anthropic_workspace"></a>
@@ -737,6 +746,8 @@ Read-Only:
 Read-Only:
 
 - `cluster_name` (String) The name of the GKE cluster.
+- `location` (String) The region or zone of the cluster.
+- `project_id` (String) The id of the project the cluster is in.
 
 
 <a id="nestedatt--remote_info--gcp_organization"></a>

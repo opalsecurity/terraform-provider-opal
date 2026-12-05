@@ -18,6 +18,8 @@ type User struct {
 	HrIdpStatus *UserHrIdpStatusEnum `json:"hr_idp_status,omitempty"`
 	// The ID of the user.
 	ID string `json:"user_id"`
+	// True if the user has been soft-deleted. Omitted otherwise. Deleted users are only returned when the request sets `include_deleted`.
+	IsDeleted *bool `json:"is_deleted,omitempty"`
 	// The last name of the user.
 	LastName string `json:"last_name"`
 	// The ID of the user's manager. Null if the user has no manager.
@@ -54,6 +56,13 @@ func (u *User) GetID() string {
 		return ""
 	}
 	return u.ID
+}
+
+func (u *User) GetIsDeleted() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.IsDeleted
 }
 
 func (u *User) GetLastName() string {
