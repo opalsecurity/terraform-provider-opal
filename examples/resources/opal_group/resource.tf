@@ -34,6 +34,9 @@ resource "opal_group" "my_group" {
     aha_team = {
       group_id = "...my_group_id..."
     }
+    anthropic_rbac_group = {
+      group_id = "rbac_group_012rppKaSVsmTo6NqRDXQXNF"
+    }
     asana_team = {
       team_gid      = "...my_team_gid..."
       workspace_gid = "...my_workspace_gid..."
