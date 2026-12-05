@@ -89,6 +89,12 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 				r.RemoteInfo.AlicloudRAMRole = &tfTypes.AlicloudRAMRole{}
 				r.RemoteInfo.AlicloudRAMRole.RoleArn = types.StringValue(resp.RemoteInfo.AlicloudRAMRole.RoleArn)
 			}
+			if resp.RemoteInfo.AnthropicRbacRole == nil {
+				r.RemoteInfo.AnthropicRbacRole = nil
+			} else {
+				r.RemoteInfo.AnthropicRbacRole = &tfTypes.ClickhouseRole{}
+				r.RemoteInfo.AnthropicRbacRole.RoleID = types.StringValue(resp.RemoteInfo.AnthropicRbacRole.RoleID)
+			}
 			if resp.RemoteInfo.AnthropicWorkspace == nil {
 				r.RemoteInfo.AnthropicWorkspace = nil
 			} else {
@@ -489,6 +495,8 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 			} else {
 				r.RemoteInfo.GcpGkeCluster = &tfTypes.GcpGkeCluster{}
 				r.RemoteInfo.GcpGkeCluster.ClusterName = types.StringValue(resp.RemoteInfo.GcpGkeCluster.ClusterName)
+				r.RemoteInfo.GcpGkeCluster.Location = types.StringValue(resp.RemoteInfo.GcpGkeCluster.Location)
+				r.RemoteInfo.GcpGkeCluster.ProjectID = types.StringValue(resp.RemoteInfo.GcpGkeCluster.ProjectID)
 			}
 			if resp.RemoteInfo.GcpOrganization == nil {
 				r.RemoteInfo.GcpOrganization = nil

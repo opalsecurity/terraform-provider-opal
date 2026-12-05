@@ -91,9 +91,11 @@ const (
 	ResourceTypeEnumOpenaiPlatformProject             ResourceTypeEnum = "OPENAI_PLATFORM_PROJECT"
 	ResourceTypeEnumOpenaiPlatformServiceAccount      ResourceTypeEnum = "OPENAI_PLATFORM_SERVICE_ACCOUNT"
 	ResourceTypeEnumOpenaiUser                        ResourceTypeEnum = "OPENAI_USER"
+	ResourceTypeEnumOpenaiPlatformUser                ResourceTypeEnum = "OPENAI_PLATFORM_USER"
 	ResourceTypeEnumAnthropicWorkspace                ResourceTypeEnum = "ANTHROPIC_WORKSPACE"
 	ResourceTypeEnumAnthropicUser                     ResourceTypeEnum = "ANTHROPIC_USER"
 	ResourceTypeEnumAnthropicServiceAccount           ResourceTypeEnum = "ANTHROPIC_SERVICE_ACCOUNT"
+	ResourceTypeEnumAnthropicRbacRole                 ResourceTypeEnum = "ANTHROPIC_RBAC_ROLE"
 	ResourceTypeEnumGitHubOrg                         ResourceTypeEnum = "GIT_HUB_ORG"
 	ResourceTypeEnumOracleFusionRole                  ResourceTypeEnum = "ORACLE_FUSION_ROLE"
 	ResourceTypeEnumDevinOrganization                 ResourceTypeEnum = "DEVIN_ORGANIZATION"
@@ -246,9 +248,11 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumOpenaiPlatformProject,
 		ResourceTypeEnumOpenaiPlatformServiceAccount,
 		ResourceTypeEnumOpenaiUser,
+		ResourceTypeEnumOpenaiPlatformUser,
 		ResourceTypeEnumAnthropicWorkspace,
 		ResourceTypeEnumAnthropicUser,
 		ResourceTypeEnumAnthropicServiceAccount,
+		ResourceTypeEnumAnthropicRbacRole,
 		ResourceTypeEnumGitHubOrg,
 		ResourceTypeEnumOracleFusionRole,
 		ResourceTypeEnumDevinOrganization,
@@ -479,11 +483,15 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "OPENAI_USER":
 		fallthrough
+	case "OPENAI_PLATFORM_USER":
+		fallthrough
 	case "ANTHROPIC_WORKSPACE":
 		fallthrough
 	case "ANTHROPIC_USER":
 		fallthrough
 	case "ANTHROPIC_SERVICE_ACCOUNT":
+		fallthrough
+	case "ANTHROPIC_RBAC_ROLE":
 		fallthrough
 	case "GIT_HUB_ORG":
 		fallthrough

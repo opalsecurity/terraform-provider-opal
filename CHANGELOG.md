@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+ - Adds `opal_request_template` resource and `opal_request_template` / `opal_request_template_list` data sources for managing custom access request templates (SHORT_TEXT, MULTI_CHOICE, CALLOUT). Callout `name` is Optional+Computed (API generates `callout-N` when omitted). (PROD-775)
+
 ## v3.11.16
  - Adds `break_glass_user_ids` on `opal_group` (and the group data source) so Terraform can manage group break-glass users via `GET`/`PUT /groups/{id}/break-glass-users`. One Terraform attribute is written by PUT and refreshed by GET (no nested wrap, no `default: []`), so omitting the field does not clear remote users and out-of-band UI changes show up in the next plan.
  - **Requires** an Opal API that serves those break-glass endpoints (present on current SaaS; on-prem / airgapped hosts must be past that cut before upgrading the provider).

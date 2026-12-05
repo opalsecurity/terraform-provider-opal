@@ -31,6 +31,8 @@ tags:
     description: Operations related to event streaming connections
   - name: events
     description: Operations related to events
+  - name: favorites
+    description: Operations related to the current user's favorites
   - name: groups
     description: Operations related to groups
   - name: group-bindings
@@ -61,6 +63,8 @@ tags:
     description: Operations related to role assignments (general grants between an entity and a principal)
   - name: paladin
     description: Operations related to Paladin
+  - name: scheduled-grants
+    description: Operations related to scheduled grants (approved access waiting for its start time)
   - name: service-users
     description: Operations related to service users (non-human identities owned by a team)
   - name: sessions
@@ -1561,9 +1565,12 @@ paths:
         - campaigns
     post:
       description: |
-        Creates a campaign. Campaign scope only supports direct access edges:
+        Creates a campaign. Unless the organization reviews indirect access in
+        campaigns, campaign scope only supports direct access edges:
         `configuration.query.edgeFilter.directOnly` defaults to `true`, is
-        always stored as `true`, and passing `false` returns 400.
+        always stored as `true`, and passing `false` returns 400. When it
+        does, `directOnly: true` reviews direct grants only, and `false` or
+        an omitted value reviews every access path.
       operationId: createCampaign
       requestBody:
         required: true
@@ -2516,6 +2523,72 @@ paths:
         - BearerAuth: []
       tags:
         - events
+  /favorites:
+    get:
+      summary: Get favorites
+      description: Returns the favorited groups, resources, and apps of the user who owns the API token, most recent first.
+      operationId: getFavorites
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FavoritesList"
+          description: The token owner's favorites.
+      security:
+        - BearerAuth: []
+      tags:
+        - favorites
+    post:
+      summary: Add favorite
+      description: Adds a group, resource, or app to the favorites of the user who owns the API token.
+      operationId: createFavorite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFavoriteInfo"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Favorite"
+          description: The favorite just added.
+        "400":
+          description: The input is invalid, or the entity type can't be favorited.
+        "404":
+          description: The entity was not found.
+        "409":
+          description: The entity is already a favorite.
+      security:
+        - BearerAuth: []
+      tags:
+        - favorites
+  /favorites/{entity_id}:
+    delete:
+      summary: Remove favorite
+      description: Removes a group, resource, or app from the favorites of the user who owns the API token.
+      operationId: deleteFavorite
+      parameters:
+        - description: The ID of the favorited group, resource, or app.
+          example: 1b978423-db0a-4037-a4cf-f79c60cb67b3
+          in: path
+          name: entity_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: The favorite was removed.
+        "404":
+          description: The entity is not a favorite.
+      security:
+        - BearerAuth: []
+      tags:
+        - favorites
   /groups:
     get:
       summary: Get groups
@@ -4960,6 +5033,8 @@ paths:
         - BearerAuth: []
       tags:
         - request-templates
+      x-speakeasy-name-override: get
+      x-speakeasy-entity-operation: RequestTemplateList#get
     post:
       description: Creates a request template.
       operationId: createRequestTemplate
@@ -4980,6 +5055,8 @@ paths:
         - BearerAuth: []
       tags:
         - request-templates
+      x-speakeasy-name-override: create
+      x-speakeasy-entity-operation: RequestTemplate#create
     put:
       description: Updates a request template.
       operationId: updateRequestTemplate
@@ -5001,6 +5078,8 @@ paths:
         - BearerAuth: []
       tags:
         - request-templates
+      x-speakeasy-name-override: update
+      x-speakeasy-entity-operation: RequestTemplate#update
   /request-templates/{request_template_id}:
     get:
       description: Returns a `RequestTemplate` object.
@@ -5027,6 +5106,8 @@ paths:
         - BearerAuth: []
       tags:
         - request-templates
+      x-speakeasy-name-override: get_id
+      x-speakeasy-entity-operation: RequestTemplate#read
     delete:
       description: Deletes a request template.
       operationId: deleteRequestTemplate
@@ -5048,6 +5129,142 @@ paths:
         - BearerAuth: []
       tags:
         - request-templates
+      x-speakeasy-name-override: delete
+      x-speakeasy-entity-operation: RequestTemplate#delete
+  /scheduled-grants:
+    get:
+      summary: List scheduled grants
+      description: >-
+        Returns the pending and failed scheduled grants for one resource, group, or user, oldest start first. A scheduled grant is approved access that is waiting for its start time; the recipient has no access until then. Set exactly one of `resource_id`, `group_id`, or `user_id`. Listing a resource's or group's grants requires read access to its assignments; listing a user's grants requires being that user or an admin. Returns an empty list when scheduled access requests are not enabled for your organization.
+      operationId: getScheduledGrants
+      parameters:
+        - description: List the grants for this resource.
+          in: query
+          name: resource_id
+          required: false
+          schema:
+            format: uuid
+            type: string
+        - description: List the grants for this group.
+          in: query
+          name: group_id
+          required: false
+          schema:
+            format: uuid
+            type: string
+        - description: List the grants this user will receive.
+          in: query
+          name: user_id
+          required: false
+          schema:
+            format: uuid
+            type: string
+        - description: Only return grants with this status. Omit to return both.
+          in: query
+          name: status
+          required: false
+          schema:
+            $ref: "#/components/schemas/ScheduledGrantStatusEnum"
+        - description: Only return grants created this way. Omit to return both.
+          in: query
+          name: method
+          required: false
+          schema:
+            $ref: "#/components/schemas/ScheduledGrantMethodEnum"
+        - description: The pagination cursor value.
+          example: cD0yMDIxLTAxLTA2KzAzJTNBMjQlM0E1My40MzQzMjYlMkIwMCUzQTAw
+          in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+        - description: Number of results to return per page. Default is 50.
+          example: 50
+          in: query
+          name: page_size
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+      responses:
+        "200":
+          description: A page of scheduled grants.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedScheduledGrantsList"
+        "400":
+          description: Not exactly one of `resource_id`, `group_id`, or `user_id` is set, or the cursor is invalid.
+        "403":
+          description: The caller cannot view the grants for this resource, group, or user.
+      security:
+        - BearerAuth: []
+      tags:
+        - scheduled-grants
+  /scheduled-grants/{id}:
+    put:
+      summary: Update scheduled grant
+      description: >-
+        Sets when a pending scheduled grant starts and how long its access lasts. Requires permission to edit the assignments of the grant's resource or group. Only grants added directly by an admin can be updated; a grant created by approving a request keeps its approved window, so cancel the request and submit a new one instead.
+      operationId: updateScheduledGrant
+      parameters:
+        - description: The ID of the scheduled grant to update.
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateScheduledGrantInfo"
+      responses:
+        "200":
+          description: The updated scheduled grant.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScheduledGrant"
+        "400":
+          description: >-
+            The grant was created from a request, `start_at` is not in the future, `duration_minutes` is out of range, or scheduled access requests are not enabled for your organization.
+        "403":
+          description: The caller cannot edit the assignments of the grant's resource or group.
+        "404":
+          description: The scheduled grant was not found, or has already been activated or canceled.
+      security:
+        - BearerAuth: []
+      tags:
+        - scheduled-grants
+  /scheduled-grants/{id}/cancel:
+    post:
+      summary: Cancel scheduled grant
+      description: >-
+        Cancels a pending scheduled grant so its access is never granted. The user who would receive the access can cancel it; anyone else needs permission to edit the assignments of the grant's resource or group. Canceling a grant created by approving a request does not change the request's status; to withdraw the request itself, use `POST /requests/{id}/cancel`.
+      operationId: cancelScheduledGrant
+      parameters:
+        - description: The ID of the scheduled grant to cancel.
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: The scheduled grant was canceled.
+        "403":
+          description: The caller cannot cancel this scheduled grant.
+        "404":
+          description: The scheduled grant was not found, or has already been activated or canceled.
+      security:
+        - BearerAuth: []
+      tags:
+        - scheduled-grants
   /requests:
     get:
       summary: Get requests
@@ -7763,6 +7980,14 @@ paths:
               type: string
           style: form
           x-speakeasy-ignore: true
+        - description: Whether to include soft-deleted users. Subject to the same read permissions as active users. Soft-deleted rows still follow this endpoint's usual membership rules (agent-labeled identities that appear on the Users page; classic service accounts are not included). Defaults to false.
+          in: query
+          name: include_deleted
+          required: false
+          schema:
+            type: boolean
+            default: false
+          style: form
       responses:
         "200":
           content:
@@ -7820,6 +8045,14 @@ paths:
             format: uuid
             type: string
           style: simple
+        - description: Whether to include a soft-deleted user. Subject to the same read permissions as active users. Defaults to false.
+          in: query
+          name: include_deleted
+          required: false
+          schema:
+            type: boolean
+            default: false
+          style: form
       responses:
         "200":
           content:
@@ -11248,9 +11481,12 @@ components:
             ACCESS OpalQuery. Must include at least one of
             principalFilter or entitlementFilter.
 
-            Campaign scope only supports direct access edges:
+            Unless the organization reviews indirect access in campaigns,
+            campaign scope only supports direct access edges:
             `edgeFilter.directOnly` defaults to `true`, is always stored as
-            `true`, and passing `false` returns 400.
+            `true`, and passing `false` returns 400. When it does,
+            `directOnly: true` reviews direct grants only, and `false` or an
+            omitted value reviews every access path.
           allOf:
             - $ref: "#/components/schemas/OpalAccessPathQueryBody"
         reviewer_assignment_policy:
@@ -12395,6 +12631,8 @@ components:
             type: string
           type: array
           format: set
+          default: []
+          x-speakeasy-param-suppress-computed-diff: true
         import_visibility:
           description: |-
             The visibility level of items imported from this app.
@@ -12978,8 +13216,11 @@ components:
           nullable: true
           type: string
         granted_at:
-          description: When the access was originally granted.
+          description: |
+            When the access was originally granted. Null for indirect access when the grant
+            time of any hop on any path is unknown.
           format: date-time
+          nullable: true
           type: string
         expires_at:
           description: When the access expires, if set.
@@ -12996,7 +13237,6 @@ components:
         - principal_type
         - entity_id
         - entity_type
-        - granted_at
         - role_assignment_id
       type: object
     PaginatedViewerCampaignItemsList:
@@ -13023,6 +13263,62 @@ components:
       required:
         - results
         - total_count
+      type: object
+    FavoriteEntityTypeEnum:
+      description: The type of a favorited entity.
+      enum:
+        - GROUP
+        - RESOURCE
+        - APP
+      example: GROUP
+      type: string
+    Favorite:
+      description: A group, resource, or app the user has favorited.
+      example:
+        entity_id: 1b978423-db0a-4037-a4cf-f79c60cb67b3
+        entity_type: GROUP
+        created_at: 2026-11-27T19:04:17Z
+      properties:
+        entity_id:
+          description: The ID of the favorited group, resource, or app.
+          format: uuid
+          type: string
+        entity_type:
+          $ref: "#/components/schemas/FavoriteEntityTypeEnum"
+        created_at:
+          description: When the entity was favorited.
+          format: date-time
+          type: string
+      required:
+        - entity_id
+        - entity_type
+        - created_at
+      type: object
+    FavoritesList:
+      description: A list of favorites.
+      properties:
+        favorites:
+          items:
+            $ref: "#/components/schemas/Favorite"
+          type: array
+      required:
+        - favorites
+      type: object
+    CreateFavoriteInfo:
+      description: Information needed to add a favorite.
+      example:
+        entity_id: 1b978423-db0a-4037-a4cf-f79c60cb67b3
+        entity_type: GROUP
+      properties:
+        entity_id:
+          description: The ID of the group, resource, or app to favorite.
+          format: uuid
+          type: string
+        entity_type:
+          $ref: "#/components/schemas/FavoriteEntityTypeEnum"
+      required:
+        - entity_id
+        - entity_type
       type: object
     Event:
       description: |-
@@ -14283,6 +14579,9 @@ components:
           type: string
         hr_idp_status:
           $ref: "#/components/schemas/UserHrIdpStatusEnum"
+        is_deleted:
+          description: True if the user has been soft-deleted. Omitted otherwise. Deleted users are only returned when the request sets `include_deleted`.
+          type: boolean
       required:
         - user_id
         - email
@@ -15281,6 +15580,7 @@ components:
         - CLICKHOUSE_ROLE
         - SLACK_USER_GROUP
         - CURSOR_GROUP
+        - ANTHROPIC_RBAC_GROUP
         - TWINGATE_GROUP
         - TWINGATE_GROUP_SYNCED
         - ZENDESK_GROUP
@@ -15398,9 +15698,11 @@ components:
         - OPENAI_PLATFORM_PROJECT
         - OPENAI_PLATFORM_SERVICE_ACCOUNT
         - OPENAI_USER
+        - OPENAI_PLATFORM_USER
         - ANTHROPIC_WORKSPACE
         - ANTHROPIC_USER
         - ANTHROPIC_SERVICE_ACCOUNT
+        - ANTHROPIC_RBAC_ROLE
         - GIT_HUB_ORG
         - ORACLE_FUSION_ROLE
         - DEVIN_ORGANIZATION
@@ -16519,6 +16821,16 @@ components:
           type: object
           required:
             - group_id
+        anthropic_rbac_group:
+          description: Remote info for an Anthropic RBAC group.
+          properties:
+            group_id:
+              description: The id of the RBAC group.
+              example: rbac_group_012rppKaSVsmTo6NqRDXQXNF
+              type: string
+          type: object
+          required:
+            - group_id
         twingate_group:
           description: Remote info for Twingate group.
           properties:
@@ -17510,9 +17822,19 @@ components:
               example: example-cluster-898931321
               type: string
               x-speakeasy-param-force-new: true
+            project_id:
+              description: The id of the project the cluster is in.
+              example: example-project-898931321
+              type: string
+            location:
+              description: The region or zone of the cluster.
+              example: us-central1
+              type: string
           type: object
           required:
             - cluster_name
+            - project_id
+            - location
         gcp_project:
           description: Remote info for GCP project.
           properties:
@@ -17919,6 +18241,16 @@ components:
           type: object
           required:
             - workspace_id
+        anthropic_rbac_role:
+          description: Remote info for an Anthropic RBAC role.
+          properties:
+            role_id:
+              description: The id of the RBAC role.
+              example: rbac_role_016J8xVtKpDq3Wy9ZmN2hR4s
+              type: string
+          type: object
+          required:
+            - role_id
         slack_organization:
           description: Remote info for Slack Enterprise Grid organization.
           properties:
@@ -19066,6 +19398,107 @@ components:
       required:
         - results
       x-speakeasy-entity: Resources_list
+    ScheduledGrantStatusEnum:
+      description: The status of a scheduled grant.
+      enum:
+        - PENDING
+        - FAILED
+      example: PENDING
+      type: string
+    ScheduledGrantMethodEnum:
+      description: How a scheduled grant was created. REQUEST grants come from approving an access request; MANUAL grants were added directly by an admin.
+      enum:
+        - REQUEST
+        - MANUAL
+      example: REQUEST
+      type: string
+    ScheduledGrant:
+      description: Approved access waiting for its start time. The recipient has no access until `start_at`.
+      properties:
+        id:
+          description: The ID of the scheduled grant.
+          format: uuid
+          type: string
+        status:
+          $ref: "#/components/schemas/ScheduledGrantStatusEnum"
+        start_at:
+          description: When access is scheduled to begin.
+          example: 2026-12-01T17:00:00Z
+          format: date-time
+          type: string
+        expiration:
+          description: When the granted access expires. Null if it does not expire or if `duration_minutes` sets it.
+          format: date-time
+          type: string
+        duration_minutes:
+          description: How long access lasts after `start_at`. Null if the access does not expire.
+          type: integer
+        principal_id:
+          description: The ID of the user or group that will receive access.
+          format: uuid
+          type: string
+        principal_type:
+          $ref: "#/components/schemas/EntityTypeEnum"
+        entity_id:
+          description: The ID of the resource or group the access is for.
+          format: uuid
+          type: string
+        entity_type:
+          $ref: "#/components/schemas/EntityTypeEnum"
+        access_level_remote_id:
+          description: The remote ID of the access level being granted.
+          type: string
+        request_id:
+          description: The access request this grant was created from. Null for grants an admin added directly.
+          format: uuid
+          type: string
+        created_by_user_id:
+          description: The requester for grants created from a request, or the admin who added the grant.
+          format: uuid
+          type: string
+        failed_at:
+          description: When provisioning permanently failed. Null unless `status` is FAILED.
+          format: date-time
+          type: string
+        failed_reason:
+          description: Why provisioning permanently failed. Null unless `status` is FAILED.
+          type: string
+      required:
+        - id
+        - status
+        - start_at
+      type: object
+    UpdateScheduledGrantInfo:
+      description: When a scheduled grant starts and how long its access lasts.
+      properties:
+        start_at:
+          description: When access should begin. Must be in the future.
+          example: 2026-12-01T17:00:00Z
+          format: date-time
+          type: string
+        duration_minutes:
+          description: How long access lasts after `start_at`. Omit (or send `0`) for access that does not expire.
+          example: 60
+          minimum: 0
+          maximum: 153722867 # Largest duration Opal can represent (~292 years)
+          type: integer
+      required:
+        - start_at
+      type: object
+    PaginatedScheduledGrantsList:
+      description: A page of scheduled grants.
+      properties:
+        next:
+          description: The cursor for the next page. Null when there are no more pages.
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/ScheduledGrant"
+          type: array
+      required:
+        - results
+      type: object
     RequestStatusEnum:
       description: |-
         # Request Status
@@ -19533,6 +19966,8 @@ components:
           example: 7c86c85d-0651-43e2-a748-d69d658418e8
           format: uuid
           type: string
+          x-speakeasy-param-readonly: true
+          x-speakeasy-param-suppress-computed-diff: true
         name:
           description: The name of the request template.
           example: Production access questions
@@ -19545,6 +19980,7 @@ components:
       required:
         - request_template_id
         - name
+      x-speakeasy-entity: RequestTemplate
     PaginatedRequestTemplateList:
       type: object
       properties:
@@ -19562,6 +19998,7 @@ components:
           items:
             $ref: "#/components/schemas/RequestTemplate"
           type: array
+      x-speakeasy-entity: RequestTemplateList
     CreateRequestTemplateInfo:
       description: Information for creating a request template.
       type: object
@@ -19577,6 +20014,7 @@ components:
           type: array
       required:
         - name
+      x-speakeasy-entity: RequestTemplate
     UpdateRequestTemplateInfo:
       description: Information for updating a request template. Omitted properties are left unchanged, but `custom_fields` replaces the template's fields wholesale when provided.
       type: object
@@ -19596,6 +20034,7 @@ components:
           type: array
       required:
         - request_template_id
+      x-speakeasy-entity: RequestTemplate
     RequestTemplateCustomFieldTypeEnum:
       description: The type of the custom request field. `CALLOUT` fields are display-only -- they show a message to the requester and collect no answer, so they never appear in a request's `custom_fields`.
       enum:
