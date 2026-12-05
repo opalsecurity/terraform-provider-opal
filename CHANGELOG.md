@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.11.16
+ - Adds `break_glass_user_ids` on `opal_group` (and the group data source) so Terraform can manage group break-glass users via `GET`/`PUT /groups/{id}/break-glass-users`. One Terraform attribute is written by PUT and refreshed by GET (no nested wrap, no `default: []`), so omitting the field does not clear remote users and out-of-band UI changes show up in the next plan.
+ - **Requires** an Opal API that serves those break-glass endpoints (present on current SaaS; on-prem / airgapped hosts must be past that cut before upgrading the provider).
+ - The API token used by Terraform needs `READ_SETTINGS` on the group for plan/refresh and `EDIT_SETTINGS` to apply break-glass changes. Without `READ_SETTINGS`, the break-glass sub-read returns 404 (same anti-enumeration pattern as other settings GETs); unlike message channels / on-call, that 404 is not treated as "group gone" — Read fails with an error and keeps the group in state.
+ - **Upgrade note:** Create/Update always `PUT`s break-glass (same Speakeasy pattern as message channels). After a normal refresh that is fine when the attr is omitted — Read fills state from GET, so the PUT is a no-op with the remote IDs. The footgun is upgrading and then applying with `-refresh=false` while config still omits `break_glass_user_ids`: the v0 upgrader nil-fills the attr, `ToSharedBreakGlassUserIDList` emits `[]`, and the PUT can clear UI-managed break-glass users. Prefer a normal refresh after upgrade, or set the attr explicitly (including `[]` if you intend to clear).
+
+
 ## v3.11.15
  - Actually ships the `opal_access_rule` Opal Query write path. v3.11.14 advertised `query` + the SDK expand hook, but the tag was cut from the Speakeasy regen commit (#240) a couple of minutes before the hook (#241) landed, so Terraform sent `query` as a JSON **string** and the API returned `400 Invalid request body`. Creating query-based rules via curl/API worked; Terraform did not.
  - Moves `jsontypes.Normalized` and the `query`/`rule_clauses` AtLeastOneOf check into `terraform_overlay.yaml` (`x-speakeasy-terraform-custom-type`, `x-speakeasy-plan-validators: AccessRuleQueryOrClauses`). `query` stays optional-only (omit≡clear).

@@ -29,6 +29,7 @@ data "opal_group" "my_group" {
 
 - `admin_owner_id` (String) The ID of the owner of the group.
 - `app_id` (String) The ID of the group's app.
+- `break_glass_user_ids` (Set of String) Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.
 - `configuration_template_id` (String) The ID of the configuration template the group is linked to, or null when the group uses its own private configuration.
 - `custom_attributes` (Attributes List) The custom attributes set on this group. (see [below for nested schema](#nestedatt--custom_attributes))
 - `custom_request_notification` (String) Custom request notification sent to the requester when the request is approved.

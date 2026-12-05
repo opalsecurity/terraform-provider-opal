@@ -17,3 +17,6 @@ dev/
 .speakeasy/temp
 demo/*
 openapi_original.yaml
+# Local Go module cache / built provider binary used during e2e
+.gopath/
+/terraform-provider-opal

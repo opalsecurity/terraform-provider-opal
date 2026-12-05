@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: b5c8bf75-06e1-47c8-b9ae-ce49ba56069d
 management:
-  docChecksum: b9240da13d650c92101fd75f88a2bafd
+  docChecksum: 48976a204486396f1568945216cfc971
   docVersion: "1.0"
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 3.11.15
-  configChecksum: 9883f3d0f62fac9c197a78715740e4d4
+  releaseVersion: 3.11.16
+  configChecksum: bd1a277d48f8befaac12ede586fd7efb
   repoURL: https://github.com/opalsecurity/terraform-provider-opal.git
   repoSubDirectory: .
   installationURL: https://github.com/opalsecurity/terraform-provider-opal
   published: true
 persistentEdits:
-  generation_id: 617bcb7f-2f06-483b-be2c-91f439d4f367
-  pristine_commit_hash: f12ae45e60261904f68151dca1b93723356ddeeb
-  pristine_tree_hash: 5a18d1f71bb4c0c389bac5294c554e46dd5b552b
+  generation_id: 83b05533-f1d6-4192-a434-dc2006deef77
+  pristine_commit_hash: a8688999de9e31e38e94b2729e7d7027db41edc8
+  pristine_tree_hash: 7d87daeaaa46465b5bbaa2c0e9071c2cf14c71d1
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -253,8 +253,8 @@ trackedFiles:
     pristine_git_object: eb8eb0132c74305a9a4c668c0f802c6ea4c5da8a
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:1fd552940aa63e998cb4808886a3a34ebb76f1c4
-    pristine_git_object: b5444f4ab02d2163a43b5eedff9be5561a9c11d8
+    last_write_checksum: sha1:d9484b0a59475d1570a8f7521a20e15bc3ebdc38
+    pristine_git_object: 76866cbbb7e7e2669deddd80c1bc1c30ddb71a13
   examples/resources/opal_access_rule/import-by-string-id.tf:
     id: 5d07a05dc439
     last_write_checksum: sha1:9978da2497ab3366e081ddfd1f5bcf2237e3d024
@@ -325,8 +325,8 @@ trackedFiles:
     pristine_git_object: 39cd2986b89851df6bcfb5cb71393f59a6fc33bf
   examples/resources/opal_group/resource.tf:
     id: b7cc88eba8dd
-    last_write_checksum: sha1:a602adebe8fbb497fa21d42d3633e3db5556ad75
-    pristine_git_object: 375da233183530717d7c7d9d25a1168151a7e2d7
+    last_write_checksum: sha1:59a8ec0569e123cb4fc3c5e01d4c5fbd65a5b775
+    pristine_git_object: e4b959b0198194a6c404c350bf4fa56acd61f11b
   examples/resources/opal_group_catalog_mapping/import-by-string-id.tf:
     id: 9c5b4ad06078
     last_write_checksum: sha1:049dc3fc4961231b63bada319374318a815a5912
@@ -773,12 +773,12 @@ trackedFiles:
     pristine_git_object: d658d235a609b19aba4d662100c8c76c7d1aa5d2
   internal/provider/group_data_source.go:
     id: 42985a05e298
-    last_write_checksum: sha1:9edefb118bab0514aa952c2e575eb3696ef883ac
-    pristine_git_object: a034556080e0d9ca0e3fde5fbfccbe2f39ab8ca7
+    last_write_checksum: sha1:c349e94fe324e8b761c06bddbacbf709c0da11fb
+    pristine_git_object: 2bebb98202de4958fb32044ba0f1f0cfbc0c41c3
   internal/provider/group_data_source_sdk.go:
     id: 987dcf32f584
-    last_write_checksum: sha1:55190140bdc4dd3f89bb90083ba27d8329e85314
-    pristine_git_object: f21cb42047ff78752ca581f79635f833a973c34d
+    last_write_checksum: sha1:11d9e179bb255b67dd3d8d024a1266d466cd2494
+    pristine_git_object: 287e3ebb74622118d3d5f112798815a80cbe6772
   internal/provider/group_list_data_source.go:
     id: f894c3b0f7c5
     last_write_checksum: sha1:45edcbe410dcbbb969ff10e61b80a0179dbc1a90
@@ -789,12 +789,12 @@ trackedFiles:
     pristine_git_object: ad198013a1354cf05e2bddf18ebd2b70d4de9be4
   internal/provider/group_resource.go:
     id: 77b83309e259
-    last_write_checksum: sha1:5142b83a79947d846f466951aa2ee02ea92df884
-    pristine_git_object: 9c84d7b0e7780b5593b6763858e98cf2480c6f35
+    last_write_checksum: sha1:622e67c7f3de0dd5c10bcd29067177565671ba47
+    pristine_git_object: add9475f5d0555a13d17cd5c6c0d8ee146795549
   internal/provider/group_resource_sdk.go:
     id: 318ed979ef04
-    last_write_checksum: sha1:d61c3709c5edf68747c4fac136a5335c5abe1617
-    pristine_git_object: 4ee3d13247f37b6f37b783c1758c0d3c42ba80fd
+    last_write_checksum: sha1:f9e4d400b6e9500e6b496b7cdc18c50c53d6fccd
+    pristine_git_object: b638e62b5335979a74ac82d1764dd8433f299438
   internal/provider/groupcatalogmapping_data_source.go:
     id: ed35f07bdf45
     last_write_checksum: sha1:6c1ad9156e14b1056f3f2d409bb616eb0c1d9467
@@ -1905,8 +1905,8 @@ trackedFiles:
     pristine_git_object: eff68a137b6b8e1ba620e471f2ca50cb3d3890bd
   internal/sdk/groups.go:
     id: 2bfe17bcb000
-    last_write_checksum: sha1:b9946dcae2b3fc2ca99a19ec7652fbda57da692c
-    pristine_git_object: ab4ef3192810de6c3e1089b0ce833fe406566ece
+    last_write_checksum: sha1:d96926d55f7d4d230b50baf92e6eb9af91326061
+    pristine_git_object: 9d0c0e6e96a3cab3df548bd46fd0b461c70ce571
   internal/sdk/idpgroupmappings.go:
     id: 28c6e8cf4b03
     last_write_checksum: sha1:7c5aa3add8e013c96aaf1deb43afd8d516f81c6d
@@ -2409,8 +2409,8 @@ trackedFiles:
     pristine_git_object: 7d817e52a9c18bdd94dd64d564cdce98698b529c
   internal/sdk/models/operations/getgroupbreakglassusers.go:
     id: 89ae0ccf6f34
-    last_write_checksum: sha1:d02926eaef97c3dbdcd82c876bc91fe113855177
-    pristine_git_object: f4e07cbee9ab24dac171827d66e2f31b2a694837
+    last_write_checksum: sha1:7f9b7cee3817fceec3bccfd9e0182a01121052cf
+    pristine_git_object: 10f01a8e9ca20ef71372b899709f783f6eafa442
   internal/sdk/models/operations/getgroupcontaininggroup.go:
     id: eb47f577050d
     last_write_checksum: sha1:7e6ae936e79b4d18e4c19164ba9c1e41ca9804fe
@@ -2787,10 +2787,6 @@ trackedFiles:
     id: 161fd2232101
     last_write_checksum: sha1:b8de01303860fb0b58185a0c3f2b7392d1a156fc
     pristine_git_object: 3b5b59e00a7c1a9f5f999cfc6ad8e5f577080a12
-  internal/sdk/models/operations/setgroupbreakglassusers.go:
-    id: ffdaf6ab9292
-    last_write_checksum: sha1:045e31f8937c6974d58d9ac6179a783990e1f6ed
-    pristine_git_object: 2483b1ad7af6a29d4ed445952eccd76debaa7ec9
   internal/sdk/models/operations/setgroupcustomattributes.go:
     id: c98d47d57c84
     last_write_checksum: sha1:599d1120f4c4d35c7af2060653d722cedffb31d5
@@ -2847,6 +2843,10 @@ trackedFiles:
     id: 6714f449c9a7
     last_write_checksum: sha1:6cc5da5aef3ad2710f4df86860e605b40e3d9c85
     pristine_git_object: 395c5ae5cee2613e4e66598194d7a600b1d9ba33
+  internal/sdk/models/operations/updategroupbreakglassusers.go:
+    id: 7963948849d8
+    last_write_checksum: sha1:ef144faeaf66cd35b9f442dfff97d66df5555946
+    pristine_git_object: 5611badbdb56811e96b48997495df65dbeea236b
   internal/sdk/models/operations/updategroupconfigurationtemplate.go:
     id: 31e3fc97c6b1
     last_write_checksum: sha1:8475cd846b3a762bddba5abc3ce7b498bebac46b
@@ -3107,6 +3107,10 @@ trackedFiles:
     id: 6e4d78e371b9
     last_write_checksum: sha1:c9da0f375a17022129db44480d4b5cef69904c33
     pristine_git_object: 8a1251fc8653880acc5f1912394f63005d3af86d
+  internal/sdk/models/shared/breakglassuseridlist.go:
+    id: 961f04661246
+    last_write_checksum: sha1:e1dbb65f0d0f621ec10ddebd54f2fd9736f19eae
+    pristine_git_object: d2979a48fbe7d1580d2e54c4c9252df74742c984
   internal/sdk/models/shared/bundle.go:
     id: a4d92c464f18
     last_write_checksum: sha1:c77446fd6196e32038a4ae40a65fa015c64f53c4
@@ -4241,8 +4245,8 @@ trackedFiles:
     pristine_git_object: 84445f102b7610634d28b20e4872db65b059dc8a
   internal/sdk/opalapi.go:
     id: 115b79f30ba9
-    last_write_checksum: sha1:95702a7202c4285a5bf9a2b32608a80dc11edc6b
-    pristine_git_object: 0f4e53506fe1f4ed1465f3c4afb278710200cb0f
+    last_write_checksum: sha1:0e0a6a75979e0814448c4d34b68b89f84cf6b9f9
+    pristine_git_object: 0797691f92aff38c2944fc546bf7dedb923d7f93
   internal/sdk/opalscripts.go:
     id: ac9ab17c45e5
     last_write_checksum: sha1:b99942128a73e6e8917ac365fd2281e7b321b506
@@ -6433,6 +6437,21 @@ examples:
           resource_id: "4baf8423-db0a-4037-a4cf-f79c60cb67a5"
         query:
           access_level_remote_id: "arn:aws:iam::590304332660:role/AdministratorAccess"
+  getGroupBreakGlassUsers:
+    speakeasy-default-get-group-break-glass-users:
+      parameters:
+        path:
+          group_id: "4baf8423-db0a-4037-a4cf-f79c60cb67a5"
+      responses:
+        "200":
+          application/json: {"user_ids": ["7870617d-e72a-47f5-a84c-693817ab4567", "1520617d-e72a-47f5-a84c-693817ab48ad2"]}
+  updateGroupBreakGlassUsers:
+    speakeasy-default-update-group-break-glass-users:
+      parameters:
+        path:
+          group_id: "4baf8423-db0a-4037-a4cf-f79c60cb67a5"
+      requestBody:
+        application/json: {"user_ids": ["7870617d-e72a-47f5-a84c-693817ab4567", "1520617d-e72a-47f5-a84c-693817ab48ad2"]}
 examplesVersion: 1.0.2
 generatedTests: {}
 generatedFiles:

@@ -14,8 +14,11 @@ Group Resource
 
 ```terraform
 resource "opal_group" "my_group" {
-  admin_owner_id                 = "7c86c85d-0651-43e2-a748-d69d658418e8"
-  app_id                         = "f454d283-ca87-4a8a-bdbb-df212eca5353"
+  admin_owner_id = "7c86c85d-0651-43e2-a748-d69d658418e8"
+  app_id         = "f454d283-ca87-4a8a-bdbb-df212eca5353"
+  break_glass_user_ids = [
+    "0116f339-4987-4ef1-8754-b67a7da75fb3"
+  ]
   configuration_template_id      = "06851574-e50d-40ca-8c78-f72ae6ab4304"
   custom_request_notification    = "Check your email to register your account."
   description                    = "Engineering team Okta group."
@@ -290,6 +293,7 @@ resource "opal_group" "my_group" {
 ### Optional
 
 - `admin_owner_id` (String) The ID of the owner of the group.
+- `break_glass_user_ids` (Set of String) Break-glass user IDs for a group. Set explicitly to manage; use [] to clear.
 - `configuration_template_id` (String) The ID of the configuration template the group is linked to, or null when the group uses its own private configuration.
 - `custom_request_notification` (String) Custom request notification sent to the requester when the request is approved.
 - `description` (String) A description of the group.
@@ -316,7 +320,7 @@ resource "opal_group" "my_group" {
 
 - `custom_attributes` (Attributes List) The custom attributes set on this group. (see [below for nested schema](#nestedatt--custom_attributes))
 - `group_binding_id` (String) The ID of the associated group binding.
-- `id` (String) The ID of the group whose configuration template link is being set.
+- `id` (String) The ID of the group.
 - `last_successful_sync` (Attributes) Information about the last successful sync of this group. (see [below for nested schema](#nestedatt--last_successful_sync))
 - `message_channels` (Attributes) The audit and reviewer message channels attached to the group. (see [below for nested schema](#nestedatt--message_channels))
 - `on_call_schedules` (Attributes) The on call schedules attached to the group. (see [below for nested schema](#nestedatt--on_call_schedules))

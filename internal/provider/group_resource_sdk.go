@@ -92,6 +92,19 @@ func (r *GroupResourceModel) RefreshFromOperationsGetGroupVisibilityResponseBody
 	return diags
 }
 
+func (r *GroupResourceModel) RefreshFromSharedBreakGlassUserIDList(ctx context.Context, resp *shared.BreakGlassUserIDList) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		r.BreakGlassUserIds = make([]types.String, 0, len(resp.BreakGlassUserIds))
+		for _, v := range resp.BreakGlassUserIds {
+			r.BreakGlassUserIds = append(r.BreakGlassUserIds, types.StringValue(v))
+		}
+	}
+
+	return diags
+}
+
 func (r *GroupResourceModel) RefreshFromSharedGroup(ctx context.Context, resp *shared.Group) diag.Diagnostics {
 	var diags diag.Diagnostics
 
@@ -727,6 +740,19 @@ func (r *GroupResourceModel) ToOperationsDeleteGroupRequest(ctx context.Context)
 	return &out, diags
 }
 
+func (r *GroupResourceModel) ToOperationsGetGroupBreakGlassUsersRequest(ctx context.Context) (*operations.GetGroupBreakGlassUsersRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.GetGroupBreakGlassUsersRequest{
+		ID: id,
+	}
+
+	return &out, diags
+}
+
 func (r *GroupResourceModel) ToOperationsGetGroupMessageChannelsRequest(ctx context.Context) (*operations.GetGroupMessageChannelsRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
@@ -774,6 +800,27 @@ func (r *GroupResourceModel) ToOperationsGetGroupVisibilityRequest(ctx context.C
 
 	out := operations.GetGroupVisibilityRequest{
 		ID: id,
+	}
+
+	return &out, diags
+}
+
+func (r *GroupResourceModel) ToOperationsUpdateGroupBreakGlassUsersRequest(ctx context.Context) (*operations.UpdateGroupBreakGlassUsersRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	breakGlassUserIDList, breakGlassUserIDListDiags := r.ToSharedBreakGlassUserIDList(ctx)
+	diags.Append(breakGlassUserIDListDiags...)
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.UpdateGroupBreakGlassUsersRequest{
+		BreakGlassUserIDList: *breakGlassUserIDList,
+		ID:                   id,
 	}
 
 	return &out, diags
@@ -858,6 +905,20 @@ func (r *GroupResourceModel) ToOperationsUpdateGroupVisibilityRequest(ctx contex
 	out := operations.UpdateGroupVisibilityRequest{
 		UpdateVisibilityInfo: *updateVisibilityInfo,
 		ID:                   id,
+	}
+
+	return &out, diags
+}
+
+func (r *GroupResourceModel) ToSharedBreakGlassUserIDList(ctx context.Context) (*shared.BreakGlassUserIDList, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	breakGlassUserIds := make([]string, 0, len(r.BreakGlassUserIds))
+	for breakGlassUserIdsIndex := range r.BreakGlassUserIds {
+		breakGlassUserIds = append(breakGlassUserIds, r.BreakGlassUserIds[breakGlassUserIdsIndex].ValueString())
+	}
+	out := shared.BreakGlassUserIDList{
+		BreakGlassUserIds: breakGlassUserIds,
 	}
 
 	return &out, diags
