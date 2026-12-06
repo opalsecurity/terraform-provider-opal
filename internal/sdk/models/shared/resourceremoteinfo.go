@@ -29,6 +29,19 @@ func (a *AlicloudRAMRole) GetRoleArn() string {
 	return a.RoleArn
 }
 
+// AnthropicRbacRole - Remote info for an Anthropic RBAC role.
+type AnthropicRbacRole struct {
+	// The id of the RBAC role.
+	RoleID string `json:"role_id"`
+}
+
+func (a *AnthropicRbacRole) GetRoleID() string {
+	if a == nil {
+		return ""
+	}
+	return a.RoleID
+}
+
 // AnthropicWorkspace - Remote info for Anthropic workspace.
 type AnthropicWorkspace struct {
 	// The id of the workspace.
@@ -1089,6 +1102,10 @@ func (g *GcpFolder) GetFolderID() string {
 type GcpGkeCluster struct {
 	// The name of the GKE cluster.
 	ClusterName string `json:"cluster_name"`
+	// The region or zone of the cluster.
+	Location string `json:"location"`
+	// The id of the project the cluster is in.
+	ProjectID string `json:"project_id"`
 }
 
 func (g *GcpGkeCluster) GetClusterName() string {
@@ -1096,6 +1113,20 @@ func (g *GcpGkeCluster) GetClusterName() string {
 		return ""
 	}
 	return g.ClusterName
+}
+
+func (g *GcpGkeCluster) GetLocation() string {
+	if g == nil {
+		return ""
+	}
+	return g.Location
+}
+
+func (g *GcpGkeCluster) GetProjectID() string {
+	if g == nil {
+		return ""
+	}
+	return g.ProjectID
 }
 
 // GcpOrganization - Remote info for GCP organization.
@@ -1896,6 +1927,8 @@ type ResourceRemoteInfo struct {
 	AlicloudEcsInstance *AlicloudEcsInstance `json:"alicloud_ecs_instance,omitempty"`
 	// Remote info for AliCloud RAM role.
 	AlicloudRAMRole *AlicloudRAMRole `json:"alicloud_ram_role,omitempty"`
+	// Remote info for an Anthropic RBAC role.
+	AnthropicRbacRole *AnthropicRbacRole `json:"anthropic_rbac_role,omitempty"`
 	// Remote info for Anthropic workspace.
 	AnthropicWorkspace *AnthropicWorkspace `json:"anthropic_workspace,omitempty"`
 	// Remote info for Asana Workspace.
@@ -2142,6 +2175,13 @@ func (r *ResourceRemoteInfo) GetAlicloudRAMRole() *AlicloudRAMRole {
 		return nil
 	}
 	return r.AlicloudRAMRole
+}
+
+func (r *ResourceRemoteInfo) GetAnthropicRbacRole() *AnthropicRbacRole {
+	if r == nil {
+		return nil
+	}
+	return r.AnthropicRbacRole
 }
 
 func (r *ResourceRemoteInfo) GetAnthropicWorkspace() *AnthropicWorkspace {

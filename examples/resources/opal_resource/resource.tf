@@ -18,6 +18,9 @@ resource "opal_resource" "my_resource" {
     alicloud_ram_role = {
       role_arn = "acs:ram::1234567890:role/MyRole"
     }
+    anthropic_rbac_role = {
+      role_id = "rbac_role_016J8xVtKpDq3Wy9ZmN2hR4s"
+    }
     anthropic_workspace = {
       workspace_id = "ws-123456"
     }
@@ -232,6 +235,8 @@ resource "opal_resource" "my_resource" {
     }
     gcp_gke_cluster = {
       cluster_name = "example-cluster-898931321"
+      location     = "us-central1"
+      project_id   = "example-project-898931321"
     }
     gcp_organization = {
       organization_id = "organizations/898931321"
