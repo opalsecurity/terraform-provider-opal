@@ -178,6 +178,12 @@ func (r *GroupResourceModel) RefreshFromSharedGroup(ctx context.Context, resp *s
 				r.RemoteInfo.AhaTeam = &tfTypes.ActiveDirectoryGroup{}
 				r.RemoteInfo.AhaTeam.GroupID = types.StringValue(resp.RemoteInfo.AhaTeam.GroupID)
 			}
+			if resp.RemoteInfo.AnthropicRbacGroup == nil {
+				r.RemoteInfo.AnthropicRbacGroup = nil
+			} else {
+				r.RemoteInfo.AnthropicRbacGroup = &tfTypes.ActiveDirectoryGroup{}
+				r.RemoteInfo.AnthropicRbacGroup.GroupID = types.StringValue(resp.RemoteInfo.AnthropicRbacGroup.GroupID)
+			}
 			if resp.RemoteInfo.AsanaTeam == nil {
 				r.RemoteInfo.AsanaTeam = nil
 			} else {
@@ -1009,6 +1015,15 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 				GroupID: groupId2,
 			}
 		}
+		var anthropicRbacGroup *shared.AnthropicRbacGroup
+		if r.RemoteInfo.AnthropicRbacGroup != nil {
+			var groupId3 string
+			groupId3 = r.RemoteInfo.AnthropicRbacGroup.GroupID.ValueString()
+
+			anthropicRbacGroup = &shared.AnthropicRbacGroup{
+				GroupID: groupId3,
+			}
+		}
 		var asanaTeam *shared.AsanaTeam
 		if r.RemoteInfo.AsanaTeam != nil {
 			var teamGid string
@@ -1027,65 +1042,65 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var awsSsoGroup *shared.AwsSsoGroup
 		if r.RemoteInfo.AwsSsoGroup != nil {
-			var groupId3 string
-			groupId3 = r.RemoteInfo.AwsSsoGroup.GroupID.ValueString()
+			var groupId4 string
+			groupId4 = r.RemoteInfo.AwsSsoGroup.GroupID.ValueString()
 
 			awsSsoGroup = &shared.AwsSsoGroup{
-				GroupID: groupId3,
+				GroupID: groupId4,
 			}
 		}
 		var axiomGroup *shared.AxiomGroup
 		if r.RemoteInfo.AxiomGroup != nil {
-			var groupId4 string
-			groupId4 = r.RemoteInfo.AxiomGroup.GroupID.ValueString()
+			var groupId5 string
+			groupId5 = r.RemoteInfo.AxiomGroup.GroupID.ValueString()
 
 			axiomGroup = &shared.AxiomGroup{
-				GroupID: groupId4,
+				GroupID: groupId5,
 			}
 		}
 		var azureAdMicrosoft365Group *shared.AzureAdMicrosoft365Group
 		if r.RemoteInfo.AzureAdMicrosoft365Group != nil {
-			var groupId5 string
-			groupId5 = r.RemoteInfo.AzureAdMicrosoft365Group.GroupID.ValueString()
+			var groupId6 string
+			groupId6 = r.RemoteInfo.AzureAdMicrosoft365Group.GroupID.ValueString()
 
 			azureAdMicrosoft365Group = &shared.AzureAdMicrosoft365Group{
-				GroupID: groupId5,
+				GroupID: groupId6,
 			}
 		}
 		var azureAdSecurityGroup *shared.AzureAdSecurityGroup
 		if r.RemoteInfo.AzureAdSecurityGroup != nil {
-			var groupId6 string
-			groupId6 = r.RemoteInfo.AzureAdSecurityGroup.GroupID.ValueString()
+			var groupId7 string
+			groupId7 = r.RemoteInfo.AzureAdSecurityGroup.GroupID.ValueString()
 
 			azureAdSecurityGroup = &shared.AzureAdSecurityGroup{
-				GroupID: groupId6,
+				GroupID: groupId7,
 			}
 		}
 		var bitwardenGroup *shared.BitwardenGroup
 		if r.RemoteInfo.BitwardenGroup != nil {
-			var groupId7 string
-			groupId7 = r.RemoteInfo.BitwardenGroup.GroupID.ValueString()
+			var groupId8 string
+			groupId8 = r.RemoteInfo.BitwardenGroup.GroupID.ValueString()
 
 			bitwardenGroup = &shared.BitwardenGroup{
-				GroupID: groupId7,
+				GroupID: groupId8,
 			}
 		}
 		var boxGroup *shared.BoxGroup
 		if r.RemoteInfo.BoxGroup != nil {
-			var groupId8 string
-			groupId8 = r.RemoteInfo.BoxGroup.GroupID.ValueString()
+			var groupId9 string
+			groupId9 = r.RemoteInfo.BoxGroup.GroupID.ValueString()
 
 			boxGroup = &shared.BoxGroup{
-				GroupID: groupId8,
+				GroupID: groupId9,
 			}
 		}
 		var calendlyGroup *shared.CalendlyGroup
 		if r.RemoteInfo.CalendlyGroup != nil {
-			var groupId9 string
-			groupId9 = r.RemoteInfo.CalendlyGroup.GroupID.ValueString()
+			var groupId10 string
+			groupId10 = r.RemoteInfo.CalendlyGroup.GroupID.ValueString()
 
 			calendlyGroup = &shared.CalendlyGroup{
-				GroupID: groupId9,
+				GroupID: groupId10,
 			}
 		}
 		var clickhouseRole *shared.ClickhouseRole
@@ -1099,38 +1114,38 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var confluenceGroup *shared.ConfluenceGroup
 		if r.RemoteInfo.ConfluenceGroup != nil {
-			var groupId10 string
-			groupId10 = r.RemoteInfo.ConfluenceGroup.GroupID.ValueString()
+			var groupId11 string
+			groupId11 = r.RemoteInfo.ConfluenceGroup.GroupID.ValueString()
 
 			confluenceGroup = &shared.ConfluenceGroup{
-				GroupID: groupId10,
+				GroupID: groupId11,
 			}
 		}
 		var connectorGroup *shared.ConnectorGroup
 		if r.RemoteInfo.ConnectorGroup != nil {
-			var groupId11 string
-			groupId11 = r.RemoteInfo.ConnectorGroup.GroupID.ValueString()
+			var groupId12 string
+			groupId12 = r.RemoteInfo.ConnectorGroup.GroupID.ValueString()
 
 			connectorGroup = &shared.ConnectorGroup{
-				GroupID: groupId11,
+				GroupID: groupId12,
 			}
 		}
 		var cursorGroup *shared.CursorGroup
 		if r.RemoteInfo.CursorGroup != nil {
-			var groupId12 string
-			groupId12 = r.RemoteInfo.CursorGroup.GroupID.ValueString()
+			var groupId13 string
+			groupId13 = r.RemoteInfo.CursorGroup.GroupID.ValueString()
 
 			cursorGroup = &shared.CursorGroup{
-				GroupID: groupId12,
+				GroupID: groupId13,
 			}
 		}
 		var databricksAccountGroup *shared.DatabricksAccountGroup
 		if r.RemoteInfo.DatabricksAccountGroup != nil {
-			var groupId13 string
-			groupId13 = r.RemoteInfo.DatabricksAccountGroup.GroupID.ValueString()
+			var groupId14 string
+			groupId14 = r.RemoteInfo.DatabricksAccountGroup.GroupID.ValueString()
 
 			databricksAccountGroup = &shared.DatabricksAccountGroup{
-				GroupID: groupId13,
+				GroupID: groupId14,
 			}
 		}
 		var datadogOnCallSchedule *shared.DatadogOnCallSchedule
@@ -1153,11 +1168,11 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var docusignGroup *shared.DocusignGroup
 		if r.RemoteInfo.DocusignGroup != nil {
-			var groupId14 string
-			groupId14 = r.RemoteInfo.DocusignGroup.GroupID.ValueString()
+			var groupId15 string
+			groupId15 = r.RemoteInfo.DocusignGroup.GroupID.ValueString()
 
 			docusignGroup = &shared.DocusignGroup{
-				GroupID: groupId14,
+				GroupID: groupId15,
 			}
 		}
 		var docusignSigningGroup *shared.DocusignSigningGroup
@@ -1171,11 +1186,11 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var duoGroup *shared.DuoGroup
 		if r.RemoteInfo.DuoGroup != nil {
-			var groupId15 string
-			groupId15 = r.RemoteInfo.DuoGroup.GroupID.ValueString()
+			var groupId16 string
+			groupId16 = r.RemoteInfo.DuoGroup.GroupID.ValueString()
 
 			duoGroup = &shared.DuoGroup{
-				GroupID: groupId15,
+				GroupID: groupId16,
 			}
 		}
 		var githubEnterpriseTeam *shared.GithubEnterpriseTeam
@@ -1205,20 +1220,20 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var gitlabGroup *shared.GitlabGroup
 		if r.RemoteInfo.GitlabGroup != nil {
-			var groupId16 string
-			groupId16 = r.RemoteInfo.GitlabGroup.GroupID.ValueString()
+			var groupId17 string
+			groupId17 = r.RemoteInfo.GitlabGroup.GroupID.ValueString()
 
 			gitlabGroup = &shared.GitlabGroup{
-				GroupID: groupId16,
+				GroupID: groupId17,
 			}
 		}
 		var googleGroup *shared.GoogleGroup
 		if r.RemoteInfo.GoogleGroup != nil {
-			var groupId17 string
-			groupId17 = r.RemoteInfo.GoogleGroup.GroupID.ValueString()
+			var groupId18 string
+			groupId18 = r.RemoteInfo.GoogleGroup.GroupID.ValueString()
 
 			googleGroup = &shared.GoogleGroup{
-				GroupID: groupId17,
+				GroupID: groupId18,
 			}
 		}
 		var grafanaTeam *shared.GrafanaTeam
@@ -1250,20 +1265,20 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var jiraGroup *shared.JiraGroup
 		if r.RemoteInfo.JiraGroup != nil {
-			var groupId18 string
-			groupId18 = r.RemoteInfo.JiraGroup.GroupID.ValueString()
+			var groupId19 string
+			groupId19 = r.RemoteInfo.JiraGroup.GroupID.ValueString()
 
 			jiraGroup = &shared.JiraGroup{
-				GroupID: groupId18,
+				GroupID: groupId19,
 			}
 		}
 		var ldapGroup *shared.LdapGroup
 		if r.RemoteInfo.LdapGroup != nil {
-			var groupId19 string
-			groupId19 = r.RemoteInfo.LdapGroup.GroupID.ValueString()
+			var groupId20 string
+			groupId20 = r.RemoteInfo.LdapGroup.GroupID.ValueString()
 
 			ldapGroup = &shared.LdapGroup{
-				GroupID: groupId19,
+				GroupID: groupId20,
 			}
 		}
 		var linearTeam *shared.LinearTeam
@@ -1295,11 +1310,11 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var oktaGroup *shared.OktaGroup
 		if r.RemoteInfo.OktaGroup != nil {
-			var groupId20 string
-			groupId20 = r.RemoteInfo.OktaGroup.GroupID.ValueString()
+			var groupId21 string
+			groupId21 = r.RemoteInfo.OktaGroup.GroupID.ValueString()
 
 			oktaGroup = &shared.OktaGroup{
-				GroupID: groupId20,
+				GroupID: groupId21,
 			}
 		}
 		var oktaGroupRule *shared.OktaGroupRule
@@ -1313,20 +1328,20 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var oneloginGroup *shared.OneloginGroup
 		if r.RemoteInfo.OneloginGroup != nil {
-			var groupId21 string
-			groupId21 = r.RemoteInfo.OneloginGroup.GroupID.ValueString()
+			var groupId22 string
+			groupId22 = r.RemoteInfo.OneloginGroup.GroupID.ValueString()
 
 			oneloginGroup = &shared.OneloginGroup{
-				GroupID: groupId21,
+				GroupID: groupId22,
 			}
 		}
 		var oneloginRole *shared.OneloginRole
 		if r.RemoteInfo.OneloginRole != nil {
-			var groupId22 string
-			groupId22 = r.RemoteInfo.OneloginRole.GroupID.ValueString()
+			var groupId23 string
+			groupId23 = r.RemoteInfo.OneloginRole.GroupID.ValueString()
 
 			oneloginRole = &shared.OneloginRole{
-				GroupID: groupId22,
+				GroupID: groupId23,
 			}
 		}
 		var pagerdutyOnCallSchedule *shared.PagerdutyOnCallSchedule
@@ -1394,11 +1409,11 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var slackUserGroup *shared.SlackUserGroup
 		if r.RemoteInfo.SlackUserGroup != nil {
-			var groupId23 string
-			groupId23 = r.RemoteInfo.SlackUserGroup.GroupID.ValueString()
+			var groupId24 string
+			groupId24 = r.RemoteInfo.SlackUserGroup.GroupID.ValueString()
 
 			slackUserGroup = &shared.SlackUserGroup{
-				GroupID: groupId23,
+				GroupID: groupId24,
 			}
 		}
 		var snowflakeRole *shared.SnowflakeRole
@@ -1412,92 +1427,92 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var squareJob *shared.SquareJob
 		if r.RemoteInfo.SquareJob != nil {
-			var groupId24 string
-			groupId24 = r.RemoteInfo.SquareJob.GroupID.ValueString()
+			var groupId25 string
+			groupId25 = r.RemoteInfo.SquareJob.GroupID.ValueString()
 
 			squareJob = &shared.SquareJob{
-				GroupID: groupId24,
+				GroupID: groupId25,
 			}
 		}
 		var squareLocation *shared.SquareLocation
 		if r.RemoteInfo.SquareLocation != nil {
-			var groupId25 string
-			groupId25 = r.RemoteInfo.SquareLocation.GroupID.ValueString()
+			var groupId26 string
+			groupId26 = r.RemoteInfo.SquareLocation.GroupID.ValueString()
 
 			squareLocation = &shared.SquareLocation{
-				GroupID: groupId25,
+				GroupID: groupId26,
 			}
 		}
 		var tableauGroup *shared.TableauGroup
 		if r.RemoteInfo.TableauGroup != nil {
-			var groupId26 string
-			groupId26 = r.RemoteInfo.TableauGroup.GroupID.ValueString()
+			var groupId27 string
+			groupId27 = r.RemoteInfo.TableauGroup.GroupID.ValueString()
 
 			tableauGroup = &shared.TableauGroup{
-				GroupID: groupId26,
+				GroupID: groupId27,
 			}
 		}
 		var tailscaleGroup *shared.TailscaleGroup
 		if r.RemoteInfo.TailscaleGroup != nil {
-			var groupId27 string
-			groupId27 = r.RemoteInfo.TailscaleGroup.GroupID.ValueString()
+			var groupId28 string
+			groupId28 = r.RemoteInfo.TailscaleGroup.GroupID.ValueString()
 
 			tailscaleGroup = &shared.TailscaleGroup{
-				GroupID: groupId27,
+				GroupID: groupId28,
 			}
 		}
 		var twingateGroup *shared.TwingateGroup
 		if r.RemoteInfo.TwingateGroup != nil {
-			var groupId28 string
-			groupId28 = r.RemoteInfo.TwingateGroup.GroupID.ValueString()
+			var groupId29 string
+			groupId29 = r.RemoteInfo.TwingateGroup.GroupID.ValueString()
 
 			twingateGroup = &shared.TwingateGroup{
-				GroupID: groupId28,
+				GroupID: groupId29,
 			}
 		}
 		var twingateGroupSynced *shared.TwingateGroupSynced
 		if r.RemoteInfo.TwingateGroupSynced != nil {
-			var groupId29 string
-			groupId29 = r.RemoteInfo.TwingateGroupSynced.GroupID.ValueString()
+			var groupId30 string
+			groupId30 = r.RemoteInfo.TwingateGroupSynced.GroupID.ValueString()
 
 			twingateGroupSynced = &shared.TwingateGroupSynced{
-				GroupID: groupId29,
+				GroupID: groupId30,
 			}
 		}
 		var vaultIdentityGroup *shared.VaultIdentityGroup
 		if r.RemoteInfo.VaultIdentityGroup != nil {
-			var groupId30 string
-			groupId30 = r.RemoteInfo.VaultIdentityGroup.GroupID.ValueString()
+			var groupId31 string
+			groupId31 = r.RemoteInfo.VaultIdentityGroup.GroupID.ValueString()
 
 			vaultIdentityGroup = &shared.VaultIdentityGroup{
-				GroupID: groupId30,
+				GroupID: groupId31,
 			}
 		}
 		var workdayUserSecurityGroup *shared.WorkdayUserSecurityGroup
 		if r.RemoteInfo.WorkdayUserSecurityGroup != nil {
-			var groupId31 string
-			groupId31 = r.RemoteInfo.WorkdayUserSecurityGroup.GroupID.ValueString()
+			var groupId32 string
+			groupId32 = r.RemoteInfo.WorkdayUserSecurityGroup.GroupID.ValueString()
 
 			workdayUserSecurityGroup = &shared.WorkdayUserSecurityGroup{
-				GroupID: groupId31,
+				GroupID: groupId32,
 			}
 		}
 		var wrikeGroup *shared.WrikeGroup
 		if r.RemoteInfo.WrikeGroup != nil {
-			var groupId32 string
-			groupId32 = r.RemoteInfo.WrikeGroup.GroupID.ValueString()
+			var groupId33 string
+			groupId33 = r.RemoteInfo.WrikeGroup.GroupID.ValueString()
 
 			wrikeGroup = &shared.WrikeGroup{
-				GroupID: groupId32,
+				GroupID: groupId33,
 			}
 		}
 		var zendeskGroup *shared.ZendeskGroup
 		if r.RemoteInfo.ZendeskGroup != nil {
-			var groupId33 string
-			groupId33 = r.RemoteInfo.ZendeskGroup.GroupID.ValueString()
+			var groupId34 string
+			groupId34 = r.RemoteInfo.ZendeskGroup.GroupID.ValueString()
 
 			zendeskGroup = &shared.ZendeskGroup{
-				GroupID: groupId33,
+				GroupID: groupId34,
 			}
 		}
 		var zendeskOrganization *shared.ZendeskOrganization
@@ -1511,17 +1526,18 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 		}
 		var zoomGroup *shared.ZoomGroup
 		if r.RemoteInfo.ZoomGroup != nil {
-			var groupId34 string
-			groupId34 = r.RemoteInfo.ZoomGroup.GroupID.ValueString()
+			var groupId35 string
+			groupId35 = r.RemoteInfo.ZoomGroup.GroupID.ValueString()
 
 			zoomGroup = &shared.ZoomGroup{
-				GroupID: groupId34,
+				GroupID: groupId35,
 			}
 		}
 		remoteInfo = &shared.GroupRemoteInfo{
 			ActiveDirectoryGroup:     activeDirectoryGroup,
 			ActivecampaignGroup:      activecampaignGroup,
 			AhaTeam:                  ahaTeam,
+			AnthropicRbacGroup:       anthropicRbacGroup,
 			AsanaTeam:                asanaTeam,
 			AwsSsoGroup:              awsSsoGroup,
 			AxiomGroup:               axiomGroup,

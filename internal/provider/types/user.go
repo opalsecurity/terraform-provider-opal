@@ -12,6 +12,7 @@ type User struct {
 	FirstName   types.String `tfsdk:"first_name"`
 	HrIdpStatus types.String `tfsdk:"hr_idp_status"`
 	ID          types.String `tfsdk:"id"`
+	IsDeleted   types.Bool   `tfsdk:"is_deleted"`
 	LastName    types.String `tfsdk:"last_name"`
 	ManagerID   types.String `tfsdk:"manager_id"`
 	Name        types.String `tfsdk:"name"`

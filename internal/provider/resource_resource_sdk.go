@@ -89,6 +89,12 @@ func (r *ResourceResourceModel) RefreshFromSharedResource(ctx context.Context, r
 				r.RemoteInfo.AlicloudRAMRole = &tfTypes.AlicloudRAMRole{}
 				r.RemoteInfo.AlicloudRAMRole.RoleArn = types.StringValue(resp.RemoteInfo.AlicloudRAMRole.RoleArn)
 			}
+			if resp.RemoteInfo.AnthropicRbacRole == nil {
+				r.RemoteInfo.AnthropicRbacRole = nil
+			} else {
+				r.RemoteInfo.AnthropicRbacRole = &tfTypes.ClickhouseRole{}
+				r.RemoteInfo.AnthropicRbacRole.RoleID = types.StringValue(resp.RemoteInfo.AnthropicRbacRole.RoleID)
+			}
 			if resp.RemoteInfo.AnthropicWorkspace == nil {
 				r.RemoteInfo.AnthropicWorkspace = nil
 			} else {
@@ -489,6 +495,8 @@ func (r *ResourceResourceModel) RefreshFromSharedResource(ctx context.Context, r
 			} else {
 				r.RemoteInfo.GcpGkeCluster = &tfTypes.GcpGkeCluster{}
 				r.RemoteInfo.GcpGkeCluster.ClusterName = types.StringValue(resp.RemoteInfo.GcpGkeCluster.ClusterName)
+				r.RemoteInfo.GcpGkeCluster.Location = types.StringValue(resp.RemoteInfo.GcpGkeCluster.Location)
+				r.RemoteInfo.GcpGkeCluster.ProjectID = types.StringValue(resp.RemoteInfo.GcpGkeCluster.ProjectID)
 			}
 			if resp.RemoteInfo.GcpOrganization == nil {
 				r.RemoteInfo.GcpOrganization = nil
@@ -1216,6 +1224,15 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 				RoleArn: roleArn,
 			}
 		}
+		var anthropicRbacRole *shared.AnthropicRbacRole
+		if r.RemoteInfo.AnthropicRbacRole != nil {
+			var roleID string
+			roleID = r.RemoteInfo.AnthropicRbacRole.RoleID.ValueString()
+
+			anthropicRbacRole = &shared.AnthropicRbacRole{
+				RoleID: roleID,
+			}
+		}
 		var anthropicWorkspace *shared.AnthropicWorkspace
 		if r.RemoteInfo.AnthropicWorkspace != nil {
 			var workspaceID string
@@ -1384,20 +1401,20 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var axiomCustomRole *shared.AxiomCustomRole
 		if r.RemoteInfo.AxiomCustomRole != nil {
-			var roleID string
-			roleID = r.RemoteInfo.AxiomCustomRole.RoleID.ValueString()
+			var roleId1 string
+			roleId1 = r.RemoteInfo.AxiomCustomRole.RoleID.ValueString()
 
 			axiomCustomRole = &shared.AxiomCustomRole{
-				RoleID: roleID,
+				RoleID: roleId1,
 			}
 		}
 		var axiomRole *shared.AxiomRole
 		if r.RemoteInfo.AxiomRole != nil {
-			var roleId1 string
-			roleId1 = r.RemoteInfo.AxiomRole.RoleID.ValueString()
+			var roleId2 string
+			roleId2 = r.RemoteInfo.AxiomRole.RoleID.ValueString()
 
 			axiomRole = &shared.AxiomRole{
-				RoleID: roleId1,
+				RoleID: roleId2,
 			}
 		}
 		var azureDevopsOrganization *shared.AzureDevopsOrganization
@@ -1618,11 +1635,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var clickhouseConsoleRole *shared.ClickhouseConsoleRole
 		if r.RemoteInfo.ClickhouseConsoleRole != nil {
-			var roleId2 string
-			roleId2 = r.RemoteInfo.ClickhouseConsoleRole.RoleID.ValueString()
+			var roleId3 string
+			roleId3 = r.RemoteInfo.ClickhouseConsoleRole.RoleID.ValueString()
 
 			clickhouseConsoleRole = &shared.ClickhouseConsoleRole{
-				RoleID: roleId2,
+				RoleID: roleId3,
 			}
 		}
 		var clickhouseDatabase *shared.ClickhouseDatabase
@@ -1649,11 +1666,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var coupaRole *shared.CoupaRole
 		if r.RemoteInfo.CoupaRole != nil {
-			var roleId3 string
-			roleId3 = r.RemoteInfo.CoupaRole.RoleID.ValueString()
+			var roleId4 string
+			roleId4 = r.RemoteInfo.CoupaRole.RoleID.ValueString()
 
 			coupaRole = &shared.CoupaRole{
-				RoleID: roleId3,
+				RoleID: roleId4,
 			}
 		}
 		var cursorOrganization *shared.CursorOrganization
@@ -1780,20 +1797,20 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var datadogRole *shared.DatadogRole
 		if r.RemoteInfo.DatadogRole != nil {
-			var roleId4 string
-			roleId4 = r.RemoteInfo.DatadogRole.RoleID.ValueString()
+			var roleId5 string
+			roleId5 = r.RemoteInfo.DatadogRole.RoleID.ValueString()
 
 			datadogRole = &shared.DatadogRole{
-				RoleID: roleId4,
+				RoleID: roleId5,
 			}
 		}
 		var datastaxAstraRole *shared.DatastaxAstraRole
 		if r.RemoteInfo.DatastaxAstraRole != nil {
-			var roleId5 string
-			roleId5 = r.RemoteInfo.DatastaxAstraRole.RoleID.ValueString()
+			var roleId6 string
+			roleId6 = r.RemoteInfo.DatastaxAstraRole.RoleID.ValueString()
 
 			datastaxAstraRole = &shared.DatastaxAstraRole{
-				RoleID: roleId5,
+				RoleID: roleId6,
 			}
 		}
 		var devinOrganization *shared.DevinOrganization
@@ -1807,11 +1824,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var devinRole *shared.DevinRole
 		if r.RemoteInfo.DevinRole != nil {
-			var roleId6 string
-			roleId6 = r.RemoteInfo.DevinRole.RoleID.ValueString()
+			var roleId7 string
+			roleId7 = r.RemoteInfo.DevinRole.RoleID.ValueString()
 
 			devinRole = &shared.DevinRole{
-				RoleID: roleId6,
+				RoleID: roleId7,
 			}
 		}
 		var docusignPermissionProfile *shared.DocusignPermissionProfile
@@ -1902,8 +1919,16 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			var clusterName string
 			clusterName = r.RemoteInfo.GcpGkeCluster.ClusterName.ValueString()
 
+			var location string
+			location = r.RemoteInfo.GcpGkeCluster.Location.ValueString()
+
+			var projectId4 string
+			projectId4 = r.RemoteInfo.GcpGkeCluster.ProjectID.ValueString()
+
 			gcpGkeCluster = &shared.GcpGkeCluster{
 				ClusterName: clusterName,
+				Location:    location,
+				ProjectID:   projectId4,
 			}
 		}
 		var gcpOrganization *shared.GcpOrganization
@@ -1917,11 +1942,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var gcpProject *shared.GcpProject
 		if r.RemoteInfo.GcpProject != nil {
-			var projectId4 string
-			projectId4 = r.RemoteInfo.GcpProject.ProjectID.ValueString()
+			var projectId5 string
+			projectId5 = r.RemoteInfo.GcpProject.ProjectID.ValueString()
 
 			gcpProject = &shared.GcpProject{
-				ProjectID: projectId4,
+				ProjectID: projectId5,
 			}
 		}
 		var gcpServiceAccount *shared.GcpServiceAccount
@@ -1929,15 +1954,15 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			var email string
 			email = r.RemoteInfo.GcpServiceAccount.Email.ValueString()
 
-			var projectId5 string
-			projectId5 = r.RemoteInfo.GcpServiceAccount.ProjectID.ValueString()
+			var projectId6 string
+			projectId6 = r.RemoteInfo.GcpServiceAccount.ProjectID.ValueString()
 
 			var serviceAccountID string
 			serviceAccountID = r.RemoteInfo.GcpServiceAccount.ServiceAccountID.ValueString()
 
 			gcpServiceAccount = &shared.GcpServiceAccount{
 				Email:            email,
-				ProjectID:        projectId5,
+				ProjectID:        projectId6,
 				ServiceAccountID: serviceAccountID,
 			}
 		}
@@ -1946,21 +1971,21 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			var instanceId4 string
 			instanceId4 = r.RemoteInfo.GcpSQLInstance.InstanceID.ValueString()
 
-			var projectId6 string
-			projectId6 = r.RemoteInfo.GcpSQLInstance.ProjectID.ValueString()
+			var projectId7 string
+			projectId7 = r.RemoteInfo.GcpSQLInstance.ProjectID.ValueString()
 
 			gcpSQLInstance = &shared.GcpSQLInstance{
 				InstanceID: instanceId4,
-				ProjectID:  projectId6,
+				ProjectID:  projectId7,
 			}
 		}
 		var githubEnterpriseRole *shared.GithubEnterpriseRole
 		if r.RemoteInfo.GithubEnterpriseRole != nil {
-			var roleId7 string
-			roleId7 = r.RemoteInfo.GithubEnterpriseRole.RoleID.ValueString()
+			var roleId8 string
+			roleId8 = r.RemoteInfo.GithubEnterpriseRole.RoleID.ValueString()
 
 			githubEnterpriseRole = &shared.GithubEnterpriseRole{
-				RoleID: roleId7,
+				RoleID: roleId8,
 			}
 		}
 		var githubOrg *shared.GithubOrg
@@ -1980,12 +2005,12 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			} else {
 				orgName1 = nil
 			}
-			var roleId8 string
-			roleId8 = r.RemoteInfo.GithubOrgRole.RoleID.ValueString()
+			var roleId9 string
+			roleId9 = r.RemoteInfo.GithubOrgRole.RoleID.ValueString()
 
 			githubOrgRole = &shared.GithubOrgRole{
 				OrgName: orgName1,
-				RoleID:  roleId8,
+				RoleID:  roleId9,
 			}
 		}
 		var githubRepo *shared.GithubRepo
@@ -2006,20 +2031,20 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var gitlabProject *shared.GitlabProject
 		if r.RemoteInfo.GitlabProject != nil {
-			var projectId7 string
-			projectId7 = r.RemoteInfo.GitlabProject.ProjectID.ValueString()
+			var projectId8 string
+			projectId8 = r.RemoteInfo.GitlabProject.ProjectID.ValueString()
 
 			gitlabProject = &shared.GitlabProject{
-				ProjectID: projectId7,
+				ProjectID: projectId8,
 			}
 		}
 		var googleWorkspaceRole *shared.GoogleWorkspaceRole
 		if r.RemoteInfo.GoogleWorkspaceRole != nil {
-			var roleId9 string
-			roleId9 = r.RemoteInfo.GoogleWorkspaceRole.RoleID.ValueString()
+			var roleId10 string
+			roleId10 = r.RemoteInfo.GoogleWorkspaceRole.RoleID.ValueString()
 
 			googleWorkspaceRole = &shared.GoogleWorkspaceRole{
-				RoleID: roleId9,
+				RoleID: roleId10,
 			}
 		}
 		var grafanaDashboard *shared.GrafanaDashboard
@@ -2051,11 +2076,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var hubspotRole *shared.HubspotRole
 		if r.RemoteInfo.HubspotRole != nil {
-			var roleId10 string
-			roleId10 = r.RemoteInfo.HubspotRole.RoleID.ValueString()
+			var roleId11 string
+			roleId11 = r.RemoteInfo.HubspotRole.RoleID.ValueString()
 
 			hubspotRole = &shared.HubspotRole{
-				RoleID: roleId10,
+				RoleID: roleId11,
 			}
 		}
 		var ilevelAdvancedRole *shared.IlevelAdvancedRole
@@ -2078,11 +2103,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var linearProject *shared.LinearProject
 		if r.RemoteInfo.LinearProject != nil {
-			var projectId8 string
-			projectId8 = r.RemoteInfo.LinearProject.ProjectID.ValueString()
+			var projectId9 string
+			projectId9 = r.RemoteInfo.LinearProject.ProjectID.ValueString()
 
 			linearProject = &shared.LinearProject{
-				ProjectID: projectId8,
+				ProjectID: projectId9,
 			}
 		}
 		var miroBoard *shared.MiroBoard
@@ -2105,11 +2130,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var netsuiteRole *shared.NetsuiteRole
 		if r.RemoteInfo.NetsuiteRole != nil {
-			var roleId11 string
-			roleId11 = r.RemoteInfo.NetsuiteRole.RoleID.ValueString()
+			var roleId12 string
+			roleId12 = r.RemoteInfo.NetsuiteRole.RoleID.ValueString()
 
 			netsuiteRole = &shared.NetsuiteRole{
-				RoleID: roleId11,
+				RoleID: roleId12,
 			}
 		}
 		var oktaApp *shared.OktaApp
@@ -2123,11 +2148,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var oktaCustomRole *shared.OktaCustomRole
 		if r.RemoteInfo.OktaCustomRole != nil {
-			var roleId12 string
-			roleId12 = r.RemoteInfo.OktaCustomRole.RoleID.ValueString()
+			var roleId13 string
+			roleId13 = r.RemoteInfo.OktaCustomRole.RoleID.ValueString()
 
 			oktaCustomRole = &shared.OktaCustomRole{
-				RoleID: roleId12,
+				RoleID: roleId13,
 			}
 		}
 		var oktaStandardRole *shared.OktaStandardRole
@@ -2150,33 +2175,33 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var openaiPlatformProject *shared.OpenaiPlatformProject
 		if r.RemoteInfo.OpenaiPlatformProject != nil {
-			var projectId9 string
-			projectId9 = r.RemoteInfo.OpenaiPlatformProject.ProjectID.ValueString()
+			var projectId10 string
+			projectId10 = r.RemoteInfo.OpenaiPlatformProject.ProjectID.ValueString()
 
 			openaiPlatformProject = &shared.OpenaiPlatformProject{
-				ProjectID: projectId9,
+				ProjectID: projectId10,
 			}
 		}
 		var openaiPlatformServiceAccount *shared.OpenaiPlatformServiceAccount
 		if r.RemoteInfo.OpenaiPlatformServiceAccount != nil {
-			var projectId10 string
-			projectId10 = r.RemoteInfo.OpenaiPlatformServiceAccount.ProjectID.ValueString()
+			var projectId11 string
+			projectId11 = r.RemoteInfo.OpenaiPlatformServiceAccount.ProjectID.ValueString()
 
 			var serviceAccountId1 string
 			serviceAccountId1 = r.RemoteInfo.OpenaiPlatformServiceAccount.ServiceAccountID.ValueString()
 
 			openaiPlatformServiceAccount = &shared.OpenaiPlatformServiceAccount{
-				ProjectID:        projectId10,
+				ProjectID:        projectId11,
 				ServiceAccountID: serviceAccountId1,
 			}
 		}
 		var oracleFusionRole *shared.OracleFusionRole
 		if r.RemoteInfo.OracleFusionRole != nil {
-			var roleId13 string
-			roleId13 = r.RemoteInfo.OracleFusionRole.RoleID.ValueString()
+			var roleId14 string
+			roleId14 = r.RemoteInfo.OracleFusionRole.RoleID.ValueString()
 
 			oracleFusionRole = &shared.OracleFusionRole{
-				RoleID: roleId13,
+				RoleID: roleId14,
 			}
 		}
 		var pagerdutyRole *shared.PagerdutyRole
@@ -2239,11 +2264,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var salesforceRole *shared.SalesforceRole
 		if r.RemoteInfo.SalesforceRole != nil {
-			var roleId14 string
-			roleId14 = r.RemoteInfo.SalesforceRole.RoleID.ValueString()
+			var roleId15 string
+			roleId15 = r.RemoteInfo.SalesforceRole.RoleID.ValueString()
 
 			salesforceRole = &shared.SalesforceRole{
-				RoleID: roleId14,
+				RoleID: roleId15,
 			}
 		}
 		var slackOrganization *shared.SlackOrganization
@@ -2377,29 +2402,29 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var vercelProject *shared.VercelProject
 		if r.RemoteInfo.VercelProject != nil {
-			var projectId11 string
-			projectId11 = r.RemoteInfo.VercelProject.ProjectID.ValueString()
+			var projectId12 string
+			projectId12 = r.RemoteInfo.VercelProject.ProjectID.ValueString()
 
 			vercelProject = &shared.VercelProject{
-				ProjectID: projectId11,
+				ProjectID: projectId12,
 			}
 		}
 		var vercelRole *shared.VercelRole
 		if r.RemoteInfo.VercelRole != nil {
-			var roleId15 string
-			roleId15 = r.RemoteInfo.VercelRole.RoleID.ValueString()
+			var roleId16 string
+			roleId16 = r.RemoteInfo.VercelRole.RoleID.ValueString()
 
 			vercelRole = &shared.VercelRole{
-				RoleID: roleId15,
+				RoleID: roleId16,
 			}
 		}
 		var workdayRole *shared.WorkdayRole
 		if r.RemoteInfo.WorkdayRole != nil {
-			var roleId16 string
-			roleId16 = r.RemoteInfo.WorkdayRole.RoleID.ValueString()
+			var roleId17 string
+			roleId17 = r.RemoteInfo.WorkdayRole.RoleID.ValueString()
 
 			workdayRole = &shared.WorkdayRole{
-				RoleID: roleId16,
+				RoleID: roleId17,
 			}
 		}
 		var wrikeUserType *shared.WrikeUserType
@@ -2413,11 +2438,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var zendeskRole *shared.ZendeskRole
 		if r.RemoteInfo.ZendeskRole != nil {
-			var roleId17 string
-			roleId17 = r.RemoteInfo.ZendeskRole.RoleID.ValueString()
+			var roleId18 string
+			roleId18 = r.RemoteInfo.ZendeskRole.RoleID.ValueString()
 
 			zendeskRole = &shared.ZendeskRole{
-				RoleID: roleId17,
+				RoleID: roleId18,
 			}
 		}
 		var zoomLicense *shared.ZoomLicense
@@ -2431,16 +2456,17 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var zoomRole *shared.ZoomRole
 		if r.RemoteInfo.ZoomRole != nil {
-			var roleId18 string
-			roleId18 = r.RemoteInfo.ZoomRole.RoleID.ValueString()
+			var roleId19 string
+			roleId19 = r.RemoteInfo.ZoomRole.RoleID.ValueString()
 
 			zoomRole = &shared.ZoomRole{
-				RoleID: roleId18,
+				RoleID: roleId19,
 			}
 		}
 		remoteInfo = &shared.ResourceRemoteInfo{
 			AlicloudEcsInstance:               alicloudEcsInstance,
 			AlicloudRAMRole:                   alicloudRAMRole,
+			AnthropicRbacRole:                 anthropicRbacRole,
 			AnthropicWorkspace:                anthropicWorkspace,
 			AsanaWorkspace:                    asanaWorkspace,
 			AwsAccount:                        awsAccount,

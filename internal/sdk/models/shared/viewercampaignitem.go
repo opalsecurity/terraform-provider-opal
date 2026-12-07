@@ -139,8 +139,10 @@ type ViewerCampaignItem struct {
 	EntityType EntityTypeEnum `json:"entity_type"`
 	// When the access expires, if set.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
-	// When the access was originally granted.
-	GrantedAt time.Time `json:"granted_at"`
+	// When the access was originally granted. Null for indirect access when the grant
+	// time of any hop on any path is unknown.
+	//
+	GrantedAt *time.Time `json:"granted_at,omitempty"`
 	// Optional note from the reviewer.
 	Note *string `json:"note,omitempty"`
 	// Pending decision staged by the viewer, if any.
@@ -232,9 +234,9 @@ func (v *ViewerCampaignItem) GetExpiresAt() *time.Time {
 	return v.ExpiresAt
 }
 
-func (v *ViewerCampaignItem) GetGrantedAt() time.Time {
+func (v *ViewerCampaignItem) GetGrantedAt() *time.Time {
 	if v == nil {
-		return time.Time{}
+		return nil
 	}
 	return v.GrantedAt
 }

@@ -32,11 +32,12 @@ type UsersDataSource struct {
 
 // UsersDataSourceModel describes the data model.
 type UsersDataSourceModel struct {
-	Cursor   types.String   `queryParam:"style=form,explode=true,name=cursor" tfsdk:"cursor"`
-	Next     types.String   `tfsdk:"next"`
-	PageSize types.Int64    `queryParam:"style=form,explode=true,name=page_size" tfsdk:"page_size"`
-	Previous types.String   `tfsdk:"previous"`
-	Results  []tfTypes.User `tfsdk:"results"`
+	Cursor         types.String   `queryParam:"style=form,explode=true,name=cursor" tfsdk:"cursor"`
+	IncludeDeleted types.Bool     `queryParam:"style=form,explode=true,name=include_deleted" tfsdk:"include_deleted"`
+	Next           types.String   `tfsdk:"next"`
+	PageSize       types.Int64    `queryParam:"style=form,explode=true,name=page_size" tfsdk:"page_size"`
+	Previous       types.String   `tfsdk:"previous"`
+	Results        []tfTypes.User `tfsdk:"results"`
 }
 
 // Metadata returns the data source type name.
@@ -53,6 +54,10 @@ func (r *UsersDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 			"cursor": schema.StringAttribute{
 				Optional:    true,
 				Description: `The pagination cursor value.`,
+			},
+			"include_deleted": schema.BoolAttribute{
+				Optional:    true,
+				Description: `Whether to include soft-deleted users. Subject to the same read permissions as active users. Soft-deleted rows still follow this endpoint's usual membership rules (agent-labeled identities that appear on the Users page; classic service accounts are not included). Defaults to false.`,
 			},
 			"next": schema.StringAttribute{
 				Computed:    true,
@@ -88,6 +93,10 @@ func (r *UsersDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 						"id": schema.StringAttribute{
 							Computed:    true,
 							Description: `The ID of the user.`,
+						},
+						"is_deleted": schema.BoolAttribute{
+							Computed:    true,
+							Description: `True if the user has been soft-deleted. Omitted otherwise. Deleted users are only returned when the request sets ` + "`" + `include_deleted` + "`" + `.`,
 						},
 						"last_name": schema.StringAttribute{
 							Computed:    true,

@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.969.4
+// Generated from OpenAPI doc version 1.0 and generator version 2.969.7
 
 import (
 	"context"
@@ -76,6 +76,8 @@ type OpalAPI struct {
 	EventStreams *EventStreams
 	// Operations related to events
 	Events *Events
+	// Operations related to the current user's favorites
+	Favorites *Favorites
 	// Operations related to group bindings
 	GroupBindings *GroupBindings
 	// Operations related to groups
@@ -84,6 +86,10 @@ type OpalAPI struct {
 	IdpGroupMappings *IdpGroupMappings
 	// Operations related to the API IP allowlist (IP zones and its enforcement setting)
 	IPACL *IPACL
+	// Operations related to org AI provider credentials (Anthropic API, Amazon Bedrock, AI gateway)
+	LlmIntegrations *LlmIntegrations
+	// Operations related to org AI Features LLM provider selection
+	LlmSettings *LlmSettings
 	// Operations related to message channels
 	MessageChannels *MessageChannels
 	// Operations related to non-human identities
@@ -103,6 +109,8 @@ type OpalAPI struct {
 	Resources *Resources
 	// Operations related to role assignments (general grants between an entity and a principal)
 	RoleAssignments *RoleAssignments
+	// Operations related to scheduled grants (approved access waiting for its start time)
+	ScheduledGrants *ScheduledGrants
 	// Operations related to service users (non-human identities owned by a team)
 	ServiceUsers *ServiceUsers
 	// Operations related to sessions
@@ -193,9 +201,9 @@ func New(opts ...SDKOption) *OpalAPI {
 	sdk := &OpalAPI{
 		SDKVersion: "3.11.16",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.11.16 2.969.4 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 3.11.16 2.969.7 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
 			SDKVersion:        "3.11.16",
-			GenVersion:        "2.969.4",
+			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
@@ -227,10 +235,13 @@ func New(opts ...SDKOption) *OpalAPI {
 	sdk.Delegations = newDelegations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.EventStreams = newEventStreams(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Events = newEvents(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Favorites = newFavorites(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.GroupBindings = newGroupBindings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Groups = newGroups(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.IdpGroupMappings = newIdpGroupMappings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.IPACL = newIPACL(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LlmIntegrations = newLlmIntegrations(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LlmSettings = newLlmSettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.MessageChannels = newMessageChannels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.NonHumanIdentities = newNonHumanIdentities(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.OnCallSchedules = newOnCallSchedules(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -241,6 +252,7 @@ func New(opts ...SDKOption) *OpalAPI {
 	sdk.Requests = newRequests(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Resources = newResources(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.RoleAssignments = newRoleAssignments(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ScheduledGrants = newScheduledGrants(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ServiceUsers = newServiceUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Sessions = newSessions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Tags = newTags(sdk, sdk.sdkConfiguration, sdk.hooks)
