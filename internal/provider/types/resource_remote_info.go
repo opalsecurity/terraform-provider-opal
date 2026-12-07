@@ -6,6 +6,7 @@ package types
 type ResourceRemoteInfo struct {
 	AlicloudEcsInstance               *AlicloudEcsInstance               `tfsdk:"alicloud_ecs_instance"`
 	AlicloudRAMRole                   *AlicloudRAMRole                   `tfsdk:"alicloud_ram_role"`
+	AnthropicRbacRole                 *ClickhouseRole                    `tfsdk:"anthropic_rbac_role"`
 	AnthropicWorkspace                *AnthropicWorkspace                `tfsdk:"anthropic_workspace"`
 	AsanaWorkspace                    *AsanaWorkspace                    `tfsdk:"asana_workspace"`
 	AwsAccount                        *AwsAccount                        `tfsdk:"aws_account"`

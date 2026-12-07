@@ -178,6 +178,12 @@ func (r *GroupDataSourceModel) RefreshFromSharedGroup(ctx context.Context, resp 
 				r.RemoteInfo.AhaTeam = &tfTypes.ActiveDirectoryGroup{}
 				r.RemoteInfo.AhaTeam.GroupID = types.StringValue(resp.RemoteInfo.AhaTeam.GroupID)
 			}
+			if resp.RemoteInfo.AnthropicRbacGroup == nil {
+				r.RemoteInfo.AnthropicRbacGroup = nil
+			} else {
+				r.RemoteInfo.AnthropicRbacGroup = &tfTypes.ActiveDirectoryGroup{}
+				r.RemoteInfo.AnthropicRbacGroup.GroupID = types.StringValue(resp.RemoteInfo.AnthropicRbacGroup.GroupID)
+			}
 			if resp.RemoteInfo.AsanaTeam == nil {
 				r.RemoteInfo.AsanaTeam = nil
 			} else {

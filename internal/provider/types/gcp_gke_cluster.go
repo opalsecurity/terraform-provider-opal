@@ -9,4 +9,6 @@ import (
 
 type GcpGkeCluster struct {
 	ClusterName types.String `tfsdk:"cluster_name"`
+	Location    types.String `tfsdk:"location"`
+	ProjectID   types.String `tfsdk:"project_id"`
 }

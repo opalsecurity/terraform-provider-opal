@@ -41,6 +41,7 @@ const (
 	GroupTypeEnumClickhouseRole           GroupTypeEnum = "CLICKHOUSE_ROLE"
 	GroupTypeEnumSlackUserGroup           GroupTypeEnum = "SLACK_USER_GROUP"
 	GroupTypeEnumCursorGroup              GroupTypeEnum = "CURSOR_GROUP"
+	GroupTypeEnumAnthropicRbacGroup       GroupTypeEnum = "ANTHROPIC_RBAC_GROUP"
 	GroupTypeEnumTwingateGroup            GroupTypeEnum = "TWINGATE_GROUP"
 	GroupTypeEnumTwingateGroupSynced      GroupTypeEnum = "TWINGATE_GROUP_SYNCED"
 	GroupTypeEnumZendeskGroup             GroupTypeEnum = "ZENDESK_GROUP"
@@ -110,6 +111,7 @@ func GroupTypeEnumValues() []GroupTypeEnum {
 		GroupTypeEnumClickhouseRole,
 		GroupTypeEnumSlackUserGroup,
 		GroupTypeEnumCursorGroup,
+		GroupTypeEnumAnthropicRbacGroup,
 		GroupTypeEnumTwingateGroup,
 		GroupTypeEnumTwingateGroupSynced,
 		GroupTypeEnumZendeskGroup,
@@ -206,6 +208,8 @@ func (e *GroupTypeEnum) UnmarshalJSON(data []byte) error {
 	case "SLACK_USER_GROUP":
 		fallthrough
 	case "CURSOR_GROUP":
+		fallthrough
+	case "ANTHROPIC_RBAC_GROUP":
 		fallthrough
 	case "TWINGATE_GROUP":
 		fallthrough
