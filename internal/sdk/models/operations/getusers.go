@@ -4,6 +4,7 @@
 package operations
 
 import (
+	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk/internal/utils"
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk/models/shared"
 	"net/http"
 )
@@ -11,8 +12,21 @@ import (
 type GetUsersRequest struct {
 	// The pagination cursor value.
 	Cursor *string `queryParam:"style=form,explode=true,name=cursor"`
+	// Whether to include soft-deleted users. Subject to the same read permissions as active users. Soft-deleted rows still follow this endpoint's usual membership rules (agent-labeled identities that appear on the Users page; classic service accounts are not included). Defaults to false.
+	IncludeDeleted *bool `default:"false" queryParam:"style=form,explode=true,name=include_deleted"`
 	// Number of results to return per page. Default is 200.
 	PageSize *int64 `queryParam:"style=form,explode=true,name=page_size"`
+}
+
+func (g GetUsersRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetUsersRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetUsersRequest) GetCursor() *string {
@@ -20,6 +34,13 @@ func (g *GetUsersRequest) GetCursor() *string {
 		return nil
 	}
 	return g.Cursor
+}
+
+func (g *GetUsersRequest) GetIncludeDeleted() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.IncludeDeleted
 }
 
 func (g *GetUsersRequest) GetPageSize() *int64 {

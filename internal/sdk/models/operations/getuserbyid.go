@@ -4,13 +4,34 @@
 package operations
 
 import (
+	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk/internal/utils"
 	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk/models/shared"
 	"net/http"
 )
 
 type GetUserByIDRequest struct {
+	// Whether to include a soft-deleted user. Subject to the same read permissions as active users. Defaults to false.
+	IncludeDeleted *bool `default:"false" queryParam:"style=form,explode=true,name=include_deleted"`
 	// The ID of the user.
 	UserID string `pathParam:"style=simple,explode=true,name=user_id"`
+}
+
+func (g GetUserByIDRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetUserByIDRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (g *GetUserByIDRequest) GetIncludeDeleted() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.IncludeDeleted
 }
 
 func (g *GetUserByIDRequest) GetUserID() string {
