@@ -76,7 +76,6 @@ func (r *LlmIntegrationResource) Schema(ctx context.Context, req resource.Schema
 							`write-only and never returned.`,
 					},
 					"headers": schema.ListNestedAttribute{
-						Computed: true,
 						Optional: true,
 						NestedObject: schema.NestedAttributeObject{
 							Validators: []validator.Object{
