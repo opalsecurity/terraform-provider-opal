@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v3.11.18
+ - Adds `opal_llm_integration` (org-level `ANTHROPIC_API`, `BEDROCK`, or `LLM_GATEWAY` credentials, at most one per `type`) and `opal_llm_settings` (which provider AI Features use), plus matching data sources, backed by `/llm-integrations` and `/llm-settings`. `api_key` and gateway header values are Sensitive and never read back, so a rotated key only shows as an in-place update; removing `gateway.headers` from config clears them on the gateway; changing `type` replaces the integration. `opal_llm_settings` exposes the API's `provider` as `llm_provider` (`provider` is reserved in Terraform). `bedrock_region` is Optional-only: omitting it (or `null`) clears the region, `""` is rejected at plan, and setting it with any provider other than `BEDROCK` fails at apply. Destroying `opal_llm_settings` resets the provider to `ANTHROPIC`; it has no import (singleton, no id). (PROD-1704)
+ - Regenerates from the prod OpenAPI, which adds Computed attributes for actions a service user takes on a person's behalf: `acting_user_id`, `acting_user_email`, and `acting_user_name` on `opal_events` events, and `decided_via_user_id` on request reviewers in `opal_requests`. Read-only, so existing configs see no diff.
+ - **Requires** an Opal API that serves `/llm-integrations` and `/llm-settings` (current SaaS; on-prem hosts must be past that release). Creating an `ANTHROPIC_API` integration live-verifies the key, and `LLM_GATEWAY` requires the AI gateway feature to be enabled for the org.
+
+## v3.11.17
  - Adds `opal_request_template` resource and `opal_request_template` / `opal_request_template_list` data sources for managing custom access request templates (SHORT_TEXT, MULTI_CHOICE, CALLOUT). Callout `name` is Optional+Computed (API generates `callout-N` when omitted). (PROD-775)
 
 ## v3.11.16

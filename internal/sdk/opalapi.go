@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.969.7
+// Generated from OpenAPI doc version 1.0 and generator version 2.970.2
 
 import (
 	"context"
@@ -86,6 +86,10 @@ type OpalAPI struct {
 	IdpGroupMappings *IdpGroupMappings
 	// Operations related to the API IP allowlist (IP zones and its enforcement setting)
 	IPACL *IPACL
+	// Operations related to org AI provider credentials (Anthropic API, Amazon Bedrock, AI gateway)
+	LlmIntegrations *LlmIntegrations
+	// Operations related to org AI Features LLM provider selection
+	LlmSettings *LlmSettings
 	// Operations related to message channels
 	MessageChannels *MessageChannels
 	// Operations related to non-human identities
@@ -195,11 +199,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *OpalAPI {
 	sdk := &OpalAPI{
-		SDKVersion: "3.11.17",
+		SDKVersion: "3.11.18",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.11.17 2.969.7 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
-			SDKVersion:        "3.11.17",
-			GenVersion:        "2.969.7",
+			UserAgent:         "speakeasy-sdk/terraform 3.11.18 2.970.2 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
+			SDKVersion:        "3.11.18",
+			GenVersion:        "2.970.2",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
@@ -236,6 +240,8 @@ func New(opts ...SDKOption) *OpalAPI {
 	sdk.Groups = newGroups(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.IdpGroupMappings = newIdpGroupMappings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.IPACL = newIPACL(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LlmIntegrations = newLlmIntegrations(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LlmSettings = newLlmSettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.MessageChannels = newMessageChannels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.NonHumanIdentities = newNonHumanIdentities(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.OnCallSchedules = newOnCallSchedules(sdk, sdk.sdkConfiguration, sdk.hooks)

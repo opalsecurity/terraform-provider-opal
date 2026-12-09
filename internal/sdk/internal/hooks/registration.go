@@ -19,6 +19,8 @@ func initHooks(h *Hooks) {
 	h.registerBeforeRequestHook(accessRuleQuery)
 	h.registerAfterSuccessHook(accessRuleQuery)
 
+	h.registerBeforeRequestHook(&llmGatewayHeadersHook{})
+
 	// exampleHook := &ExampleHook{}
 	// h.registerBeforeRequestHook(exampleHook)
 	// h.registerAfterErrorHook(exampleHook)

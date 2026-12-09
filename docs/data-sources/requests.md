@@ -142,6 +142,7 @@ Read-Only:
 
 Read-Only:
 
+- `decided_via_user_id` (String) The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.
 - `full_name` (String) The user's full name.
 - `id` (String) The unique identifier of the reviewer
 - `status` (String) The status of this reviewer's review
@@ -173,6 +174,7 @@ Read-Only:
 
 Read-Only:
 
+- `decided_via_user_id` (String) The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.
 - `full_name` (String) The user's full name.
 - `id` (String) The unique identifier of the reviewer
 - `status` (String) The status of this reviewer's review

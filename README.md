@@ -31,7 +31,7 @@ terraform {
   required_providers {
     opal = {
       source  = "opalsecurity/opal"
-      version = "3.11.16"
+      version = "3.11.18"
     }
   }
 }
@@ -82,6 +82,8 @@ Available configuration:
 * [opal_group_tag](docs/resources/group_tag.md)
 * [opal_group_user](docs/resources/group_user.md)
 * [opal_idp_group_mappings](docs/resources/idp_group_mappings.md)
+* [opal_llm_integration](docs/resources/llm_integration.md)
+* [opal_llm_settings](docs/resources/llm_settings.md)
 * [opal_message_channel](docs/resources/message_channel.md)
 * [opal_on_call_schedule](docs/resources/on_call_schedule.md)
 * [opal_owner](docs/resources/owner.md)
@@ -116,6 +118,8 @@ Available configuration:
 * [opal_group_users](docs/data-sources/group_users.md)
 * [opal_group_list](docs/data-sources/group_list.md)
 * [opal_idp_group_mappings](docs/data-sources/idp_group_mappings.md)
+* [opal_llm_integration](docs/data-sources/llm_integration.md)
+* [opal_llm_settings](docs/data-sources/llm_settings.md)
 * [opal_message_channel](docs/data-sources/message_channel.md)
 * [opal_message_channel_list](docs/data-sources/message_channel_list.md)
 * [opal_on_call_schedule](docs/data-sources/on_call_schedule.md)

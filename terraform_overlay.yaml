@@ -2996,3 +2996,140 @@ actions:
         statusCodes:
           - 429
         retryConnectionErrors: true
+
+  # ----------------------------------------------------- LLM integrations (PROD-1704)
+  # Org-level AI provider credentials: at most one per `type`. Modelled on the
+  # Paladin / OpalScript blocks above.
+  - target: $["components"]["schemas"]["LlmIntegration"]
+    update:
+      x-speakeasy-entity: LlmIntegration
+  - target: $["components"]["schemas"]["LlmIntegration"]["properties"]["llm_integration_id"]
+    update:
+      x-speakeasy-name-override: id
+  - target: $["components"]["schemas"]["LlmIntegration"]["properties"]["llm_integration_id"]
+    update:
+      x-speakeasy-param-suppress-computed-diff: true
+  # `type` is fixed at creation: UpdateLlmIntegrationInfo has no `type`, so a
+  # change must replace the integration.
+  - target: $["components"]["schemas"]["LlmIntegration"]["properties"]["type"]
+    update:
+      x-speakeasy-param-force-new: true
+  - target: $["components"]["schemas"]["CreateLlmIntegrationInfo"]["properties"]["type"]
+    update:
+      x-speakeasy-param-force-new: true
+  # Write-only secrets: the API never returns them. Redacted in plan/state output
+  # (Sensitive, not write-only; they are still stored in state).
+  - target: $["components"]["schemas"]["CreateLlmIntegrationInfo"]["properties"]["api_key"]
+    update:
+      x-speakeasy-param-sensitive: true
+  - target: $["components"]["schemas"]["UpdateLlmIntegrationInfo"]["properties"]["api_key"]
+    update:
+      x-speakeasy-param-sensitive: true
+  - target: $["components"]["schemas"]["LlmGatewayHeader"]["properties"]["value"]
+    update:
+      x-speakeasy-param-sensitive: true
+  - target: $["paths"]["/llm-integrations"]["post"]
+    update:
+      x-speakeasy-name-override: create
+  - target: $["paths"]["/llm-integrations"]["post"]
+    update:
+      x-speakeasy-entity-operation: LlmIntegration#create
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["get"]["parameters"][0]
+    update:
+      x-speakeasy-name-override: id
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["get"]
+    update:
+      x-speakeasy-name-override: get
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["get"]
+    update:
+      x-speakeasy-entity-operation: LlmIntegration#read
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["patch"]["parameters"][0]
+    update:
+      x-speakeasy-name-override: id
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["patch"]
+    update:
+      x-speakeasy-name-override: update
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["patch"]
+    update:
+      x-speakeasy-entity-operation: LlmIntegration#update
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["delete"]["parameters"][0]
+    update:
+      x-speakeasy-name-override: id
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["delete"]
+    update:
+      x-speakeasy-name-override: delete
+  - target: $["paths"]["/llm-integrations/{llm_integration_id}"]["delete"]
+    update:
+      x-speakeasy-entity-operation: LlmIntegration#delete
+
+  # ----------------------------------------------------------- LLM settings (PROD-1704)
+  # Singleton org setting: GET + PUT + DELETE, no id. The one PUT is both create
+  # and update (same pattern as App#create#2 / App#update#2 above). DELETE resets
+  # the provider to ANTHROPIC and clears bedrock_region. PUT treats
+  # bedrock_region as a full replacement (omit or "" clears).
+  - target: $["components"]["schemas"]["LlmSettings"]
+    update:
+      x-speakeasy-entity: LlmSettings
+  - target: $["paths"]["/llm-settings"]["get"]
+    update:
+      x-speakeasy-name-override: get
+  - target: $["paths"]["/llm-settings"]["get"]
+    update:
+      x-speakeasy-entity-operation: LlmSettings#read
+  - target: $["paths"]["/llm-settings"]["put"]
+    update:
+      x-speakeasy-name-override: update
+  - target: $["paths"]["/llm-settings"]["put"]
+    update:
+      x-speakeasy-entity-operation:
+        - LlmSettings#create
+        - LlmSettings#update
+  - target: $["paths"]["/llm-settings"]["delete"]
+    update:
+      x-speakeasy-name-override: delete
+  - target: $["paths"]["/llm-settings"]["delete"]
+    update:
+      x-speakeasy-entity-operation: LlmSettings#delete
+  # Optional-only (not Optional+Computed): omit in HCL => omit on the wire => API clears.
+  # Matches PUT omit=clear; without this Speakeasy keeps the prior state value on update.
+  # The examples keep the generated doc example valid: Speakeasy otherwise pairs a
+  # placeholder region with the last provider enum value (LLM_GATEWAY), which the API rejects.
+  # minLength rejects "": the API reads it as clear and omits the field on GET, so state
+  # would refresh to null and every plan would show a diff.
+  - target: $["components"]["schemas"]["LlmSettings"]["properties"]["bedrock_region"]
+    update:
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-optional: true
+      minLength: 1
+      example: us-east-1
+      description: AWS region used when `llm_provider` is `BEDROCK`. Null when not set.
+  - target: $["components"]["schemas"]["UpdateLlmSettingsInfo"]["properties"]["bedrock_region"]
+    update:
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-optional: true
+      minLength: 1
+      example: us-east-1
+      description: |-
+        AWS region used when `llm_provider` is `BEDROCK`. Omit (or set to `null`) to clear;
+        an empty string is rejected. Setting it with any other provider fails at apply.
+  # `provider` is a reserved root attribute name in Terraform ("provider" meta-argument),
+  # so the schema fails to load. Expose it as `llm_provider`; the JSON name on the wire stays `provider`.
+  # On the enum, not the properties: Speakeasy ignores an example next to a $ref.
+  - target: $["components"]["schemas"]["LlmProvider"]
+    update:
+      example: BEDROCK
+  - target: $["components"]["schemas"]["LlmSettings"]["properties"]["provider"]
+    update:
+      x-speakeasy-name-override: llm_provider
+  - target: $["components"]["schemas"]["UpdateLlmSettingsInfo"]["properties"]["provider"]
+    update:
+      x-speakeasy-name-override: llm_provider
+  # Optional-only: the API never returns headers, so Computed only kept prior state and
+  # removing them from HCL planned no change. The llmGatewayHeaders hook sends the
+  # resulting empty set as `headers: []`, since the SDK drops empty slices.
+  - target: $["components"]["schemas"]["LlmGatewayConfig"]["properties"]["headers"]
+    update:
+      x-speakeasy-param-computed: false
+  - target: $["components"]["schemas"]["UpdateLlmGatewayConfig"]["properties"]["headers"]
+    update:
+      x-speakeasy-param-computed: false

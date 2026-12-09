@@ -9,10 +9,22 @@ type RequestableAccessLevel struct {
 	AccessLevelName *string `json:"access_level_name,omitempty"`
 	// The remote ID of the access level. Empty for assets without access levels.
 	AccessLevelRemoteID string `json:"access_level_remote_id"`
+	// The longest duration (in minutes) the user can request at this access level, from the
+	// request configuration that applies to them and capped at any organization-wide maximum.
+	// Present when the access level is requestable and has a limit; omitted when access can be
+	// requested indefinitely.
+	//
+	MaxDurationMinutes *int64 `json:"max_duration_minutes,omitempty"`
 	// Why an asset is or is not requestable for a user. Reasons are evaluated in order; the first
 	// that applies is returned. REQUESTABLE means at least one access level can be requested.
-	Reason      *RequestabilityReasonEnum `json:"reason,omitempty"`
-	Requestable bool                      `json:"requestable"`
+	Reason *RequestabilityReasonEnum `json:"reason,omitempty"`
+	// The duration (in minutes) Opal recommends the user request at this access level, from the
+	// request configuration that applies to them and capped at max_duration_minutes. -1
+	// represents an indefinite duration. Present when the access level is requestable and a
+	// recommendation is set.
+	//
+	RecommendedDurationMinutes *int64 `json:"recommended_duration_minutes,omitempty"`
+	Requestable                bool   `json:"requestable"`
 }
 
 func (r *RequestableAccessLevel) GetAccessLevelName() *string {
@@ -29,11 +41,25 @@ func (r *RequestableAccessLevel) GetAccessLevelRemoteID() string {
 	return r.AccessLevelRemoteID
 }
 
+func (r *RequestableAccessLevel) GetMaxDurationMinutes() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.MaxDurationMinutes
+}
+
 func (r *RequestableAccessLevel) GetReason() *RequestabilityReasonEnum {
 	if r == nil {
 		return nil
 	}
 	return r.Reason
+}
+
+func (r *RequestableAccessLevel) GetRecommendedDurationMinutes() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedDurationMinutes
 }
 
 func (r *RequestableAccessLevel) GetRequestable() bool {

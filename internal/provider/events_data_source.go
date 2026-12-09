@@ -100,6 +100,18 @@ func (r *EventsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 				Computed: true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"acting_user_email": schema.StringAttribute{
+							Computed:    true,
+							Description: `The email of the acting user.`,
+						},
+						"acting_user_id": schema.StringAttribute{
+							Computed:    true,
+							Description: `Set when the actor, a service user, passed ` + "`" + `acting_user_id` + "`" + ` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; ` + "`" + `actor_user_id` + "`" + ` is always the identity that authenticated.`,
+						},
+						"acting_user_name": schema.StringAttribute{
+							Computed:    true,
+							Description: `The name of the acting user.`,
+						},
 						"actor_email": schema.StringAttribute{
 							Computed:    true,
 							Description: `The email of the actor user.`,

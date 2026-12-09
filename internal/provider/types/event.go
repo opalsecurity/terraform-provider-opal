@@ -9,6 +9,9 @@ import (
 )
 
 type Event struct {
+	ActingUserEmail types.String         `tfsdk:"acting_user_email"`
+	ActingUserID    types.String         `tfsdk:"acting_user_id"`
+	ActingUserName  types.String         `tfsdk:"acting_user_name"`
 	ActorEmail      types.String         `tfsdk:"actor_email"`
 	ActorIPAddress  types.String         `tfsdk:"actor_ip_address"`
 	ActorName       jsontypes.Normalized `tfsdk:"actor_name"`

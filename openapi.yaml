@@ -43,6 +43,10 @@ tags:
     description: Operations related to the user attributes Opal imports from identity providers and HRIS apps
   - name: ip-acl
     description: Operations related to the API IP allowlist (IP zones and its enforcement setting)
+  - name: llm-integrations
+    description: Operations related to org AI provider credentials (Anthropic API, Amazon Bedrock, AI gateway)
+  - name: llm-settings
+    description: Operations related to org AI Features LLM provider selection
   - name: message-channels
     description: Operations related to message channels
   - name: non-human-identities
@@ -88,7 +92,7 @@ paths:
         A custom harness sends each event in Claude Code's hook shape (`AgentActivityEvent`): `opal_reported.client` with the harness's name, `hook_event_name`, and for a tool call `tool_name`, `tool_input` and `tool_use_id`, with `session_id` and `prompt_id` to group calls into sessions and turns. It authenticates with either the organization's agent hooks key plus an `X-Opal-Actor` header, which records the person but no agent, or the key of a service user linked to an agent Opal did not import from Anthropic, which puts the events on that agent. At ingest, a custom harness's events never land on a Claude agent or on a person's own agent. An event stored with no agent can still be attributed later to a Claude agent, when Claude Code's OpenTelemetry export reports the same `session_id`.
 
 
-        Only a single raw `PreToolUse` payload that is not marked `delivered_late` can be answered with a decision. When the kill switch, a pause or a policy rule stops the call, the answer is Claude Code's hook output, still with a 200: `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "..."}}`. Otherwise the body is empty. A rule other than a pause stops a call only while the organization enforces rules and the client's Enforce switch is on; otherwise its verdict is only recorded. A pause and the kill switch stop a call whatever the Enforce switch says, though a pause only while the organization has agent activity insights turned on. A client whose Log and Enforce switches are both off gets none of this: Opal checks, stops and stores nothing it sends, and answers with a 200 that lets the call run. A rule that needs approval answers `ask` to Claude Code and `deny` to every other runtime. A harness that blocks some other way translates the answer itself. Every check fails open: policy rules get 1.5 seconds and a rule that times out or fails lets the call through, but the whole request can take a few seconds more (Opal's own hook waits 5 seconds), and an error in another check is a 500. So a sender should run the call when Opal times out, cannot be reached or answers with anything but a 2xx. A batch, a late copy and a prompt are stored but never answered.
+        Only a single raw `PreToolUse` payload that is not marked `delivered_late` can be answered. When the kill switch, a pause or a policy rule stops the call, the answer is Claude Code's hook output, still with a 200: `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "..."}}`. A rule other than a pause stops a call only while the organization enforces rules and the client's Enforce switch is on; otherwise its verdict is only recorded. With the client's Steer switch on too, a block rule that has a message for the agent answers with that message, filled in, as the `permissionDecisionReason` in place of Opal's refusal; every other stop keeps Opal's own text. With both switches on, a flag or allow rule that has a message lets the call it decided run, and the answer carries the message, filled in, as guidance with no `permissionDecision` at all: `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "..."}}`. Claude Code reads it with the call's result; a custom harness has to pass `additionalContext` on to its model itself. Cursor and Opal's raw hook route get no guidance. Otherwise the body is empty. A pause and the kill switch stop a call whatever the Enforce switch says, though a pause only while the organization has agent activity insights turned on. A client whose Log and Enforce switches are both off gets none of this: Opal checks, stops and stores nothing it sends, and answers with a 200 that lets the call run. A rule that needs approval answers `ask` to Claude Code and `deny` to every other runtime. A harness that blocks some other way translates the answer itself. Every check fails open: policy rules get 1.5 seconds and a rule that times out or fails lets the call through, but the whole request can take a few seconds more (Opal's own hook waits 5 seconds), and an error in another check is a 500. So a sender should run the call when Opal times out, cannot be reached or answers with anything but a 2xx. A batch, a late copy and a prompt are stored but never answered.
 
 
         This is **telemetry from cooperating machines, not attestation**. Opal can only see what a configured, consenting client chooses to send, cannot verify that a fleet is configured at all, and has no way to detect a machine that is reporting nothing. Absence of activity for an agent therefore means "nothing was reported", never "the agent did nothing".
@@ -140,7 +144,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/AgentActivityIngestResult"
           description: >-
-            For a batch, a per-batch accounting of what was accepted, stored, and attributed. A single raw payload gets an empty body, or the hook output described above. A 200 does not mean the events were stored. An organization that has agent activity turned off (a retention of 0 days) gets a 200 with an empty body for every body shape, so a sender does not keep the events and try again. A client whose Log and Enforce switches are both off also gets a 200, and nothing it sends is checked, stopped or stored. A client with only Enforce on gets a 200 too, and only a checked `PreToolUse` that a rule, a pause or the kill switch flagged, held or blocked (including a verdict Opal only recorded) and a prompt the kit flagged are stored; a batch's other events are dropped and not counted in `received`. A batch's `stored` count is the way to check a new setup.
+            For a batch, a per-batch accounting of what was accepted, stored, and attributed. A single raw payload gets an empty body, or the hook output described above. A 200 does not mean the events were stored. An organization that has agent activity turned off (a retention of 0 days) gets a 200 with an empty body for every body shape, so a sender does not keep the events and try again. A client whose Log and Enforce switches are both off also gets a 200, and nothing it sends is checked, stopped or stored. A client with only Enforce on gets a 200 too, and only a checked `PreToolUse` that a rule, a pause or the kill switch flagged, held or blocked (including a verdict Opal only recorded), one Opal sent a rule's guidance with, and a prompt the kit flagged are stored; a batch's other events are dropped and not counted in `received`. A batch's `stored` count is the way to check a new setup.
         "400":
           description: >-
             The body was unparseable or empty, or an event had no `hook_event_name` (or only whitespace), a `timestamp` that is not RFC 3339, or a field of the wrong JSON type (every field but `tool_input` must have its documented type). The whole request is rejected, even for an organization that has agent activity turned off. A request that carried more events than one request may is rejected too, but only once agent activity is on: an organization that has it turned off gets its usual empty 200.
@@ -9033,6 +9037,256 @@ paths:
         - BearerAuth: []
       tags:
         - ip-acl
+  /llm-settings:
+    get:
+      summary: Get LLM settings
+      description: |-
+        Returns the organization's AI Features LLM provider selection
+        (`provider` and optional `bedrock_region`). Admin or read-only admin.
+      operationId: getLlmSettings
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmSettings"
+          description: The organization's LLM settings.
+        "403":
+          description: The caller is not an admin or read-only admin.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-settings
+      x-speakeasy-name-override: get
+      x-speakeasy-entity-operation: LlmSettings#read
+    put:
+      summary: Update LLM settings
+      description: |-
+        Sets which LLM path AI Features use for the organization. Choosing
+        `ANTHROPIC_ORG_KEY`, `BEDROCK`, or `LLM_GATEWAY` requires the matching
+        credential to already be connected via `/llm-integrations`. Choosing
+        `LLM_GATEWAY` also requires the `paladin-llm-gateway` feature.
+        `bedrock_region` is only allowed when `provider` is `BEDROCK` (a
+        non-empty value with any other provider returns 400). Omit or send an
+        empty string to clear it. Admin only.
+      operationId: updateLlmSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLlmSettingsInfo"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmSettings"
+          description: The updated LLM settings.
+        "400":
+          description: |-
+            The request body is invalid, or `bedrock_region` was set with a
+            provider other than `BEDROCK`.
+        "403":
+          description: The caller is not an admin.
+        "422":
+          description: |-
+            The selected provider is unavailable (feature flag off, or required
+            credentials are not connected).
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-settings
+      x-speakeasy-name-override: update
+      x-speakeasy-entity-operation:
+        - LlmSettings#create
+        - LlmSettings#update
+    delete:
+      summary: Reset LLM settings
+      description: |-
+        Resets the organization's AI Features LLM provider selection to the
+        default (`ANTHROPIC`) and clears `bedrock_region`. Intended for
+        Terraform destroy and for unselecting a provider before disconnecting
+        its `/llm-integrations` credential (for example, an AI gateway that
+        cannot be deleted while selected). Admin only. Idempotent when the
+        provider is already `ANTHROPIC` and no region is set.
+      operationId: deleteLlmSettings
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmSettings"
+          description: The LLM settings after reset.
+        "403":
+          description: The caller is not an admin.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-settings
+      x-speakeasy-name-override: delete
+      x-speakeasy-entity-operation: LlmSettings#delete
+  /llm-integrations:
+    get:
+      summary: List LLM integrations
+      description: |-
+        Returns the organization's AI provider credential integrations (Anthropic API,
+        Amazon Bedrock, and AI gateway when connected). At most one integration exists
+        per type. Secret values are never returned. Admin or read-only admin.
+      operationId: getLlmIntegrations
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmIntegrationList"
+          description: The organization's LLM integrations.
+        "403":
+          description: The caller is not an admin or read-only admin.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-integrations
+    post:
+      summary: Create an LLM integration
+      description: |-
+        Connects org-level AI provider credentials. At most one integration of each
+        `type` is allowed; creating a second returns 409. `api_key` is write-only and
+        never returned. For `LLM_GATEWAY`, `gateway.base_url` is required and the
+        gateway is capability-checked before it is saved. Admin only.
+      operationId: createLlmIntegration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLlmIntegrationInfo"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmIntegration"
+          description: The created LLM integration.
+        "400":
+          description: The create input is invalid.
+        "403":
+          description: The caller is not an admin.
+        "409":
+          description: An LLM integration of this type already exists.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-integrations
+      x-speakeasy-name-override: create
+      x-speakeasy-entity-operation: LlmIntegration#create
+  /llm-integrations/{llm_integration_id}:
+    get:
+      summary: Get an LLM integration
+      description: |-
+        Returns one org AI provider credential integration by ID. Secret values are
+        never returned. Admin or read-only admin.
+      operationId: getLlmIntegration
+      parameters:
+        - description: The ID of the LLM integration.
+          in: path
+          name: llm_integration_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+          x-speakeasy-name-override: id
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmIntegration"
+          description: The LLM integration.
+        "403":
+          description: The caller is not an admin or read-only admin.
+        "404":
+          description: The LLM integration was not found.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-integrations
+      x-speakeasy-name-override: get
+      x-speakeasy-entity-operation: LlmIntegration#read
+    patch:
+      summary: Update an LLM integration
+      description: |-
+        Rotates credentials or updates non-secret fields on an existing LLM
+        integration. Omit `api_key` to leave the existing key unchanged. Changing
+        `gateway.base_url` requires `api_key` in the same request; stored headers
+        are dropped unless `gateway.headers` is also sent. Admin only.
+      operationId: updateLlmIntegration
+      parameters:
+        - description: The ID of the LLM integration.
+          in: path
+          name: llm_integration_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+          x-speakeasy-name-override: id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLlmIntegrationInfo"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmIntegration"
+          description: The updated LLM integration.
+        "400":
+          description: The update input is invalid.
+        "403":
+          description: The caller is not an admin.
+        "404":
+          description: The LLM integration was not found.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-integrations
+      x-speakeasy-name-override: update
+      x-speakeasy-entity-operation: LlmIntegration#update
+    delete:
+      summary: Delete an LLM integration
+      description: |-
+        Disconnects the org AI provider credentials. Admin only. Returns 422 when
+        disconnecting an `LLM_GATEWAY` that is still selected as the org LLM provider.
+      operationId: deleteLlmIntegration
+      parameters:
+        - description: The ID of the LLM integration.
+          in: path
+          name: llm_integration_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+          x-speakeasy-name-override: id
+      responses:
+        "200":
+          description: The LLM integration was deleted.
+        "403":
+          description: The caller is not an admin.
+        "404":
+          description: The LLM integration was not found.
+        "422":
+          description: |-
+            The LLM gateway cannot be disconnected while it is the org's selected
+            LLM provider.
+      security:
+        - BearerAuth: []
+      tags:
+        - llm-integrations
+      x-speakeasy-name-override: delete
+      x-speakeasy-entity-operation: LlmIntegration#delete
   /message-channels:
     get:
       summary: Get message channels
@@ -12164,7 +12418,8 @@ components:
             decision is a revoke and the snapshot has a path the revoke push
             cannot remove (a group, an inherited or an end-system path). The
             access is still in place until that path is remediated. Always false
-            for a ROLE_ASSIGNMENT item.
+            for a ROLE_ASSIGNMENT item and for every item of a campaign whose
+            revoke_on is NONE, which pushes no revoke.
           type: boolean
         status:
           $ref: "#/components/schemas/CampaignItemStatusEnum"
@@ -13372,6 +13627,20 @@ components:
         api_token_preview:
           description: The preview of the API token used to create the event.
           example: "**************************M_g=="
+          type: string
+        acting_user_id:
+          description: |-
+            Set when the actor, a service user, passed `acting_user_id` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; `actor_user_id` is always the identity that authenticated.
+          example: 7c86c85d-0651-43e2-a748-d69d658418e8
+          format: uuid
+          type: string
+        acting_user_name:
+          description: The name of the acting user.
+          example: Jordan Hayes
+          type: string
+        acting_user_email:
+          description: The email of the acting user.
+          example: jordan@acmecorp.com
           type: string
         sub_events:
           items:
@@ -16279,6 +16548,22 @@ components:
         reason:
           description: Present when the access level is not requestable.
           $ref: "#/components/schemas/RequestabilityReasonEnum"
+        max_duration_minutes:
+          description: |
+            The longest duration (in minutes) the user can request at this access level, from the
+            request configuration that applies to them and capped at any organization-wide maximum.
+            Present when the access level is requestable and has a limit; omitted when access can be
+            requested indefinitely.
+          example: 240
+          type: integer
+        recommended_duration_minutes:
+          description: |
+            The duration (in minutes) Opal recommends the user request at this access level, from the
+            request configuration that applies to them and capped at max_duration_minutes. -1
+            represents an indefinite duration. Present when the access level is requestable and a
+            recommendation is set.
+          example: 60
+          type: integer
       type: object
       required:
         - access_level_remote_id
@@ -16294,6 +16579,8 @@ components:
           - access_level_remote_id: read
             access_level_name: Read
             requestable: true
+            max_duration_minutes: 240
+            recommended_duration_minutes: 60
       properties:
         resource_id:
           description: The ID of the resource that was checked. Set for resource checks.
@@ -16641,6 +16928,192 @@ components:
       type: object
       required:
         - delay_minutes
+    LlmProvider:
+      description: |-
+        Which LLM path AI Features use for the organization.
+      type: string
+      enum:
+        - ANTHROPIC
+        - ANTHROPIC_ORG_KEY
+        - BEDROCK
+        - LLM_GATEWAY
+      example: BEDROCK
+    LlmSettings:
+      description: Org-level AI Features LLM provider selection.
+      type: object
+      required:
+        - provider
+      properties:
+        provider:
+          $ref: "#/components/schemas/LlmProvider"
+          x-speakeasy-name-override: llm_provider
+        bedrock_region:
+          description: |-
+            AWS region used when `llm_provider` is `BEDROCK`. Null when not set.
+          type: string
+          x-speakeasy-param-computed: false
+          x-speakeasy-param-optional: true
+          minLength: 1
+          example: us-east-1
+      x-speakeasy-entity: LlmSettings
+    UpdateLlmSettingsInfo:
+      description: Information needed to update org LLM settings.
+      type: object
+      required:
+        - provider
+      properties:
+        provider:
+          $ref: "#/components/schemas/LlmProvider"
+          x-speakeasy-name-override: llm_provider
+        bedrock_region:
+          description: |-
+            AWS region used when `llm_provider` is `BEDROCK`. Omit (or set to `null`) to clear;
+            an empty string is rejected. Setting it with any other provider fails at apply.
+          type: string
+          x-speakeasy-param-computed: false
+          x-speakeasy-param-optional: true
+          minLength: 1
+          example: us-east-1
+    LlmIntegrationType:
+      description: |-
+        The AI provider credential type. At most one org integration of each type
+        may exist.
+      type: string
+      enum:
+        - ANTHROPIC_API
+        - BEDROCK
+        - LLM_GATEWAY
+    LlmIntegration:
+      description: |-
+        An org-level AI provider credential integration. Secret values such as
+        `api_key` and gateway header values are write-only and never returned.
+      type: object
+      required:
+        - llm_integration_id
+        - type
+      properties:
+        llm_integration_id:
+          description: The ID of the LLM integration.
+          type: string
+          format: uuid
+          x-speakeasy-name-override: id
+          x-speakeasy-param-suppress-computed-diff: true
+        type:
+          $ref: "#/components/schemas/LlmIntegrationType"
+          x-speakeasy-param-force-new: true
+        gateway:
+          description: |-
+            Present when `type` is `LLM_GATEWAY`. Includes non-secret gateway
+            settings only.
+          $ref: "#/components/schemas/LlmGatewayInfo"
+      x-speakeasy-entity: LlmIntegration
+    LlmIntegrationList:
+      description: A list of LLM integrations.
+      type: object
+      required:
+        - results
+      properties:
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/LlmIntegration"
+    CreateLlmIntegrationInfo:
+      description: Information needed to create an LLM integration.
+      type: object
+      required:
+        - type
+        - api_key
+      properties:
+        type:
+          $ref: "#/components/schemas/LlmIntegrationType"
+          x-speakeasy-param-force-new: true
+        api_key:
+          description: |-
+            The provider API key. Write-only; never returned by the API.
+          type: string
+          x-speakeasy-param-sensitive: true
+        gateway:
+          description: |-
+            Required when `type` is `LLM_GATEWAY`. Must be omitted for other types.
+          $ref: "#/components/schemas/LlmGatewayConfig"
+    UpdateLlmIntegrationInfo:
+      description: |-
+        Information needed to update an LLM integration. Omit `api_key` to leave
+        the existing key unchanged. Omit `gateway` fields to leave them unchanged.
+      type: object
+      properties:
+        api_key:
+          description: |-
+            New API key. Write-only; never returned. Omit to leave unchanged.
+          type: string
+          x-speakeasy-param-sensitive: true
+        gateway:
+          description: |-
+            Gateway fields to update when the integration type is `LLM_GATEWAY`.
+          $ref: "#/components/schemas/UpdateLlmGatewayConfig"
+    LlmGatewayInfo:
+      description: Non-secret AI gateway settings returned by the API.
+      type: object
+      required:
+        - base_url
+      properties:
+        base_url:
+          description: |-
+            The gateway's Anthropic-compatible base URL (without `/v1/messages`).
+          type: string
+        header_names:
+          description: |-
+            Names of extra headers configured on the gateway. Header values are
+            write-only and never returned.
+          type: array
+          items:
+            type: string
+    LlmGatewayConfig:
+      description: AI gateway connection settings.
+      type: object
+      required:
+        - base_url
+      properties:
+        base_url:
+          description: |-
+            The gateway's Anthropic-compatible base URL (without `/v1/messages`).
+          type: string
+        headers:
+          description: Optional extra headers sent on every gateway call.
+          type: array
+          items:
+            $ref: "#/components/schemas/LlmGatewayHeader"
+          x-speakeasy-param-computed: false
+    UpdateLlmGatewayConfig:
+      description: Partial update for AI gateway connection settings.
+      type: object
+      properties:
+        base_url:
+          description: |-
+            The gateway's Anthropic-compatible base URL. Omit to leave unchanged.
+          type: string
+        headers:
+          description: |-
+            Replace the full set of extra headers. Omit to leave unchanged.
+          type: array
+          items:
+            $ref: "#/components/schemas/LlmGatewayHeader"
+          x-speakeasy-param-computed: false
+    LlmGatewayHeader:
+      description: An extra header sent on every AI gateway call.
+      type: object
+      required:
+        - name
+        - value
+      properties:
+        name:
+          description: The header name.
+          type: string
+        value:
+          description: |-
+            The header value. Write-only; never returned by the API.
+          type: string
+          x-speakeasy-param-sensitive: true
     MessageChannel:
       description: |-
         # MessageChannel Object
@@ -19708,6 +20181,11 @@ components:
           description: The content of the comment.
           example: This is a comment.
           type: string
+        posted_via_user_id:
+          description: The service user that posted the comment for `user_id` through an integration, using `acting_user_id`. Unset when the user commented directly.
+          example: 7c86c85d-0651-43e2-a748-d69d658418e8
+          format: uuid
+          type: string
       required:
         - created_at
         - request_id
@@ -19805,6 +20283,10 @@ components:
             - PENDING
             - APPROVED
             - REJECTED
+        decided_via_user_id:
+          description: The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.
+          type: string
+          format: uuid
       required:
         - id
         - status

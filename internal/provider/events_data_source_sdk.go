@@ -26,6 +26,9 @@ func (r *EventsDataSourceModel) RefreshFromSharedPaginatedEventList(ctx context.
 		for _, resultsItem := range resp.Results {
 			var results tfTypes.Event
 
+			results.ActingUserEmail = types.StringPointerValue(resultsItem.ActingUserEmail)
+			results.ActingUserID = types.StringPointerValue(resultsItem.ActingUserID)
+			results.ActingUserName = types.StringPointerValue(resultsItem.ActingUserName)
 			results.ActorEmail = types.StringPointerValue(resultsItem.ActorEmail)
 			results.ActorIPAddress = types.StringPointerValue(resultsItem.ActorIPAddress)
 			actorNameResult, _ := json.Marshal(resultsItem.ActorName)
