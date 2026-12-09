@@ -5,7 +5,8 @@ package shared
 
 // LlmSettings - Org-level AI Features LLM provider selection.
 type LlmSettings struct {
-	// AWS region used when `provider` is `BEDROCK`. Omitted when not set.
+	// AWS region used when `llm_provider` is `BEDROCK`. Omit (or set to `null`) to clear;
+	// an empty string is rejected. Setting it with any other provider fails at apply.
 	BedrockRegion *string `json:"bedrock_region,omitempty"`
 	// Which LLM path AI Features use for the organization.
 	LlmProvider LlmProvider `json:"provider"`

@@ -45,8 +45,11 @@ func (r *LlmSettingsResource) Schema(ctx context.Context, req resource.SchemaReq
 		Attributes: map[string]schema.Attribute{
 			"bedrock_region": schema.StringAttribute{
 				Optional: true,
-				MarkdownDescription: `AWS region used when ` + "`" + `provider` + "`" + ` is ` + "`" + `BEDROCK` + "`" + `. Omit or send an empty` + "\n" +
-					`string to clear. A non-empty value with any other provider is rejected.`,
+				MarkdownDescription: `AWS region used when ` + "`" + `llm_provider` + "`" + ` is ` + "`" + `BEDROCK` + "`" + `. Omit (or set to ` + "`" + `null` + "`" + `) to clear;` + "\n" +
+					`an empty string is rejected. Setting it with any other provider fails at apply.`,
+				Validators: []validator.String{
+					stringvalidator.UTF8LengthAtLeast(1),
+				},
 			},
 			"llm_provider": schema.StringAttribute{
 				Required:    true,

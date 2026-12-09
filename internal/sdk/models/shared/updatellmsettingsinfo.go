@@ -5,8 +5,8 @@ package shared
 
 // UpdateLlmSettingsInfo - Information needed to update org LLM settings.
 type UpdateLlmSettingsInfo struct {
-	// AWS region used when `provider` is `BEDROCK`. Omit or send an empty
-	// string to clear. A non-empty value with any other provider is rejected.
+	// AWS region used when `llm_provider` is `BEDROCK`. Omit (or set to `null`) to clear;
+	// an empty string is rejected. Setting it with any other provider fails at apply.
 	BedrockRegion *string `json:"bedrock_region,omitempty"`
 	// Which LLM path AI Features use for the organization.
 	LlmProvider LlmProvider `json:"provider"`
