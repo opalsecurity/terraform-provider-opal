@@ -86,6 +86,7 @@ func (r *RequestsDataSourceModel) RefreshFromSharedRequestList(ctx context.Conte
 							for _, reviewersItem := range stagesItem.Reviewers {
 								var reviewers tfTypes.RequestReviewer
 
+								reviewers.DecidedViaUserID = types.StringPointerValue(reviewersItem.DecidedViaUserID)
 								reviewers.FullName = types.StringPointerValue(reviewersItem.FullName)
 								reviewers.ID = types.StringValue(reviewersItem.ID)
 								reviewers.Status = types.StringValue(string(reviewersItem.Status))
@@ -127,6 +128,7 @@ func (r *RequestsDataSourceModel) RefreshFromSharedRequestList(ctx context.Conte
 					for _, reviewersItem1 := range stagesItem1.Reviewers {
 						var reviewers1 tfTypes.RequestReviewer
 
+						reviewers1.DecidedViaUserID = types.StringPointerValue(reviewersItem1.DecidedViaUserID)
 						reviewers1.FullName = types.StringPointerValue(reviewersItem1.FullName)
 						reviewers1.ID = types.StringValue(reviewersItem1.ID)
 						reviewers1.Status = types.StringValue(string(reviewersItem1.Status))

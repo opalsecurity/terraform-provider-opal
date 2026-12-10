@@ -15,6 +15,12 @@ import (
 // ### Usage Example
 // Fetch from the `LIST Events` endpoint.
 type Event struct {
+	// The email of the acting user.
+	ActingUserEmail *string `json:"acting_user_email,omitempty"`
+	// Set when the actor, a service user, passed `acting_user_id` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; `actor_user_id` is always the identity that authenticated.
+	ActingUserID *string `json:"acting_user_id,omitempty"`
+	// The name of the acting user.
+	ActingUserName *string `json:"acting_user_name,omitempty"`
 	// The email of the actor user.
 	ActorEmail *string `json:"actor_email,omitempty"`
 	// The IP address of the event actor.
@@ -45,6 +51,27 @@ func (e *Event) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (e *Event) GetActingUserEmail() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ActingUserEmail
+}
+
+func (e *Event) GetActingUserID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ActingUserID
+}
+
+func (e *Event) GetActingUserName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ActingUserName
 }
 
 func (e *Event) GetActorEmail() *string {

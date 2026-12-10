@@ -49,12 +49,21 @@ func (e *RequestReviewerStatus) UnmarshalJSON(data []byte) error {
 
 // RequestReviewer - A reviewer in a request stage
 type RequestReviewer struct {
+	// The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.
+	DecidedViaUserID *string `json:"decided_via_user_id,omitempty"`
 	// The user's full name.
 	FullName *string `json:"full_name,omitempty"`
 	// The unique identifier of the reviewer
 	ID string `json:"id"`
 	// The status of this reviewer's review
 	Status RequestReviewerStatus `json:"status"`
+}
+
+func (r *RequestReviewer) GetDecidedViaUserID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.DecidedViaUserID
 }
 
 func (r *RequestReviewer) GetFullName() *string {

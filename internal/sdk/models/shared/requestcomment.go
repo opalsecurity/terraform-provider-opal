@@ -19,6 +19,8 @@ type RequestComment struct {
 	Comment string `json:"comment"`
 	// The date and time the comment was created.
 	CreatedAt time.Time `json:"created_at"`
+	// The service user that posted the comment for `user_id` through an integration, using `acting_user_id`. Unset when the user commented directly.
+	PostedViaUserID *string `json:"posted_via_user_id,omitempty"`
 	// The unique identifier of the request the comment is associated with.
 	RequestID string `json:"request_id"`
 	// The user's email address.
@@ -52,6 +54,13 @@ func (r *RequestComment) GetCreatedAt() time.Time {
 		return time.Time{}
 	}
 	return r.CreatedAt
+}
+
+func (r *RequestComment) GetPostedViaUserID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.PostedViaUserID
 }
 
 func (r *RequestComment) GetRequestID() string {

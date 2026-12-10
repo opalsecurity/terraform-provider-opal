@@ -209,6 +209,10 @@ func (r *RequestsDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 															Computed: true,
 															NestedObject: schema.NestedAttributeObject{
 																Attributes: map[string]schema.Attribute{
+																	"decided_via_user_id": schema.StringAttribute{
+																		Computed:    true,
+																		Description: `The service user that sent this reviewer's decision through an integration, using ` + "`" + `acting_user_id` + "`" + `. Unset when the reviewer decided directly.`,
+																	},
 																	"full_name": schema.StringAttribute{
 																		Computed:    true,
 																		Description: `The user's full name.`,
@@ -275,6 +279,10 @@ func (r *RequestsDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 												Computed: true,
 												NestedObject: schema.NestedAttributeObject{
 													Attributes: map[string]schema.Attribute{
+														"decided_via_user_id": schema.StringAttribute{
+															Computed:    true,
+															Description: `The service user that sent this reviewer's decision through an integration, using ` + "`" + `acting_user_id` + "`" + `. Unset when the reviewer decided directly.`,
+														},
 														"full_name": schema.StringAttribute{
 															Computed:    true,
 															Description: `The user's full name.`,

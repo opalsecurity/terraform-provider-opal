@@ -327,7 +327,8 @@ type CampaignItem struct {
 	// decision is a revoke and the snapshot has a path the revoke push
 	// cannot remove (a group, an inherited or an end-system path). The
 	// access is still in place until that path is remediated. Always false
-	// for a ROLE_ASSIGNMENT item.
+	// for a ROLE_ASSIGNMENT item and for every item of a campaign whose
+	// revoke_on is NONE, which pushes no revoke.
 	//
 	NeedsRemediation bool `json:"needs_remediation"`
 	// Denormalized email of the principal when `principal_type` is USER.

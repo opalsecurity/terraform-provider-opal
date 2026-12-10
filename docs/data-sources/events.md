@@ -50,6 +50,9 @@ data "opal_events" "my_events" {
 
 Read-Only:
 
+- `acting_user_email` (String) The email of the acting user.
+- `acting_user_id` (String) Set when the actor, a service user, passed `acting_user_id` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; `actor_user_id` is always the identity that authenticated.
+- `acting_user_name` (String) The name of the acting user.
 - `actor_email` (String) The email of the actor user.
 - `actor_ip_address` (String) The IP address of the event actor.
 - `actor_name` (String) The name of the actor user. Parsed as JSON.

@@ -8,7 +8,8 @@ import (
 )
 
 type RequestReviewer struct {
-	FullName types.String `tfsdk:"full_name"`
-	ID       types.String `tfsdk:"id"`
-	Status   types.String `tfsdk:"status"`
+	DecidedViaUserID types.String `tfsdk:"decided_via_user_id"`
+	FullName         types.String `tfsdk:"full_name"`
+	ID               types.String `tfsdk:"id"`
+	Status           types.String `tfsdk:"status"`
 }
