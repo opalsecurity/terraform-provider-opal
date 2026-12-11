@@ -9,8 +9,11 @@ resource "opal_resource" "my_resource" {
   match_remote_name              = false
   max_direct_users_allowed       = 10
   max_users_exceeded_message     = "Contact your admin to request access."
-  name                           = "mongo-db-prod"
-  parent_resource_id             = "f454d283-ca67-4a8a-bdbb-df212eca5345"
+  message_channel_ids = [
+    "4bc8b85c-5929-43f1-8bab-53bbc105487b"
+  ]
+  name               = "mongo-db-prod"
+  parent_resource_id = "f454d283-ca67-4a8a-bdbb-df212eca5345"
   remote_info = {
     alicloud_ecs_instance = {
       instance_id = "i-bp1a1234567890abcd"

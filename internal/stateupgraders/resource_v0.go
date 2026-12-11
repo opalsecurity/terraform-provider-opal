@@ -144,6 +144,7 @@ func ResourceStateUpgraderV0(ctx context.Context, req resource.UpgradeStateReque
 			"requires_forfeit_reason": tftypes.Bool,
 			"max_direct_users_allowed": tftypes.Number,
 			"max_users_exceeded_message": tftypes.String,
+			"message_channel_ids": tftypes.Set{ElementType: tftypes.String},
 			// Read-only field added after v0; unset until refresh.
 			"custom_attributes": customAttributesType,
 		},
@@ -279,6 +280,7 @@ func ResourceStateUpgraderV0(ctx context.Context, req resource.UpgradeStateReque
 			"requires_forfeit_reason": tftypes.NewValue(tftypes.Bool, nil),     // added after v0; unset until refresh
 			"max_direct_users_allowed": tftypes.NewValue(tftypes.Number, nil),  // added after v0; unset until refresh
 			"max_users_exceeded_message": tftypes.NewValue(tftypes.String, nil), // added after v0; unset until refresh
+			"message_channel_ids": tftypes.NewValue(tftypes.Set{ElementType: tftypes.String}, nil), // added after v0; unset until refresh
 			"custom_attributes": tftypes.NewValue(customAttributesType, nil),    // added after v0; unset until refresh
 		}),
 	)

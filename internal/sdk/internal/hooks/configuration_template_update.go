@@ -70,7 +70,7 @@ var configurationTemplateUpdateOperations = map[string]configurationTemplateUpda
 // siblingOperations are the sibling PUTs a template owns, per entity kind.
 var configurationTemplateSiblingOperations = map[string]map[string]struct{}{
 	"groups":    fieldSet("message-channels", "on-call-schedules", "visibility"),
-	"resources": fieldSet("visibility"),
+	"resources": fieldSet("message-channels", "visibility"),
 }
 
 func fieldSet(fields ...string) map[string]struct{} {
