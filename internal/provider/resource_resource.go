@@ -71,6 +71,7 @@ type ResourceResourceModel struct {
 	MatchRemoteName             types.Bool                              `tfsdk:"match_remote_name"`
 	MaxDirectUsersAllowed       types.Int64                             `tfsdk:"max_direct_users_allowed"`
 	MaxUsersExceededMessage     types.String                            `tfsdk:"max_users_exceeded_message"`
+	MessageChannelIds           []types.String                          `tfsdk:"message_channel_ids"`
 	Name                        types.String                            `tfsdk:"name"`
 	ParentResourceID            types.String                            `tfsdk:"parent_resource_id"`
 	RemoteInfo                  *tfTypes.ResourceRemoteInfo             `tfsdk:"remote_info"`
@@ -185,7 +186,7 @@ func (r *ResourceResource) Schema(ctx context.Context, req resource.SchemaReques
 				PlanModifiers: []planmodifier.String{
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
-				Description: `The ID of the resource whose configuration template link is being set.`,
+				Description: `The ID of the resource.`,
 			},
 			"last_successful_sync": schema.SingleNestedAttribute{
 				Computed: true,
@@ -235,6 +236,15 @@ func (r *ResourceResource) Schema(ctx context.Context, req resource.SchemaReques
 				Computed:    true,
 				Optional:    true,
 				Description: `Custom message shown to users when the maximum number of allowed users for this resource has been reached. Set to null to clear.`,
+			},
+			"message_channel_ids": schema.SetAttribute{
+				Computed: true,
+				Optional: true,
+				PlanModifiers: []planmodifier.Set{
+					speakeasy_setplanmodifier.SuppressDiff(speakeasy_setplanmodifier.ExplicitSuppress),
+				},
+				ElementType: types.StringType,
+				Description: `Audit message channel IDs for the resource. Omit to leave the channels unchanged; use [] to clear.`,
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
@@ -4269,6 +4279,71 @@ func (r *ResourceResource) Create(ctx context.Context, req resource.CreateReques
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	request5, request5Diags := data.ToOperationsUpdateResourceMessageChannelsRequest(ctx)
+	resp.Diagnostics.Append(request5Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res5, err := r.client.Resources.UpdateMessageChannels(ctx, *request5)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res5 != nil && res5.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res5.RawResponse))
+		}
+		return
+	}
+	if res5 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res5))
+		return
+	}
+	if res5.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res5.StatusCode), debugResponse(res5.RawResponse))
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request6, request6Diags := data.ToOperationsGetResourceMessageChannelIDsRequest(ctx)
+	resp.Diagnostics.Append(request6Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res6, err := r.client.Resources.GetMessageChannelIds(ctx, *request6)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res6 != nil && res6.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res6.RawResponse))
+		}
+		return
+	}
+	if res6 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res6))
+		return
+	}
+	if res6.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res6.StatusCode), debugResponse(res6.RawResponse))
+		return
+	}
+	if !(res6.ResourceMessageChannelList != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res6.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedResourceMessageChannelList(ctx, res6.ResourceMessageChannelList)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
 
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
@@ -4358,6 +4433,41 @@ func (r *ResourceResource) Read(ctx context.Context, req resource.ReadRequest, r
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetResourceVisibilityResponseBody(ctx, res1.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request2, request2Diags := data.ToOperationsGetResourceMessageChannelIDsRequest(ctx)
+	resp.Diagnostics.Append(request2Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res2, err := r.client.Resources.GetMessageChannelIds(ctx, *request2)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res2 != nil && res2.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res2.RawResponse))
+		}
+		return
+	}
+	if res2 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res2))
+		return
+	}
+	if res2.StatusCode == 404 {
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	if res2.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res2.StatusCode), debugResponse(res2.RawResponse))
+		return
+	}
+	if !(res2.ResourceMessageChannelList != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res2.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedResourceMessageChannelList(ctx, res2.ResourceMessageChannelList)...)
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -4474,13 +4584,13 @@ func (r *ResourceResource) Update(ctx context.Context, req resource.UpdateReques
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	request3, request3Diags := data.ToOperationsGetResourceIDRequest(ctx)
+	request3, request3Diags := data.ToOperationsUpdateResourceMessageChannelsRequest(ctx)
 	resp.Diagnostics.Append(request3Diags...)
 
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res3, err := r.client.Resources.GetID(ctx, *request3)
+	res3, err := r.client.Resources.UpdateMessageChannels(ctx, *request3)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res3 != nil && res3.RawResponse != nil {
@@ -4496,28 +4606,19 @@ func (r *ResourceResource) Update(ctx context.Context, req resource.UpdateReques
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res3.StatusCode), debugResponse(res3.RawResponse))
 		return
 	}
-	if !(res3.Resource != nil) {
-		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res3.RawResponse))
-		return
-	}
-	resp.Diagnostics.Append(data.RefreshFromSharedResource(ctx, res3.Resource)...)
-
-	if resp.Diagnostics.HasError() {
-		return
-	}
 
 	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
 
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	request4, request4Diags := data.ToOperationsGetResourceVisibilityRequest(ctx)
+	request4, request4Diags := data.ToOperationsGetResourceIDRequest(ctx)
 	resp.Diagnostics.Append(request4Diags...)
 
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	res4, err := r.client.Resources.GetVisibility(ctx, *request4)
+	res4, err := r.client.Resources.GetID(ctx, *request4)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		if res4 != nil && res4.RawResponse != nil {
@@ -4533,11 +4634,85 @@ func (r *ResourceResource) Update(ctx context.Context, req resource.UpdateReques
 		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res4.StatusCode), debugResponse(res4.RawResponse))
 		return
 	}
-	if !(res4.Object != nil) {
+	if !(res4.Resource != nil) {
 		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res4.RawResponse))
 		return
 	}
-	resp.Diagnostics.Append(data.RefreshFromOperationsGetResourceVisibilityResponseBody(ctx, res4.Object)...)
+	resp.Diagnostics.Append(data.RefreshFromSharedResource(ctx, res4.Resource)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request5, request5Diags := data.ToOperationsGetResourceVisibilityRequest(ctx)
+	resp.Diagnostics.Append(request5Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res5, err := r.client.Resources.GetVisibility(ctx, *request5)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res5 != nil && res5.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res5.RawResponse))
+		}
+		return
+	}
+	if res5 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res5))
+		return
+	}
+	if res5.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res5.StatusCode), debugResponse(res5.RawResponse))
+		return
+	}
+	if !(res5.Object != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res5.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromOperationsGetResourceVisibilityResponseBody(ctx, res5.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request6, request6Diags := data.ToOperationsGetResourceMessageChannelIDsRequest(ctx)
+	resp.Diagnostics.Append(request6Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res6, err := r.client.Resources.GetMessageChannelIds(ctx, *request6)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res6 != nil && res6.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res6.RawResponse))
+		}
+		return
+	}
+	if res6 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res6))
+		return
+	}
+	if res6.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res6.StatusCode), debugResponse(res6.RawResponse))
+		return
+	}
+	if !(res6.ResourceMessageChannelList != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res6.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedResourceMessageChannelList(ctx, res6.ResourceMessageChannelList)...)
 
 	if resp.Diagnostics.HasError() {
 		return

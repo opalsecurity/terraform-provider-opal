@@ -805,6 +805,9 @@ actions:
       x-speakeasy-entity-operation: Resource#delete
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["get"]["operationId"]
     update: getResourceMessageChannels
+  # /resources/{resource_id}/message-channels — fold into Resource as a single
+  # attr `message_channel_ids` (GET refreshes the same field PUT writes), unlike
+  # the group-side `message_channels` wrap. See ResourceMessageChannelList.
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["get"]["responses"]
     update:
       "404":
@@ -815,14 +818,62 @@ actions:
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["get"]
     update:
       x-speakeasy-entity-operation: ResourceMessageChannelList#get
+  # Same endpoint as above, under an `{id}` path key so the Resource entity can
+  # bind the path param to its `id` attribute. Renaming the param on the path
+  # above would rename the opal_resource_message_channel_list data source's
+  # required `resource_id` argument. Do not declare 404 on this sub-read (see
+  # the break-glass comment). create#7 re-reads after the PUT so an omitted
+  # attr is known after Create.
+  - target: $["paths"]
+    update:
+      /resources/{id}/message-channels:
+        get:
+          operationId: getResourceMessageChannelIDs
+          summary: Get resource message channel IDs
+          description: Gets the audit message channel IDs of a resource.
+          tags:
+            - resources
+          parameters:
+            - name: id
+              in: path
+              required: true
+              description: The ID of the resource.
+              schema:
+                type: string
+                format: uuid
+          responses:
+            "200":
+              description: The audit message channels of the resource.
+              content:
+                application/json:
+                  schema:
+                    $ref: "#/components/schemas/ResourceMessageChannelList"
+          x-speakeasy-name-override: get_message_channel_ids
+          x-speakeasy-entity-operation:
+            - Resource#get#3
+            - Resource#create#7
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]["operationId"]
     update: updateResourceMessageChannels
+  - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]["parameters"][0]
+    update:
+      x-speakeasy-name-override: id
+  - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]["requestBody"]["content"]["application/json"]["schema"]["$ref"]
+    update: "#/components/schemas/ResourceMessageChannelIDList"
+  - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]["responses"]["200"]["content"]["application/json"]
+    update:
+      x-speakeasy-ignore: true
+  - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]["responses"]["200"]["content"]["application/json"]["schema"]
+    remove: true
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]
     update:
       x-speakeasy-name-override: update_message_channels
+  # After the configuration-template PUT on both Create and Update, so the
+  # hook skips this PUT for a linked resource.
   - target: $["paths"]["/resources/{resource_id}/message-channels"]["put"]
     update:
-      x-speakeasy-entity-operation: ResourceMessageChannels#update
+      x-speakeasy-entity-operation:
+        - Resource#create#6
+        - Resource#update#4
   - target: $["paths"]["/resources/{resource_id}/visibility"]["get"]["operationId"]
     update: getResourceVisibility
   - target: $["paths"]["/resources/{resource_id}/visibility"]["get"]["parameters"][0]
@@ -1841,6 +1892,44 @@ actions:
       x-speakeasy-entity:
         - GroupsMessageChannels
         - ResourceMessageChannels
+  # Resource message channels (GET + PUT) share one Terraform attribute,
+  # `message_channel_ids`. The API GET only returns `channels`, so the jq
+  # transform reduces it to the ID list. The PUT body has no default: [] —
+  # with GET refreshing the same attr, a default would plan remote→[] whenever
+  # config omits the field and clear UI-managed channels on upgrade.
+  - target: $["components"]["schemas"]
+    update:
+      ResourceMessageChannelList:
+        x-speakeasy-transform-from-api:
+          jq: '{message_channel_ids: [(.channels // [])[].message_channel_id]}'
+        properties:
+          message_channel_ids:
+            items:
+              type: string
+              format: uuid
+            type: array
+            format: set
+        type: object
+        required:
+          - message_channel_ids
+      ResourceMessageChannelIDList:
+        example:
+          message_channel_ids:
+            - 7870617d-e72a-47f5-a84c-693817ab4567
+        properties:
+          message_channel_ids:
+            description: Audit message channel IDs for the resource. Omit to leave the channels unchanged; use [] to clear.
+            items:
+              type: string
+              format: uuid
+            type: array
+            format: set
+            x-speakeasy-param-optional: true
+            x-speakeasy-param-suppress-computed-diff: true
+        type: object
+        required:
+          - message_channel_ids
+        x-speakeasy-entity: ResourceMessageChannels
   # Single schema for group break-glass users (GET + PUT). Property stays
   # `user_ids` so the generated SDK serializes the wire JSON the API expects;
   # the name override only renames the Terraform attribute. Description lives

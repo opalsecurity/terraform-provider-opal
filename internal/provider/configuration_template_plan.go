@@ -25,12 +25,23 @@ var groupConfigurationTemplateLinkedOnlyUpdates = []string{
 	"on_call_schedule_ids",
 }
 
+// Set attributes that a template takes over on attach and that Read refreshes
+// from the API. Only opal_resource's message_channel_ids qualifies: the group
+// attribute is never read back, so an unknown plan would stay unknown.
+var resourceConfigurationTemplateGovernedSets = []string{"message_channel_ids"}
+
 func (r *GroupResource) ModifyPlan(
 	ctx context.Context,
 	req resource.ModifyPlanRequest,
 	resp *resource.ModifyPlanResponse,
 ) {
-	validateConfigurationTemplatePlan(ctx, req, resp, groupConfigurationTemplateLinkedOnlyUpdates)
+	validateConfigurationTemplatePlan(
+		ctx,
+		req,
+		resp,
+		groupConfigurationTemplateLinkedOnlyUpdates,
+		nil,
+	)
 }
 
 func (r *ResourceResource) ModifyPlan(
@@ -38,7 +49,13 @@ func (r *ResourceResource) ModifyPlan(
 	req resource.ModifyPlanRequest,
 	resp *resource.ModifyPlanResponse,
 ) {
-	validateConfigurationTemplatePlan(ctx, req, resp, nil)
+	validateConfigurationTemplatePlan(
+		ctx,
+		req,
+		resp,
+		nil,
+		resourceConfigurationTemplateGovernedSets,
+	)
 }
 
 func validateConfigurationTemplatePlan(
@@ -46,6 +63,7 @@ func validateConfigurationTemplatePlan(
 	req resource.ModifyPlanRequest,
 	resp *resource.ModifyPlanResponse,
 	linkedOnlyUpdates []string,
+	governedSets []string,
 ) {
 	// A null plan represents destruction.
 	if req.Plan.Raw.IsNull() {
@@ -111,7 +129,20 @@ func validateConfigurationTemplatePlan(
 		return
 	}
 
+	// First attach: SuppressDiff planned the pre-attach value, which refreshPlan
+	// would write back over the template's value read after the link.
 	markTemplateGovernedVisibilityUnknown(ctx, config, resp)
+	for _, attribute := range governedSets {
+		if attributeOmitted(config, attribute) {
+			resp.Diagnostics.Append(
+				resp.Plan.SetAttribute(
+					ctx,
+					path.Root(attribute),
+					types.SetUnknown(types.StringType),
+				)...,
+			)
+		}
+	}
 }
 
 // configurationTemplateConfigured reports whether HCL/plan attaches a template.

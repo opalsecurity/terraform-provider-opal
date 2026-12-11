@@ -24,8 +24,11 @@ resource "opal_resource" "my_resource" {
   match_remote_name              = false
   max_direct_users_allowed       = 10
   max_users_exceeded_message     = "Contact your admin to request access."
-  name                           = "mongo-db-prod"
-  parent_resource_id             = "f454d283-ca67-4a8a-bdbb-df212eca5345"
+  message_channel_ids = [
+    "4bc8b85c-5929-43f1-8bab-53bbc105487b"
+  ]
+  name               = "mongo-db-prod"
+  parent_resource_id = "f454d283-ca67-4a8a-bdbb-df212eca5345"
   remote_info = {
     alicloud_ecs_instance = {
       instance_id = "i-bp1a1234567890abcd"
@@ -514,6 +517,7 @@ resource "opal_resource" "my_resource" {
 - `match_remote_name` (Boolean) A bool representing whether or not the resource's name should be synced from the end system. When true, the name is overwritten with the remote name on each sync, so a `name` provided together with this field set to true will be replaced at the next sync. If not provided, the current value is left unchanged.
 - `max_direct_users_allowed` (Number) The maximum number of direct users allowed for this resource at once. Set to null to remove the limit.
 - `max_users_exceeded_message` (String) Custom message shown to users when the maximum number of allowed users for this resource has been reached. Set to null to clear.
+- `message_channel_ids` (Set of String) Audit message channel IDs for the resource. Omit to leave the channels unchanged; use [] to clear.
 - `parent_resource_id` (String) The ID of the parent resource.
 - `remote_info` (Attributes) Information that defines the remote resource. This replaces the deprecated remote_id and metadata fields. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info))
 - `request_configurations` (Attributes List) A list of configurations for requests to this resource. If not provided, the default request configuration will be used. (see [below for nested schema](#nestedatt--request_configurations))
@@ -530,7 +534,7 @@ resource "opal_resource" "my_resource" {
 - `ancestor_resource_ids` (List of String) List of resource IDs that are ancestors of this resource.
 - `custom_attributes` (Attributes List) The custom attributes set on this resource. (see [below for nested schema](#nestedatt--custom_attributes))
 - `descendant_resource_ids` (List of String) List of resource IDs that are descendants of this resource.
-- `id` (String) The ID of the resource whose configuration template link is being set.
+- `id` (String) The ID of the resource.
 - `last_successful_sync` (Attributes) Information about the last successful sync of this resource. (see [below for nested schema](#nestedatt--last_successful_sync))
 - `risk_sensitivity` (String) The risk sensitivity level for the resource. When an override is set, this field will match that.
 
