@@ -13,6 +13,7 @@ generation:
     sharedNestedComponentsJan2026: false
     nameOverrideFeb2026: false
     openSingleValueEnumsOct2026: false
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: false
     oAuth2PasswordEnabled: false
@@ -29,7 +30,7 @@ generation:
     skipResponseBodyAssertions: false
   flattenGlobalSecurity: true
 terraform:
-  version: 3.11.18
+  version: 3.11.19
   additionalActions: []
   additionalDataSources: []
   additionalDependencies:

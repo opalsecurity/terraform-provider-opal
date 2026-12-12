@@ -66,6 +66,7 @@ const (
 	ResourceTypeEnumOktaApp                           ResourceTypeEnum = "OKTA_APP"
 	ResourceTypeEnumOktaRole                          ResourceTypeEnum = "OKTA_ROLE"
 	ResourceTypeEnumOktaWorkloadPrincipal             ResourceTypeEnum = "OKTA_WORKLOAD_PRINCIPAL"
+	ResourceTypeEnumOpalFeatureRole                   ResourceTypeEnum = "OPAL_FEATURE_ROLE"
 	ResourceTypeEnumOpalRole                          ResourceTypeEnum = "OPAL_ROLE"
 	ResourceTypeEnumOpalScopedRole                    ResourceTypeEnum = "OPAL_SCOPED_ROLE"
 	ResourceTypeEnumPagerdutyRole                     ResourceTypeEnum = "PAGERDUTY_ROLE"
@@ -223,6 +224,7 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumOktaApp,
 		ResourceTypeEnumOktaRole,
 		ResourceTypeEnumOktaWorkloadPrincipal,
+		ResourceTypeEnumOpalFeatureRole,
 		ResourceTypeEnumOpalRole,
 		ResourceTypeEnumOpalScopedRole,
 		ResourceTypeEnumPagerdutyRole,
@@ -432,6 +434,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "OKTA_ROLE":
 		fallthrough
 	case "OKTA_WORKLOAD_PRINCIPAL":
+		fallthrough
+	case "OPAL_FEATURE_ROLE":
 		fallthrough
 	case "OPAL_ROLE":
 		fallthrough

@@ -15942,6 +15942,7 @@ components:
         - OKTA_APP
         - OKTA_ROLE
         - OKTA_WORKLOAD_PRINCIPAL
+        - OPAL_FEATURE_ROLE
         - OPAL_ROLE
         - OPAL_SCOPED_ROLE
         - PAGERDUTY_ROLE
@@ -16113,6 +16114,7 @@ components:
         - MONGO_ATLAS_INSTANCE
         - OKTA_APP
         - OKTA_ROLE
+        - OPAL_FEATURE_ROLE
         - OPAL_ROLE
         - OPAL_SCOPED_ROLE
         - PAGERDUTY_ROLE
