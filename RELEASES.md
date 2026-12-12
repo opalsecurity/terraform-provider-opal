@@ -463,3 +463,13 @@ Based on:
 - [terraform v3.11.7] .
 ### Releases
 - [Terraform v3.11.7] https://registry.terraform.io/providers/opalsecurity/opal/3.11.7 - .
+
+## 2026-12-12 00:18:33
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.3 (2.973.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v3.11.19] .
+### Releases
+- [Terraform v3.11.19] https://registry.terraform.io/providers/opalsecurity/opal/3.11.19 - .

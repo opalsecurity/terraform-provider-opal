@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: b5c8bf75-06e1-47c8-b9ae-ce49ba56069d
 management:
-  docChecksum: 648f40a076c85db03682cb7e71716d83
+  docChecksum: 9335fa1fbf9e452eb31297eae35dd213
   docVersion: "1.0"
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 3.11.18
-  configChecksum: ef003397d2f98fde27882efcb7e55953
+  speakeasyVersion: 1.814.3
+  generationVersion: 2.973.1
+  releaseVersion: 3.11.19
+  configChecksum: 023f47fc8fb42f3eefae02f8a82ddba0
   repoURL: https://github.com/opalsecurity/terraform-provider-opal.git
   repoSubDirectory: .
   installationURL: https://github.com/opalsecurity/terraform-provider-opal
   published: true
 persistentEdits:
-  generation_id: 46152918-8d1c-417c-91bb-7f09071c01d1
-  pristine_commit_hash: dd123918a41fccb39e16c6b832b1b282ac0c2ef4
-  pristine_tree_hash: 342bb5e577ed89cb0631ea2d5514b610d330c052
+  generation_id: e4e117e4-d0ff-47e9-be96-3f654528b181
+  pristine_commit_hash: 4a43179032759d8c73d8a1b5393a8c36795bf5a7
+  pristine_tree_hash: b2a15ba8fd9945e5b514b9565f0482d0216107c5
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -269,8 +269,8 @@ trackedFiles:
     pristine_git_object: 46edc7590186348b98e0e1a97e9c5f050401429f
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:2d8ff204fb58211e13a1eafbc25d14cf964dd42d
-    pristine_git_object: 14109b4ce78e36afd9329c66fd96f4bc17fd6a16
+    last_write_checksum: sha1:4d22fbd8d2a530b29a73b2553ac5aa72f2fec9f2
+    pristine_git_object: 729e9c23d6d0e529748c7083489ab309b579f1ee
   examples/resources/opal_access_rule/import-by-string-id.tf:
     id: 5d07a05dc439
     last_write_checksum: sha1:9978da2497ab3366e081ddfd1f5bcf2237e3d024
@@ -1221,8 +1221,8 @@ trackedFiles:
     pristine_git_object: 3142912cb66f0eaa2c7a9f7db723a8a209256b87
   internal/provider/resource_resource.go:
     id: c3e3cbee6fcf
-    last_write_checksum: sha1:f11b7b51fe543cd10657ffbe6772627f1020a633
-    pristine_git_object: 1a061630a104a4740a2282502c6e6211f6638083
+    last_write_checksum: sha1:2373de96f470db7f55befaa874d101dc8e8371c3
+    pristine_git_object: 1d399988368f34e4c5b3e2e917bb598782ed33db
   internal/provider/resource_resource_sdk.go:
     id: f39dc8616490
     last_write_checksum: sha1:bbfc4a400c5f37b2972ea6f7c6582f593d601407
@@ -1245,8 +1245,8 @@ trackedFiles:
     pristine_git_object: 3824f024a9025639f3794c40abb8aba7daf25c47
   internal/provider/resources_list_data_source.go:
     id: 016d6b406b76
-    last_write_checksum: sha1:9f699e6e444dbbc3e18bc98d5d78d0172ff66881
-    pristine_git_object: 4bf339aa16bad67e68f1f295732915d628656108
+    last_write_checksum: sha1:e47d30432c161d5ac45f524f8083c98c2926c7fb
+    pristine_git_object: 70d8472f23f19485345af16378c460ba73a117fe
   internal/provider/resources_list_data_source_sdk.go:
     id: 2032115ad2d7
     last_write_checksum: sha1:2f5fd5a29cb0269ce0c135dd4c7eb44d989b1789
@@ -3553,8 +3553,8 @@ trackedFiles:
     pristine_git_object: 7dcf96fe4e3fbb90a5e6f7d3ac86cafbc3f5ce47
   internal/sdk/models/shared/entityitemtypeenum.go:
     id: 1ac7b52f1d6c
-    last_write_checksum: sha1:b7400484623f05571cb2ee48a0b2a5da1418d861
-    pristine_git_object: ae01ee7fa9f100395216ac3393cb9004ca95630b
+    last_write_checksum: sha1:2a4b34d95b30d983dfccd556ae453d5af5455062
+    pristine_git_object: 8c707a09cfa07841a6fdfc9d27a0401614209aab
   internal/sdk/models/shared/entitynamefilter.go:
     id: af2b2dc71cc0
     last_write_checksum: sha1:e15e5c2fe9c797444fe107faec7f536ef3b76d95
@@ -4117,8 +4117,8 @@ trackedFiles:
     pristine_git_object: cb03823394038a70cdf5918657eaada4deca2965
   internal/sdk/models/shared/resourcetypeenum.go:
     id: ec8612dafade
-    last_write_checksum: sha1:d8989465b1b06f7a15c6638c572c8310c4452dbb
-    pristine_git_object: 283a31c5cfac0dd40fdc35900f165f8f6a8a13f5
+    last_write_checksum: sha1:14b84058512356578129f9674f77129742cdd8b9
+    pristine_git_object: 4ee0d9249ca116feb1018062da89e7f5db0f666c
   internal/sdk/models/shared/resourceuseraccessstatus.go:
     id: e38151cf8efe
     last_write_checksum: sha1:c53047751d6808dd5dbb73edeaa1b4ab0a3d8c6e
@@ -4533,8 +4533,8 @@ trackedFiles:
     pristine_git_object: 84445f102b7610634d28b20e4872db65b059dc8a
   internal/sdk/opalapi.go:
     id: 115b79f30ba9
-    last_write_checksum: sha1:92a6c568afbb17cc10db7948d0f60d146be44955
-    pristine_git_object: 1b2b7ba81602139de01bbbe300ac48dfa4771883
+    last_write_checksum: sha1:7ead265517cd98a1fbcc586ae88f227bfbe394a7
+    pristine_git_object: bacff4ed1ee37b8d8e82e8946d5a96e64522b374
   internal/sdk/opalscripts.go:
     id: ac9ab17c45e5
     last_write_checksum: sha1:b99942128a73e6e8917ac365fd2281e7b321b506
@@ -6844,6 +6844,7 @@ examples:
           application/json: {"bedrock_region": "us-east-1", "provider": "BEDROCK"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Terraform SDK Changes:\n* `Opal-API.campaigns.createCampaign()`: \n  *  `request.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added**\n  *  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.endCampaign()`:  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.getCampaign()`:  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.getCampaigns()`:  `response.results[].configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.startCampaign()`:  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.stopCampaign()`:  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.campaigns.updateCampaign()`:  `response.configuration.query.entitlementAccessFilters.hasAccessTo.entityItemTypes[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.non-human-identities.get_nhis()`:  `response.results[].resource_type.enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.resources.create()`: \n  *  `request.resource_type.enum(OPAL_FEATURE_ROLE)` **Added**\n  *  `response.resource_type.enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.resources.get()`: \n  *  `request.resource_type_filter` **Changed**\n  *  `response.results[].resource_type.enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.resources.get_id()`:  `response.resource_type.enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.uars.create()`: \n  *  `request.uar_scope.resource_types[].enum(OPAL_FEATURE_ROLE)` **Added**\n  *  `response.uar_scope.resource_types[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.uars.get()`:  `response.results[].uar_scope.resource_types[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n* `Opal-API.uars.get_id()`:  `response.uar_scope.resource_types[].enum(OPAL_FEATURE_ROLE)` **Added** (Breaking ⚠️)\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md
