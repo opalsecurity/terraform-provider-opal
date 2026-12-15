@@ -586,6 +586,24 @@ func (r *ResourcesListDataSourceModel) RefreshFromSharedPaginatedResourcesList(c
 					results.RemoteInfo.IlevelAdvancedRole = &tfTypes.IlevelAdvancedRole{}
 					results.RemoteInfo.IlevelAdvancedRole.RoleName = types.StringValue(resultsItem.RemoteInfo.IlevelAdvancedRole.RoleName)
 				}
+				if resultsItem.RemoteInfo.JenkinsAgentRole == nil {
+					results.RemoteInfo.JenkinsAgentRole = nil
+				} else {
+					results.RemoteInfo.JenkinsAgentRole = &tfTypes.IlevelAdvancedRole{}
+					results.RemoteInfo.JenkinsAgentRole.RoleName = types.StringValue(resultsItem.RemoteInfo.JenkinsAgentRole.RoleName)
+				}
+				if resultsItem.RemoteInfo.JenkinsGlobalRole == nil {
+					results.RemoteInfo.JenkinsGlobalRole = nil
+				} else {
+					results.RemoteInfo.JenkinsGlobalRole = &tfTypes.IlevelAdvancedRole{}
+					results.RemoteInfo.JenkinsGlobalRole.RoleName = types.StringValue(resultsItem.RemoteInfo.JenkinsGlobalRole.RoleName)
+				}
+				if resultsItem.RemoteInfo.JenkinsItemRole == nil {
+					results.RemoteInfo.JenkinsItemRole = nil
+				} else {
+					results.RemoteInfo.JenkinsItemRole = &tfTypes.IlevelAdvancedRole{}
+					results.RemoteInfo.JenkinsItemRole.RoleName = types.StringValue(resultsItem.RemoteInfo.JenkinsItemRole.RoleName)
+				}
 				if resultsItem.RemoteInfo.LinearOrganization == nil {
 					results.RemoteInfo.LinearOrganization = nil
 				} else {

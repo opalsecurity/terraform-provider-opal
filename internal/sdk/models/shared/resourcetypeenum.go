@@ -66,6 +66,7 @@ const (
 	ResourceTypeEnumOktaApp                           ResourceTypeEnum = "OKTA_APP"
 	ResourceTypeEnumOktaRole                          ResourceTypeEnum = "OKTA_ROLE"
 	ResourceTypeEnumOktaWorkloadPrincipal             ResourceTypeEnum = "OKTA_WORKLOAD_PRINCIPAL"
+	ResourceTypeEnumOpalFeatureRole                   ResourceTypeEnum = "OPAL_FEATURE_ROLE"
 	ResourceTypeEnumOpalRole                          ResourceTypeEnum = "OPAL_ROLE"
 	ResourceTypeEnumOpalScopedRole                    ResourceTypeEnum = "OPAL_SCOPED_ROLE"
 	ResourceTypeEnumPagerdutyRole                     ResourceTypeEnum = "PAGERDUTY_ROLE"
@@ -152,6 +153,9 @@ const (
 	ResourceTypeEnumBitwardenOrganization             ResourceTypeEnum = "BITWARDEN_ORGANIZATION"
 	ResourceTypeEnumCalendlyRole                      ResourceTypeEnum = "CALENDLY_ROLE"
 	ResourceTypeEnumCalendlyEventType                 ResourceTypeEnum = "CALENDLY_EVENT_TYPE"
+	ResourceTypeEnumJenkinsGlobalRole                 ResourceTypeEnum = "JENKINS_GLOBAL_ROLE"
+	ResourceTypeEnumJenkinsItemRole                   ResourceTypeEnum = "JENKINS_ITEM_ROLE"
+	ResourceTypeEnumJenkinsAgentRole                  ResourceTypeEnum = "JENKINS_AGENT_ROLE"
 	ResourceTypeEnumMiroOrganization                  ResourceTypeEnum = "MIRO_ORGANIZATION"
 	ResourceTypeEnumMiroBoard                         ResourceTypeEnum = "MIRO_BOARD"
 	ResourceTypeEnumOneloginApp                       ResourceTypeEnum = "ONELOGIN_APP"
@@ -223,6 +227,7 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumOktaApp,
 		ResourceTypeEnumOktaRole,
 		ResourceTypeEnumOktaWorkloadPrincipal,
+		ResourceTypeEnumOpalFeatureRole,
 		ResourceTypeEnumOpalRole,
 		ResourceTypeEnumOpalScopedRole,
 		ResourceTypeEnumPagerdutyRole,
@@ -309,6 +314,9 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumBitwardenOrganization,
 		ResourceTypeEnumCalendlyRole,
 		ResourceTypeEnumCalendlyEventType,
+		ResourceTypeEnumJenkinsGlobalRole,
+		ResourceTypeEnumJenkinsItemRole,
+		ResourceTypeEnumJenkinsAgentRole,
 		ResourceTypeEnumMiroOrganization,
 		ResourceTypeEnumMiroBoard,
 		ResourceTypeEnumOneloginApp,
@@ -432,6 +440,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "OKTA_ROLE":
 		fallthrough
 	case "OKTA_WORKLOAD_PRINCIPAL":
+		fallthrough
+	case "OPAL_FEATURE_ROLE":
 		fallthrough
 	case "OPAL_ROLE":
 		fallthrough
@@ -604,6 +614,12 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "CALENDLY_ROLE":
 		fallthrough
 	case "CALENDLY_EVENT_TYPE":
+		fallthrough
+	case "JENKINS_GLOBAL_ROLE":
+		fallthrough
+	case "JENKINS_ITEM_ROLE":
+		fallthrough
+	case "JENKINS_AGENT_ROLE":
 		fallthrough
 	case "MIRO_ORGANIZATION":
 		fallthrough

@@ -1116,6 +1116,36 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 						},
 						Description: `Remote info for iLevel Advanced role.`,
 					},
+					"jenkins_agent_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Agent Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Agent Role.`,
+					},
+					"jenkins_global_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Global Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Global Role.`,
+					},
+					"jenkins_item_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Item Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Item Role.`,
+					},
 					"linear_organization": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{

@@ -76,6 +76,7 @@ const (
 	AppTypeEnumAzureDevops     AppTypeEnum = "AZURE_DEVOPS"
 	AppTypeEnumBitwarden       AppTypeEnum = "BITWARDEN"
 	AppTypeEnumCalendly        AppTypeEnum = "CALENDLY"
+	AppTypeEnumJenkins         AppTypeEnum = "JENKINS"
 	AppTypeEnumMiro            AppTypeEnum = "MIRO"
 	AppTypeEnumOnelogin        AppTypeEnum = "ONELOGIN"
 	AppTypeEnumSquare          AppTypeEnum = "SQUARE"
@@ -155,6 +156,7 @@ func AppTypeEnumValues() []AppTypeEnum {
 		AppTypeEnumAzureDevops,
 		AppTypeEnumBitwarden,
 		AppTypeEnumCalendly,
+		AppTypeEnumJenkins,
 		AppTypeEnumMiro,
 		AppTypeEnumOnelogin,
 		AppTypeEnumSquare,
@@ -296,6 +298,8 @@ func (e *AppTypeEnum) UnmarshalJSON(data []byte) error {
 	case "BITWARDEN":
 		fallthrough
 	case "CALENDLY":
+		fallthrough
+	case "JENKINS":
 		fallthrough
 	case "MIRO":
 		fallthrough

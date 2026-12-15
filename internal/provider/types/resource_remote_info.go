@@ -84,6 +84,9 @@ type ResourceRemoteInfo struct {
 	GrafanaRole                       *GrafanaRole                       `tfsdk:"grafana_role"`
 	HubspotRole                       *ClickhouseRole                    `tfsdk:"hubspot_role"`
 	IlevelAdvancedRole                *IlevelAdvancedRole                `tfsdk:"ilevel_advanced_role"`
+	JenkinsAgentRole                  *IlevelAdvancedRole                `tfsdk:"jenkins_agent_role"`
+	JenkinsGlobalRole                 *IlevelAdvancedRole                `tfsdk:"jenkins_global_role"`
+	JenkinsItemRole                   *IlevelAdvancedRole                `tfsdk:"jenkins_item_role"`
 	LinearOrganization                *CursorOrganization                `tfsdk:"linear_organization"`
 	LinearProject                     *AzureDevopsProject                `tfsdk:"linear_project"`
 	MiroBoard                         *MiroBoard                         `tfsdk:"miro_board"`

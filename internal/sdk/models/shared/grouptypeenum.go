@@ -64,6 +64,7 @@ const (
 	GroupTypeEnumAsanaTeam                GroupTypeEnum = "ASANA_TEAM"
 	GroupTypeEnumBitwardenGroup           GroupTypeEnum = "BITWARDEN_GROUP"
 	GroupTypeEnumCalendlyGroup            GroupTypeEnum = "CALENDLY_GROUP"
+	GroupTypeEnumJenkinsGroup             GroupTypeEnum = "JENKINS_GROUP"
 	GroupTypeEnumMiroTeam                 GroupTypeEnum = "MIRO_TEAM"
 	GroupTypeEnumMiroUserGroup            GroupTypeEnum = "MIRO_USER_GROUP"
 	GroupTypeEnumOneloginRole             GroupTypeEnum = "ONELOGIN_ROLE"
@@ -134,6 +135,7 @@ func GroupTypeEnumValues() []GroupTypeEnum {
 		GroupTypeEnumAsanaTeam,
 		GroupTypeEnumBitwardenGroup,
 		GroupTypeEnumCalendlyGroup,
+		GroupTypeEnumJenkinsGroup,
 		GroupTypeEnumMiroTeam,
 		GroupTypeEnumMiroUserGroup,
 		GroupTypeEnumOneloginRole,
@@ -254,6 +256,8 @@ func (e *GroupTypeEnum) UnmarshalJSON(data []byte) error {
 	case "BITWARDEN_GROUP":
 		fallthrough
 	case "CALENDLY_GROUP":
+		fallthrough
+	case "JENKINS_GROUP":
 		fallthrough
 	case "MIRO_TEAM":
 		fallthrough

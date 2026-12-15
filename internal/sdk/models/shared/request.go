@@ -190,6 +190,8 @@ type Request struct {
 	RequesterID string `json:"requester_id"`
 	// The configured reviewer stages for every item in this request, or an error message if reviewers could not be loaded
 	ReviewerStages *ReviewerStages `json:"reviewer_stages,omitempty"`
+	// How many times the requester has edited the request. Pass it as `expected_revision` when approving so the approval fails if the request changed after you loaded it.
+	Revision *int64 `json:"revision,omitempty"`
 	// When access is scheduled to begin. Null if access begins as soon as the request is approved.
 	ScheduledAccessStartAt *time.Time `json:"scheduled_access_start_at,omitempty"`
 	// The channel that created the request. Omitted when the source was not recorded.
@@ -287,6 +289,13 @@ func (r *Request) GetReviewerStages() *ReviewerStages {
 		return nil
 	}
 	return r.ReviewerStages
+}
+
+func (r *Request) GetRevision() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.Revision
 }
 
 func (r *Request) GetScheduledAccessStartAt() *time.Time {

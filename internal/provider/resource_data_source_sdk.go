@@ -593,6 +593,24 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 				r.RemoteInfo.IlevelAdvancedRole = &tfTypes.IlevelAdvancedRole{}
 				r.RemoteInfo.IlevelAdvancedRole.RoleName = types.StringValue(resp.RemoteInfo.IlevelAdvancedRole.RoleName)
 			}
+			if resp.RemoteInfo.JenkinsAgentRole == nil {
+				r.RemoteInfo.JenkinsAgentRole = nil
+			} else {
+				r.RemoteInfo.JenkinsAgentRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsAgentRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsAgentRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsGlobalRole == nil {
+				r.RemoteInfo.JenkinsGlobalRole = nil
+			} else {
+				r.RemoteInfo.JenkinsGlobalRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsGlobalRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsGlobalRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsItemRole == nil {
+				r.RemoteInfo.JenkinsItemRole = nil
+			} else {
+				r.RemoteInfo.JenkinsItemRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsItemRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsItemRole.RoleName)
+			}
 			if resp.RemoteInfo.LinearOrganization == nil {
 				r.RemoteInfo.LinearOrganization = nil
 			} else {

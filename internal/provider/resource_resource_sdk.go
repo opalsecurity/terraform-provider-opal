@@ -593,6 +593,24 @@ func (r *ResourceResourceModel) RefreshFromSharedResource(ctx context.Context, r
 				r.RemoteInfo.IlevelAdvancedRole = &tfTypes.IlevelAdvancedRole{}
 				r.RemoteInfo.IlevelAdvancedRole.RoleName = types.StringValue(resp.RemoteInfo.IlevelAdvancedRole.RoleName)
 			}
+			if resp.RemoteInfo.JenkinsAgentRole == nil {
+				r.RemoteInfo.JenkinsAgentRole = nil
+			} else {
+				r.RemoteInfo.JenkinsAgentRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsAgentRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsAgentRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsGlobalRole == nil {
+				r.RemoteInfo.JenkinsGlobalRole = nil
+			} else {
+				r.RemoteInfo.JenkinsGlobalRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsGlobalRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsGlobalRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsItemRole == nil {
+				r.RemoteInfo.JenkinsItemRole = nil
+			} else {
+				r.RemoteInfo.JenkinsItemRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsItemRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsItemRole.RoleName)
+			}
 			if resp.RemoteInfo.LinearOrganization == nil {
 				r.RemoteInfo.LinearOrganization = nil
 			} else {
@@ -2092,6 +2110,33 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 				RoleName: roleName,
 			}
 		}
+		var jenkinsAgentRole *shared.JenkinsAgentRole
+		if r.RemoteInfo.JenkinsAgentRole != nil {
+			var roleName1 string
+			roleName1 = r.RemoteInfo.JenkinsAgentRole.RoleName.ValueString()
+
+			jenkinsAgentRole = &shared.JenkinsAgentRole{
+				RoleName: roleName1,
+			}
+		}
+		var jenkinsGlobalRole *shared.JenkinsGlobalRole
+		if r.RemoteInfo.JenkinsGlobalRole != nil {
+			var roleName2 string
+			roleName2 = r.RemoteInfo.JenkinsGlobalRole.RoleName.ValueString()
+
+			jenkinsGlobalRole = &shared.JenkinsGlobalRole{
+				RoleName: roleName2,
+			}
+		}
+		var jenkinsItemRole *shared.JenkinsItemRole
+		if r.RemoteInfo.JenkinsItemRole != nil {
+			var roleName3 string
+			roleName3 = r.RemoteInfo.JenkinsItemRole.RoleName.ValueString()
+
+			jenkinsItemRole = &shared.JenkinsItemRole{
+				RoleName: roleName3,
+			}
+		}
 		var linearOrganization *shared.LinearOrganization
 		if r.RemoteInfo.LinearOrganization != nil {
 			var orgId2 string
@@ -2206,11 +2251,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var pagerdutyRole *shared.PagerdutyRole
 		if r.RemoteInfo.PagerdutyRole != nil {
-			var roleName1 string
-			roleName1 = r.RemoteInfo.PagerdutyRole.RoleName.ValueString()
+			var roleName4 string
+			roleName4 = r.RemoteInfo.PagerdutyRole.RoleName.ValueString()
 
 			pagerdutyRole = &shared.PagerdutyRole{
-				RoleName: roleName1,
+				RoleName: roleName4,
 			}
 		}
 		var rampFund *shared.RampFund
@@ -2348,11 +2393,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var tailscaleRole *shared.TailscaleRole
 		if r.RemoteInfo.TailscaleRole != nil {
-			var roleName2 string
-			roleName2 = r.RemoteInfo.TailscaleRole.RoleName.ValueString()
+			var roleName5 string
+			roleName5 = r.RemoteInfo.TailscaleRole.RoleName.ValueString()
 
 			tailscaleRole = &shared.TailscaleRole{
-				RoleName: roleName2,
+				RoleName: roleName5,
 			}
 		}
 		var tailscaleSSH *shared.TailscaleSSH
@@ -2366,11 +2411,11 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 		}
 		var teleportRole *shared.TeleportRole
 		if r.RemoteInfo.TeleportRole != nil {
-			var roleName3 string
-			roleName3 = r.RemoteInfo.TeleportRole.RoleName.ValueString()
+			var roleName6 string
+			roleName6 = r.RemoteInfo.TeleportRole.RoleName.ValueString()
 
 			teleportRole = &shared.TeleportRole{
-				RoleName: roleName3,
+				RoleName: roleName6,
 			}
 		}
 		var trayOrganization *shared.TrayOrganization
@@ -2544,6 +2589,9 @@ func (r *ResourceResourceModel) ToSharedCreateResourceInfo(ctx context.Context) 
 			GrafanaRole:                       grafanaRole,
 			HubspotRole:                       hubspotRole,
 			IlevelAdvancedRole:                ilevelAdvancedRole,
+			JenkinsAgentRole:                  jenkinsAgentRole,
+			JenkinsGlobalRole:                 jenkinsGlobalRole,
+			JenkinsItemRole:                   jenkinsItemRole,
 			LinearOrganization:                linearOrganization,
 			LinearProject:                     linearProject,
 			MiroBoard:                         miroBoard,

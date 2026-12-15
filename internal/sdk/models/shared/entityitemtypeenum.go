@@ -82,6 +82,7 @@ const (
 	EntityItemTypeEnumMongoAtlasInstance                EntityItemTypeEnum = "MONGO_ATLAS_INSTANCE"
 	EntityItemTypeEnumOktaApp                           EntityItemTypeEnum = "OKTA_APP"
 	EntityItemTypeEnumOktaRole                          EntityItemTypeEnum = "OKTA_ROLE"
+	EntityItemTypeEnumOpalFeatureRole                   EntityItemTypeEnum = "OPAL_FEATURE_ROLE"
 	EntityItemTypeEnumOpalRole                          EntityItemTypeEnum = "OPAL_ROLE"
 	EntityItemTypeEnumOpalScopedRole                    EntityItemTypeEnum = "OPAL_SCOPED_ROLE"
 	EntityItemTypeEnumPagerdutyRole                     EntityItemTypeEnum = "PAGERDUTY_ROLE"
@@ -186,6 +187,7 @@ func EntityItemTypeEnumValues() []EntityItemTypeEnum {
 		EntityItemTypeEnumMongoAtlasInstance,
 		EntityItemTypeEnumOktaApp,
 		EntityItemTypeEnumOktaRole,
+		EntityItemTypeEnumOpalFeatureRole,
 		EntityItemTypeEnumOpalRole,
 		EntityItemTypeEnumOpalScopedRole,
 		EntityItemTypeEnumPagerdutyRole,
@@ -358,6 +360,8 @@ func (e *EntityItemTypeEnum) UnmarshalJSON(data []byte) error {
 	case "OKTA_APP":
 		fallthrough
 	case "OKTA_ROLE":
+		fallthrough
+	case "OPAL_FEATURE_ROLE":
 		fallthrough
 	case "OPAL_ROLE":
 		fallthrough

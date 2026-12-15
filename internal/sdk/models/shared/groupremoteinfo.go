@@ -401,6 +401,19 @@ func (i *IncidentioOnCallSchedule) GetScheduleID() string {
 	return i.ScheduleID
 }
 
+// JenkinsGroup - Remote info for Jenkins Group.
+type JenkinsGroup struct {
+	// The group name of the Jenkins Group.
+	GroupName string `json:"group_name"`
+}
+
+func (j *JenkinsGroup) GetGroupName() string {
+	if j == nil {
+		return ""
+	}
+	return j.GroupName
+}
+
 // JiraGroup - Remote info for Jira group.
 type JiraGroup struct {
 	// The ID of the Jira group.
@@ -851,6 +864,8 @@ type GroupRemoteInfo struct {
 	HubspotTeam *HubspotTeam `json:"hubspot_team,omitempty"`
 	// Remote info for Incident.io on-call schedule group.
 	IncidentioOnCallSchedule *IncidentioOnCallSchedule `json:"incidentio_on_call_schedule,omitempty"`
+	// Remote info for Jenkins Group.
+	JenkinsGroup *JenkinsGroup `json:"jenkins_group,omitempty"`
 	// Remote info for Jira group.
 	JiraGroup *JiraGroup `json:"jira_group,omitempty"`
 	// Remote info for LDAP group.
@@ -1114,6 +1129,13 @@ func (g *GroupRemoteInfo) GetIncidentioOnCallSchedule() *IncidentioOnCallSchedul
 		return nil
 	}
 	return g.IncidentioOnCallSchedule
+}
+
+func (g *GroupRemoteInfo) GetJenkinsGroup() *JenkinsGroup {
+	if g == nil {
+		return nil
+	}
+	return g.JenkinsGroup
 }
 
 func (g *GroupRemoteInfo) GetJiraGroup() *JiraGroup {
