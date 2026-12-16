@@ -382,6 +382,16 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 						},
 						Description: `Remote info for Axiom base role.`,
 					},
+					"azure_app_service": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"resource_id": schema.StringAttribute{
+								Computed:    true,
+								Description: `The ARM resource ID of the app service.`,
+							},
+						},
+						Description: `Remote info for Azure App Service (web app or function app).`,
+					},
 					"azure_devops_organization": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{
@@ -1115,6 +1125,36 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 							},
 						},
 						Description: `Remote info for iLevel Advanced role.`,
+					},
+					"jenkins_agent_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Agent Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Agent Role.`,
+					},
+					"jenkins_global_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Global Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Global Role.`,
+					},
+					"jenkins_item_role": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"role_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The role name of the Jenkins Item Role.`,
+							},
+						},
+						Description: `Remote info for Jenkins Item Role.`,
 					},
 					"linear_organization": schema.SingleNestedAttribute{
 						Computed: true,

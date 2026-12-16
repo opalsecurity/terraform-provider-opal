@@ -17,6 +17,7 @@ type Request struct {
 	RequestedItemsList     []RequestedItem              `tfsdk:"requested_items_list"`
 	RequesterID            types.String                 `tfsdk:"requester_id"`
 	ReviewerStages         *ReviewerStages              `tfsdk:"reviewer_stages"`
+	Revision               types.Int64                  `tfsdk:"revision"`
 	ScheduledAccessStartAt types.String                 `tfsdk:"scheduled_access_start_at"`
 	Source                 types.String                 `tfsdk:"source"`
 	Stages                 *RequestItemStages           `tfsdk:"stages"`

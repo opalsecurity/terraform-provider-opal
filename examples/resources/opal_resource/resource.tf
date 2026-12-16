@@ -72,6 +72,9 @@ resource "opal_resource" "my_resource" {
     axiom_role = {
       role_id = "role_member"
     }
+    azure_app_service = {
+      resource_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.Web/sites/app01"
+    }
     azure_devops_organization = {
       organization_id = "...my_organization_id..."
     }
@@ -287,6 +290,15 @@ resource "opal_resource" "my_resource" {
     }
     ilevel_advanced_role = {
       role_name = "IT User"
+    }
+    jenkins_agent_role = {
+      role_name = "...my_role_name..."
+    }
+    jenkins_global_role = {
+      role_name = "...my_role_name..."
+    }
+    jenkins_item_role = {
+      role_name = "...my_role_name..."
     }
     linear_organization = {
       org_id = "df85baa9-0af5-4f28-a5b5-64e4b2ddeedc"

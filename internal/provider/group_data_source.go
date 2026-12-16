@@ -553,6 +553,16 @@ func (r *GroupDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 						},
 						Description: `Remote info for Incident.io on-call schedule group.`,
 					},
+					"jenkins_group": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"group_name": schema.StringAttribute{
+								Computed:    true,
+								Description: `The group name of the Jenkins Group.`,
+							},
+						},
+						Description: `Remote info for Jenkins Group.`,
+					},
 					"jira_group": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{

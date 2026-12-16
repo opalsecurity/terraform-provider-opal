@@ -336,6 +336,12 @@ func (r *GroupResourceModel) RefreshFromSharedGroup(ctx context.Context, resp *s
 				r.RemoteInfo.IncidentioOnCallSchedule = &tfTypes.DatadogOnCallSchedule{}
 				r.RemoteInfo.IncidentioOnCallSchedule.ScheduleID = types.StringValue(resp.RemoteInfo.IncidentioOnCallSchedule.ScheduleID)
 			}
+			if resp.RemoteInfo.JenkinsGroup == nil {
+				r.RemoteInfo.JenkinsGroup = nil
+			} else {
+				r.RemoteInfo.JenkinsGroup = &tfTypes.DevinGroup{}
+				r.RemoteInfo.JenkinsGroup.GroupName = types.StringValue(resp.RemoteInfo.JenkinsGroup.GroupName)
+			}
 			if resp.RemoteInfo.JiraGroup == nil {
 				r.RemoteInfo.JiraGroup = nil
 			} else {
@@ -1263,6 +1269,15 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 				ScheduleID: scheduleId1,
 			}
 		}
+		var jenkinsGroup *shared.JenkinsGroup
+		if r.RemoteInfo.JenkinsGroup != nil {
+			var groupName1 string
+			groupName1 = r.RemoteInfo.JenkinsGroup.GroupName.ValueString()
+
+			jenkinsGroup = &shared.JenkinsGroup{
+				GroupName: groupName1,
+			}
+		}
 		var jiraGroup *shared.JiraGroup
 		if r.RemoteInfo.JiraGroup != nil {
 			var groupId19 string
@@ -1563,6 +1578,7 @@ func (r *GroupResourceModel) ToSharedCreateGroupInfo(ctx context.Context) (*shar
 			GrafanaTeam:              grafanaTeam,
 			HubspotTeam:              hubspotTeam,
 			IncidentioOnCallSchedule: incidentioOnCallSchedule,
+			JenkinsGroup:             jenkinsGroup,
 			JiraGroup:                jiraGroup,
 			LdapGroup:                ldapGroup,
 			LinearTeam:               linearTeam,
