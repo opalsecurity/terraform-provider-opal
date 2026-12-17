@@ -40,6 +40,7 @@ var resourceConfigurationTemplateConflictAttributes = []string{
 	"ticket_propagation",
 	"custom_request_notification",
 	"extensions_duration_in_minutes",
+	"message_channel_ids",
 	"visibility_group_ids",
 	"visibility",
 	"request_configurations",

@@ -944,6 +944,19 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 	return diags
 }
 
+func (r *ResourceDataSourceModel) RefreshFromSharedResourceMessageChannelList(ctx context.Context, resp *shared.ResourceMessageChannelList) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		r.MessageChannelIds = make([]types.String, 0, len(resp.MessageChannelIds))
+		for _, v := range resp.MessageChannelIds {
+			r.MessageChannelIds = append(r.MessageChannelIds, types.StringValue(v))
+		}
+	}
+
+	return diags
+}
+
 func (r *ResourceDataSourceModel) ToOperationsGetResourceIDRequest(ctx context.Context) (*operations.GetResourceIDRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
@@ -951,6 +964,19 @@ func (r *ResourceDataSourceModel) ToOperationsGetResourceIDRequest(ctx context.C
 	id = r.ID.ValueString()
 
 	out := operations.GetResourceIDRequest{
+		ID: id,
+	}
+
+	return &out, diags
+}
+
+func (r *ResourceDataSourceModel) ToOperationsGetResourceMessageChannelIDsRequest(ctx context.Context) (*operations.GetResourceMessageChannelIDsRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.GetResourceMessageChannelIDsRequest{
 		ID: id,
 	}
 

@@ -41,6 +41,7 @@ data "opal_resource" "my_resource" {
 - `match_remote_name` (Boolean) A bool representing whether or not the resource's name is synced from the end system. When true, the name is overwritten with the remote name on each sync. Defaults to false.
 - `max_direct_users_allowed` (Number) The maximum number of direct users allowed for this resource at once. Set to null to remove the limit.
 - `max_users_exceeded_message` (String) Custom message shown to users when the maximum number of allowed users for this resource has been reached.
+- `message_channel_ids` (Set of String)
 - `name` (String) The name of the resource.
 - `parent_resource_id` (String) The ID of the parent resource.
 - `remote_info` (Attributes) Information that defines the remote resource. This replaces the deprecated remote_id and metadata fields. (see [below for nested schema](#nestedatt--remote_info))

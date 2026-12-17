@@ -9,23 +9,23 @@ import (
 )
 
 type UpdateResourceMessageChannelsRequest struct {
-	MessageChannelIDList shared.MessageChannelIDList `request:"mediaType=application/json"`
+	ResourceMessageChannelIDList shared.ResourceMessageChannelIDList `request:"mediaType=application/json"`
 	// The ID of the resource.
-	ResourceID string `pathParam:"style=simple,explode=false,name=resource_id"`
+	ID string `pathParam:"style=simple,explode=false,name=resource_id"`
 }
 
-func (u *UpdateResourceMessageChannelsRequest) GetMessageChannelIDList() shared.MessageChannelIDList {
+func (u *UpdateResourceMessageChannelsRequest) GetResourceMessageChannelIDList() shared.ResourceMessageChannelIDList {
 	if u == nil {
-		return shared.MessageChannelIDList{}
+		return shared.ResourceMessageChannelIDList{}
 	}
-	return u.MessageChannelIDList
+	return u.ResourceMessageChannelIDList
 }
 
-func (u *UpdateResourceMessageChannelsRequest) GetResourceID() string {
+func (u *UpdateResourceMessageChannelsRequest) GetID() string {
 	if u == nil {
 		return ""
 	}
-	return u.ResourceID
+	return u.ID
 }
 
 type UpdateResourceMessageChannelsResponse struct {
@@ -35,8 +35,6 @@ type UpdateResourceMessageChannelsResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// The updated audit message channel IDs for the resource.
-	Strings []string
 }
 
 func (u *UpdateResourceMessageChannelsResponse) GetContentType() string {
@@ -58,11 +56,4 @@ func (u *UpdateResourceMessageChannelsResponse) GetRawResponse() *http.Response 
 		return nil
 	}
 	return u.RawResponse
-}
-
-func (u *UpdateResourceMessageChannelsResponse) GetStrings() []string {
-	if u == nil {
-		return nil
-	}
-	return u.Strings
 }

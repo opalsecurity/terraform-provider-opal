@@ -45,6 +45,7 @@ type ResourceDataSourceModel struct {
 	MatchRemoteName             types.Bool                              `tfsdk:"match_remote_name"`
 	MaxDirectUsersAllowed       types.Int64                             `tfsdk:"max_direct_users_allowed"`
 	MaxUsersExceededMessage     types.String                            `tfsdk:"max_users_exceeded_message"`
+	MessageChannelIds           []types.String                          `tfsdk:"message_channel_ids"`
 	Name                        types.String                            `tfsdk:"name"`
 	ParentResourceID            types.String                            `tfsdk:"parent_resource_id"`
 	RemoteInfo                  *tfTypes.ResourceRemoteInfo             `tfsdk:"remote_info"`
@@ -160,6 +161,10 @@ func (r *ResourceDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 			"max_users_exceeded_message": schema.StringAttribute{
 				Computed:    true,
 				Description: `Custom message shown to users when the maximum number of allowed users for this resource has been reached.`,
+			},
+			"message_channel_ids": schema.SetAttribute{
+				Computed:    true,
+				ElementType: types.StringType,
 			},
 			"name": schema.StringAttribute{
 				Computed:    true,
@@ -1824,6 +1829,37 @@ func (r *ResourceDataSource) Read(ctx context.Context, req datasource.ReadReques
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromOperationsGetResourceVisibilityResponseBody(ctx, res1.Object)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request2, request2Diags := data.ToOperationsGetResourceMessageChannelIDsRequest(ctx)
+	resp.Diagnostics.Append(request2Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res2, err := r.client.Resources.GetMessageChannelIds(ctx, *request2)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res2 != nil && res2.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res2.RawResponse))
+		}
+		return
+	}
+	if res2 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res2))
+		return
+	}
+	if res2.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res2.StatusCode), debugResponse(res2.RawResponse))
+		return
+	}
+	if !(res2.ResourceMessageChannelList != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res2.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedResourceMessageChannelList(ctx, res2.ResourceMessageChannelList)...)
 
 	if resp.Diagnostics.HasError() {
 		return

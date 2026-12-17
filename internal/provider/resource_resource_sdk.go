@@ -944,6 +944,19 @@ func (r *ResourceResourceModel) RefreshFromSharedResource(ctx context.Context, r
 	return diags
 }
 
+func (r *ResourceResourceModel) RefreshFromSharedResourceMessageChannelList(ctx context.Context, resp *shared.ResourceMessageChannelList) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if resp != nil {
+		r.MessageChannelIds = make([]types.String, 0, len(resp.MessageChannelIds))
+		for _, v := range resp.MessageChannelIds {
+			r.MessageChannelIds = append(r.MessageChannelIds, types.StringValue(v))
+		}
+	}
+
+	return diags
+}
+
 func (r *ResourceResourceModel) RefreshFromSharedUpdateResourceInfo(ctx context.Context, resp *shared.UpdateResourceInfo) diag.Diagnostics {
 	var diags diag.Diagnostics
 
@@ -1104,6 +1117,19 @@ func (r *ResourceResourceModel) ToOperationsGetResourceIDRequest(ctx context.Con
 	return &out, diags
 }
 
+func (r *ResourceResourceModel) ToOperationsGetResourceMessageChannelIDsRequest(ctx context.Context) (*operations.GetResourceMessageChannelIDsRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.GetResourceMessageChannelIDsRequest{
+		ID: id,
+	}
+
+	return &out, diags
+}
+
 func (r *ResourceResourceModel) ToOperationsGetResourceVisibilityRequest(ctx context.Context) (*operations.GetResourceVisibilityRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
@@ -1133,6 +1159,27 @@ func (r *ResourceResourceModel) ToOperationsUpdateResourceConfigurationTemplateR
 	out := operations.UpdateResourceConfigurationTemplateRequest{
 		ResourceConfigurationTemplate: *resourceConfigurationTemplate,
 		ID:                            id,
+	}
+
+	return &out, diags
+}
+
+func (r *ResourceResourceModel) ToOperationsUpdateResourceMessageChannelsRequest(ctx context.Context) (*operations.UpdateResourceMessageChannelsRequest, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	resourceMessageChannelIDList, resourceMessageChannelIDListDiags := r.ToSharedResourceMessageChannelIDList(ctx)
+	diags.Append(resourceMessageChannelIDListDiags...)
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	var id string
+	id = r.ID.ValueString()
+
+	out := operations.UpdateResourceMessageChannelsRequest{
+		ResourceMessageChannelIDList: *resourceMessageChannelIDList,
+		ID:                           id,
 	}
 
 	return &out, diags
@@ -2627,6 +2674,20 @@ func (r *ResourceResourceModel) ToSharedResourceConfigurationTemplate(ctx contex
 	}
 	out := shared.ResourceConfigurationTemplate{
 		ConfigurationTemplateID: configurationTemplateID,
+	}
+
+	return &out, diags
+}
+
+func (r *ResourceResourceModel) ToSharedResourceMessageChannelIDList(ctx context.Context) (*shared.ResourceMessageChannelIDList, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	messageChannelIds := make([]string, 0, len(r.MessageChannelIds))
+	for messageChannelIdsIndex := range r.MessageChannelIds {
+		messageChannelIds = append(messageChannelIds, r.MessageChannelIds[messageChannelIdsIndex].ValueString())
+	}
+	out := shared.ResourceMessageChannelIDList{
+		MessageChannelIds: messageChannelIds,
 	}
 
 	return &out, diags

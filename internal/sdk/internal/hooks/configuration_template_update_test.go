@@ -233,18 +233,21 @@ func TestConfigurationTemplateHookSkipsSiblingsWhileLinked(t *testing.T) {
 		res := h.put("/groups/g1/"+operation, `{"visibility":"GLOBAL"}`)
 		require.Equal(t, http.StatusOK, res.StatusCode)
 	}
-	res := h.put("/resources/r1/visibility", `{"visibility":"GLOBAL"}`)
-	require.Equal(t, http.StatusOK, res.StatusCode)
+	for _, operation := range []string{"message-channels", "visibility"} {
+		res := h.put("/resources/r1/"+operation, `{"visibility":"GLOBAL"}`)
+		require.Equal(t, http.StatusOK, res.StatusCode)
+	}
 	require.Len(t, h.requests, 2, "linked sibling PUTs must not reach the API")
 
-	// Resources have no template-owned message-channel/on-call sibling in this hook.
-	h.put("/resources/r1/message-channels", `{"message_channel_ids":[]}`)
+	// Resources have no template-owned on-call sibling in this hook.
+	h.put("/resources/r1/on-call-schedules", `{"on_call_schedule_ids":[]}`)
 	require.Len(t, h.requests, 3)
 
 	// An unlinked entity's siblings go through.
 	h.put("/groups/other/visibility", `{"visibility":"GLOBAL"}`)
 	h.put("/groups/other/message-channels", `{"message_channel_ids":[]}`)
-	require.Len(t, h.requests, 5)
+	h.put("/resources/other/message-channels", `{"message_channel_ids":[]}`)
+	require.Len(t, h.requests, 6)
 }
 
 func TestConfigurationTemplateHookSkipsEmptyVisibilityBeforeLink(t *testing.T) {
