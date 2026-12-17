@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.12.0
+## v3.11.19
  - Adds `message_channel_ids` on `opal_resource` (and the `opal_resource` data source) so Terraform can manage a resource's audit message channels via `GET`/`PUT /resources/{id}/message-channels` (COR-5621, #197). Unlike `opal_group`, it is Optional+Computed with no `default: []`: omitting it leaves the remote channels unchanged and adopts out-of-band UI edits on refresh without a diff; set `[]` to clear. `opal_resource_message_channel_list` is unchanged.
  - `message_channel_ids` cannot be set together with `configuration_template_id` (the template owns the channels). Attaching a template replaces the resource's channels with the template's, and state reflects them after apply.
  - **Requires** an Opal API where `PUT /resources/{id}/message-channels` with `[]` returns `200` (older APIs clear the channels but return `500`). Create and Update always `PUT` the current set, so on an older API creating any resource, or updating one that has no channels, fails with a 500.

@@ -5,7 +5,7 @@ management:
   docVersion: "1.0"
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 3.12.0
+  releaseVersion: 3.11.19
   configChecksum: d4231b0caa2f95d67facac28dab5741c
   repoURL: https://github.com/opalsecurity/terraform-provider-opal.git
   repoSubDirectory: .
