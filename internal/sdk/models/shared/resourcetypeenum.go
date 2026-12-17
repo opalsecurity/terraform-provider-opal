@@ -31,6 +31,7 @@ const (
 	ResourceTypeEnumAzureResourceGroup                ResourceTypeEnum = "AZURE_RESOURCE_GROUP"
 	ResourceTypeEnumAzureSubscription                 ResourceTypeEnum = "AZURE_SUBSCRIPTION"
 	ResourceTypeEnumAzureVirtualMachine               ResourceTypeEnum = "AZURE_VIRTUAL_MACHINE"
+	ResourceTypeEnumAzureAppService                   ResourceTypeEnum = "AZURE_APP_SERVICE"
 	ResourceTypeEnumAzureStorageAccount               ResourceTypeEnum = "AZURE_STORAGE_ACCOUNT"
 	ResourceTypeEnumAzureStorageContainer             ResourceTypeEnum = "AZURE_STORAGE_CONTAINER"
 	ResourceTypeEnumAzureSQLServer                    ResourceTypeEnum = "AZURE_SQL_SERVER"
@@ -42,6 +43,7 @@ const (
 	ResourceTypeEnumAzureEnterpriseApp                ResourceTypeEnum = "AZURE_ENTERPRISE_APP"
 	ResourceTypeEnumCustom                            ResourceTypeEnum = "CUSTOM"
 	ResourceTypeEnumCustomConnector                   ResourceTypeEnum = "CUSTOM_CONNECTOR"
+	ResourceTypeEnumCustomConnectorPrincipal          ResourceTypeEnum = "CUSTOM_CONNECTOR_PRINCIPAL"
 	ResourceTypeEnumDatabricksAccountServicePrincipal ResourceTypeEnum = "DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL"
 	ResourceTypeEnumGcpOrganization                   ResourceTypeEnum = "GCP_ORGANIZATION"
 	ResourceTypeEnumGcpBucket                         ResourceTypeEnum = "GCP_BUCKET"
@@ -66,6 +68,7 @@ const (
 	ResourceTypeEnumOktaApp                           ResourceTypeEnum = "OKTA_APP"
 	ResourceTypeEnumOktaRole                          ResourceTypeEnum = "OKTA_ROLE"
 	ResourceTypeEnumOktaWorkloadPrincipal             ResourceTypeEnum = "OKTA_WORKLOAD_PRINCIPAL"
+	ResourceTypeEnumOpalFeatureRole                   ResourceTypeEnum = "OPAL_FEATURE_ROLE"
 	ResourceTypeEnumOpalRole                          ResourceTypeEnum = "OPAL_ROLE"
 	ResourceTypeEnumOpalScopedRole                    ResourceTypeEnum = "OPAL_SCOPED_ROLE"
 	ResourceTypeEnumPagerdutyRole                     ResourceTypeEnum = "PAGERDUTY_ROLE"
@@ -152,6 +155,9 @@ const (
 	ResourceTypeEnumBitwardenOrganization             ResourceTypeEnum = "BITWARDEN_ORGANIZATION"
 	ResourceTypeEnumCalendlyRole                      ResourceTypeEnum = "CALENDLY_ROLE"
 	ResourceTypeEnumCalendlyEventType                 ResourceTypeEnum = "CALENDLY_EVENT_TYPE"
+	ResourceTypeEnumJenkinsGlobalRole                 ResourceTypeEnum = "JENKINS_GLOBAL_ROLE"
+	ResourceTypeEnumJenkinsItemRole                   ResourceTypeEnum = "JENKINS_ITEM_ROLE"
+	ResourceTypeEnumJenkinsAgentRole                  ResourceTypeEnum = "JENKINS_AGENT_ROLE"
 	ResourceTypeEnumMiroOrganization                  ResourceTypeEnum = "MIRO_ORGANIZATION"
 	ResourceTypeEnumMiroBoard                         ResourceTypeEnum = "MIRO_BOARD"
 	ResourceTypeEnumOneloginApp                       ResourceTypeEnum = "ONELOGIN_APP"
@@ -188,6 +194,7 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumAzureResourceGroup,
 		ResourceTypeEnumAzureSubscription,
 		ResourceTypeEnumAzureVirtualMachine,
+		ResourceTypeEnumAzureAppService,
 		ResourceTypeEnumAzureStorageAccount,
 		ResourceTypeEnumAzureStorageContainer,
 		ResourceTypeEnumAzureSQLServer,
@@ -199,6 +206,7 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumAzureEnterpriseApp,
 		ResourceTypeEnumCustom,
 		ResourceTypeEnumCustomConnector,
+		ResourceTypeEnumCustomConnectorPrincipal,
 		ResourceTypeEnumDatabricksAccountServicePrincipal,
 		ResourceTypeEnumGcpOrganization,
 		ResourceTypeEnumGcpBucket,
@@ -223,6 +231,7 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumOktaApp,
 		ResourceTypeEnumOktaRole,
 		ResourceTypeEnumOktaWorkloadPrincipal,
+		ResourceTypeEnumOpalFeatureRole,
 		ResourceTypeEnumOpalRole,
 		ResourceTypeEnumOpalScopedRole,
 		ResourceTypeEnumPagerdutyRole,
@@ -309,6 +318,9 @@ func ResourceTypeEnumValues() []ResourceTypeEnum {
 		ResourceTypeEnumBitwardenOrganization,
 		ResourceTypeEnumCalendlyRole,
 		ResourceTypeEnumCalendlyEventType,
+		ResourceTypeEnumJenkinsGlobalRole,
+		ResourceTypeEnumJenkinsItemRole,
+		ResourceTypeEnumJenkinsAgentRole,
 		ResourceTypeEnumMiroOrganization,
 		ResourceTypeEnumMiroBoard,
 		ResourceTypeEnumOneloginApp,
@@ -363,6 +375,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "AZURE_VIRTUAL_MACHINE":
 		fallthrough
+	case "AZURE_APP_SERVICE":
+		fallthrough
 	case "AZURE_STORAGE_ACCOUNT":
 		fallthrough
 	case "AZURE_STORAGE_CONTAINER":
@@ -384,6 +398,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "CUSTOM":
 		fallthrough
 	case "CUSTOM_CONNECTOR":
+		fallthrough
+	case "CUSTOM_CONNECTOR_PRINCIPAL":
 		fallthrough
 	case "DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL":
 		fallthrough
@@ -432,6 +448,8 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "OKTA_ROLE":
 		fallthrough
 	case "OKTA_WORKLOAD_PRINCIPAL":
+		fallthrough
+	case "OPAL_FEATURE_ROLE":
 		fallthrough
 	case "OPAL_ROLE":
 		fallthrough
@@ -604,6 +622,12 @@ func (e *ResourceTypeEnum) UnmarshalJSON(data []byte) error {
 	case "CALENDLY_ROLE":
 		fallthrough
 	case "CALENDLY_EVENT_TYPE":
+		fallthrough
+	case "JENKINS_GLOBAL_ROLE":
+		fallthrough
+	case "JENKINS_ITEM_ROLE":
+		fallthrough
+	case "JENKINS_AGENT_ROLE":
 		fallthrough
 	case "MIRO_ORGANIZATION":
 		fallthrough

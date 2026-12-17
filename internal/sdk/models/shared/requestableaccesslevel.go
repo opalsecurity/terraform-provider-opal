@@ -17,6 +17,8 @@ type RequestableAccessLevel struct {
 	MaxDurationMinutes *int64 `json:"max_duration_minutes,omitempty"`
 	// Why an asset is or is not requestable for a user. Reasons are evaluated in order; the first
 	// that applies is returned. REQUESTABLE means at least one access level can be requested.
+	// NO_CONNECTION_USER means the target user has no account on the asset's connection and the
+	// connection type requires one (and no user-provisioning strategy can create it).
 	Reason *RequestabilityReasonEnum `json:"reason,omitempty"`
 	// The duration (in minutes) Opal recommends the user request at this access level, from the
 	// request configuration that applies to them and capped at max_duration_minutes. -1

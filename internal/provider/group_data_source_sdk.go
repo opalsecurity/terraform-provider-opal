@@ -336,6 +336,12 @@ func (r *GroupDataSourceModel) RefreshFromSharedGroup(ctx context.Context, resp 
 				r.RemoteInfo.IncidentioOnCallSchedule = &tfTypes.DatadogOnCallSchedule{}
 				r.RemoteInfo.IncidentioOnCallSchedule.ScheduleID = types.StringValue(resp.RemoteInfo.IncidentioOnCallSchedule.ScheduleID)
 			}
+			if resp.RemoteInfo.JenkinsGroup == nil {
+				r.RemoteInfo.JenkinsGroup = nil
+			} else {
+				r.RemoteInfo.JenkinsGroup = &tfTypes.DevinGroup{}
+				r.RemoteInfo.JenkinsGroup.GroupName = types.StringValue(resp.RemoteInfo.JenkinsGroup.GroupName)
+			}
 			if resp.RemoteInfo.JiraGroup == nil {
 				r.RemoteInfo.JiraGroup = nil
 			} else {

@@ -14,6 +14,8 @@ type ApproveRequestRequestBody struct {
 	ActingUserID *string `json:"acting_user_id,omitempty"`
 	// Optional comment for the approval
 	Comment *string `json:"comment,omitempty"`
+	// The request's `revision` when you loaded it. If the requester has edited the request since, the approval fails with 409 and nothing is approved. Omit it to approve whatever the current version is.
+	ExpectedRevision *int64 `json:"expected_revision,omitempty"`
 	// The decision level for the approval
 	Level shared.RequestApprovalEnum `json:"level"`
 }
@@ -30,6 +32,13 @@ func (a *ApproveRequestRequestBody) GetComment() *string {
 		return nil
 	}
 	return a.Comment
+}
+
+func (a *ApproveRequestRequestBody) GetExpectedRevision() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.ExpectedRevision
 }
 
 func (a *ApproveRequestRequestBody) GetLevel() shared.RequestApprovalEnum {
