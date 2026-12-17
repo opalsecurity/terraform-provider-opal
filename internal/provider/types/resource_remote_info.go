@@ -19,30 +19,31 @@ type ResourceRemoteInfo struct {
 	AwsRdsInstance                    *AwsRdsInstance                    `tfsdk:"aws_rds_instance"`
 	AxiomCustomRole                   *ClickhouseRole                    `tfsdk:"axiom_custom_role"`
 	AxiomRole                         *ClickhouseRole                    `tfsdk:"axiom_role"`
+	AzureAppService                   *AzureAppService                   `tfsdk:"azure_app_service"`
 	AzureDevopsOrganization           *ZendeskOrganization               `tfsdk:"azure_devops_organization"`
 	AzureDevopsPipeline               *AzureDevopsPipeline               `tfsdk:"azure_devops_pipeline"`
 	AzureDevopsProject                *AzureDevopsProject                `tfsdk:"azure_devops_project"`
 	AzureDevopsRepo                   *AzureDevopsRepo                   `tfsdk:"azure_devops_repo"`
 	AzureDevopsServiceConnection      *AzureDevopsServiceConnection      `tfsdk:"azure_devops_service_connection"`
 	AzureDevopsServicePrincipal       *AzureDevopsServicePrincipal       `tfsdk:"azure_devops_service_principal"`
-	AzureEnterpriseApp                *AzureEnterpriseApp                `tfsdk:"azure_enterprise_app"`
-	AzureEntraIDRole                  *AzureEnterpriseApp                `tfsdk:"azure_entra_id_role"`
-	AzureManagementGroup              *AzureEnterpriseApp                `tfsdk:"azure_management_group"`
-	AzureResourceGroup                *AzureEnterpriseApp                `tfsdk:"azure_resource_group"`
-	AzureSQLDatabase                  *AzureEnterpriseApp                `tfsdk:"azure_sql_database"`
-	AzureSQLManagedDatabase           *AzureEnterpriseApp                `tfsdk:"azure_sql_managed_database"`
-	AzureSQLManagedInstance           *AzureEnterpriseApp                `tfsdk:"azure_sql_managed_instance"`
-	AzureSQLServer                    *AzureEnterpriseApp                `tfsdk:"azure_sql_server"`
-	AzureStorageAccount               *AzureEnterpriseApp                `tfsdk:"azure_storage_account"`
-	AzureStorageContainer             *AzureEnterpriseApp                `tfsdk:"azure_storage_container"`
-	AzureSubscription                 *AzureEnterpriseApp                `tfsdk:"azure_subscription"`
-	AzureUserAssignedManagedIdentity  *AzureEnterpriseApp                `tfsdk:"azure_user_assigned_managed_identity"`
-	AzureVirtualMachine               *AzureEnterpriseApp                `tfsdk:"azure_virtual_machine"`
+	AzureEnterpriseApp                *AzureAppService                   `tfsdk:"azure_enterprise_app"`
+	AzureEntraIDRole                  *AzureAppService                   `tfsdk:"azure_entra_id_role"`
+	AzureManagementGroup              *AzureAppService                   `tfsdk:"azure_management_group"`
+	AzureResourceGroup                *AzureAppService                   `tfsdk:"azure_resource_group"`
+	AzureSQLDatabase                  *AzureAppService                   `tfsdk:"azure_sql_database"`
+	AzureSQLManagedDatabase           *AzureAppService                   `tfsdk:"azure_sql_managed_database"`
+	AzureSQLManagedInstance           *AzureAppService                   `tfsdk:"azure_sql_managed_instance"`
+	AzureSQLServer                    *AzureAppService                   `tfsdk:"azure_sql_server"`
+	AzureStorageAccount               *AzureAppService                   `tfsdk:"azure_storage_account"`
+	AzureStorageContainer             *AzureAppService                   `tfsdk:"azure_storage_container"`
+	AzureSubscription                 *AzureAppService                   `tfsdk:"azure_subscription"`
+	AzureUserAssignedManagedIdentity  *AzureAppService                   `tfsdk:"azure_user_assigned_managed_identity"`
+	AzureVirtualMachine               *AzureAppService                   `tfsdk:"azure_virtual_machine"`
 	BitwardenOrganization             *ZendeskOrganization               `tfsdk:"bitwarden_organization"`
-	BoxEnterprise                     *AzureEnterpriseApp                `tfsdk:"box_enterprise"`
-	BoxFolder                         *AzureEnterpriseApp                `tfsdk:"box_folder"`
-	CalendlyEventType                 *AzureEnterpriseApp                `tfsdk:"calendly_event_type"`
-	CalendlyRole                      *AzureEnterpriseApp                `tfsdk:"calendly_role"`
+	BoxEnterprise                     *AzureAppService                   `tfsdk:"box_enterprise"`
+	BoxFolder                         *AzureAppService                   `tfsdk:"box_folder"`
+	CalendlyEventType                 *AzureAppService                   `tfsdk:"calendly_event_type"`
+	CalendlyRole                      *AzureAppService                   `tfsdk:"calendly_role"`
 	ClickhouseConsoleRole             *ClickhouseRole                    `tfsdk:"clickhouse_console_role"`
 	ClickhouseDatabase                *ClickhouseDatabase                `tfsdk:"clickhouse_database"`
 	ClickhouseTable                   *ClickhouseTable                   `tfsdk:"clickhouse_table"`
@@ -84,6 +85,9 @@ type ResourceRemoteInfo struct {
 	GrafanaRole                       *GrafanaRole                       `tfsdk:"grafana_role"`
 	HubspotRole                       *ClickhouseRole                    `tfsdk:"hubspot_role"`
 	IlevelAdvancedRole                *IlevelAdvancedRole                `tfsdk:"ilevel_advanced_role"`
+	JenkinsAgentRole                  *IlevelAdvancedRole                `tfsdk:"jenkins_agent_role"`
+	JenkinsGlobalRole                 *IlevelAdvancedRole                `tfsdk:"jenkins_global_role"`
+	JenkinsItemRole                   *IlevelAdvancedRole                `tfsdk:"jenkins_item_role"`
 	LinearOrganization                *CursorOrganization                `tfsdk:"linear_organization"`
 	LinearProject                     *AzureDevopsProject                `tfsdk:"linear_project"`
 	MiroBoard                         *MiroBoard                         `tfsdk:"miro_board"`
@@ -92,7 +96,7 @@ type ResourceRemoteInfo struct {
 	OktaApp                           *OktaApp                           `tfsdk:"okta_app"`
 	OktaCustomRole                    *ClickhouseRole                    `tfsdk:"okta_custom_role"`
 	OktaStandardRole                  *OktaStandardRole                  `tfsdk:"okta_standard_role"`
-	OneloginApp                       *AzureEnterpriseApp                `tfsdk:"onelogin_app"`
+	OneloginApp                       *AzureAppService                   `tfsdk:"onelogin_app"`
 	OpenaiPlatformProject             *AzureDevopsProject                `tfsdk:"openai_platform_project"`
 	OpenaiPlatformServiceAccount      *OpenaiPlatformServiceAccount      `tfsdk:"openai_platform_service_account"`
 	OracleFusionRole                  *ClickhouseRole                    `tfsdk:"oracle_fusion_role"`
@@ -115,7 +119,7 @@ type ResourceRemoteInfo struct {
 	TeleportRole                      *IlevelAdvancedRole                `tfsdk:"teleport_role"`
 	TrayOrganization                  *ZendeskOrganization               `tfsdk:"tray_organization"`
 	TrayWorkspace                     *AnthropicWorkspace                `tfsdk:"tray_workspace"`
-	TwingateResource                  *AzureEnterpriseApp                `tfsdk:"twingate_resource"`
+	TwingateResource                  *AzureAppService                   `tfsdk:"twingate_resource"`
 	VercelProject                     *AzureDevopsProject                `tfsdk:"vercel_project"`
 	VercelRole                        *ClickhouseRole                    `tfsdk:"vercel_role"`
 	WorkdayRole                       *ClickhouseRole                    `tfsdk:"workday_role"`

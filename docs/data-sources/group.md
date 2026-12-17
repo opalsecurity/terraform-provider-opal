@@ -151,6 +151,7 @@ Read-Only:
 - `grafana_team` (Attributes) Remote info for Grafana team. (see [below for nested schema](#nestedatt--remote_info--grafana_team))
 - `hubspot_team` (Attributes) Remote info for HubSpot team. (see [below for nested schema](#nestedatt--remote_info--hubspot_team))
 - `incidentio_on_call_schedule` (Attributes) Remote info for Incident.io on-call schedule group. (see [below for nested schema](#nestedatt--remote_info--incidentio_on_call_schedule))
+- `jenkins_group` (Attributes) Remote info for Jenkins Group. (see [below for nested schema](#nestedatt--remote_info--jenkins_group))
 - `jira_group` (Attributes) Remote info for Jira group. (see [below for nested schema](#nestedatt--remote_info--jira_group))
 - `ldap_group` (Attributes) Remote info for LDAP group. (see [below for nested schema](#nestedatt--remote_info--ldap_group))
 - `linear_team` (Attributes) Remote info for Linear team. (see [below for nested schema](#nestedatt--remote_info--linear_team))
@@ -414,6 +415,14 @@ Read-Only:
 Read-Only:
 
 - `schedule_id` (String) The id of the Incident.io on-call schedule.
+
+
+<a id="nestedatt--remote_info--jenkins_group"></a>
+### Nested Schema for `remote_info.jenkins_group`
+
+Read-Only:
+
+- `group_name` (String) The group name of the Jenkins Group.
 
 
 <a id="nestedatt--remote_info--jira_group"></a>

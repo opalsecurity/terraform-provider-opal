@@ -1,9 +1,9 @@
-speakeasyVersion: 1.814.2
+speakeasyVersion: 1.814.5
 sources:
     opal-terraform-provider:
         sourceNamespace: opal-terraform-provider
-        sourceRevisionDigest: sha256:73cb62fa8806a0128d91c1049641aabb2f6a9ed666b3bc008e571343286915d5
-        sourceBlobDigest: sha256:0a0b4c664c453eabdd14228ecb197e2cf9f731d5e89d2f743ae90ef9bbe98f1c
+        sourceRevisionDigest: sha256:e46ce38b9908e6f5b55a76ad0a8d42f731bf0b551361682124c4558005fb746e
+        sourceBlobDigest: sha256:3875828bb356751a2b33c51e23f7b4849343e9b889dc91755460025ad60b10c8
         tags:
             - latest
             - "1.0"
@@ -11,8 +11,8 @@ targets:
     terraform:
         source: opal-terraform-provider
         sourceNamespace: opal-terraform-provider
-        sourceRevisionDigest: sha256:73cb62fa8806a0128d91c1049641aabb2f6a9ed666b3bc008e571343286915d5
-        sourceBlobDigest: sha256:0a0b4c664c453eabdd14228ecb197e2cf9f731d5e89d2f743ae90ef9bbe98f1c
+        sourceRevisionDigest: sha256:e46ce38b9908e6f5b55a76ad0a8d42f731bf0b551361682124c4558005fb746e
+        sourceBlobDigest: sha256:3875828bb356751a2b33c51e23f7b4849343e9b889dc91755460025ad60b10c8
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

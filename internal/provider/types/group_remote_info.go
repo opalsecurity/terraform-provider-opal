@@ -33,6 +33,7 @@ type GroupRemoteInfo struct {
 	GrafanaTeam              *GrafanaTeam           `tfsdk:"grafana_team"`
 	HubspotTeam              *GrafanaTeam           `tfsdk:"hubspot_team"`
 	IncidentioOnCallSchedule *DatadogOnCallSchedule `tfsdk:"incidentio_on_call_schedule"`
+	JenkinsGroup             *DevinGroup            `tfsdk:"jenkins_group"`
 	JiraGroup                *ActiveDirectoryGroup  `tfsdk:"jira_group"`
 	LdapGroup                *ActiveDirectoryGroup  `tfsdk:"ldap_group"`
 	LinearTeam               *GrafanaTeam           `tfsdk:"linear_team"`

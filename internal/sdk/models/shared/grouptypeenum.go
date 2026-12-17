@@ -25,6 +25,7 @@ const (
 	GroupTypeEnumOktaGroupRule            GroupTypeEnum = "OKTA_GROUP_RULE"
 	GroupTypeEnumTailscaleGroup           GroupTypeEnum = "TAILSCALE_GROUP"
 	GroupTypeEnumOpalGroup                GroupTypeEnum = "OPAL_GROUP"
+	GroupTypeEnumVirtualAppAccess         GroupTypeEnum = "VIRTUAL_APP_ACCESS"
 	GroupTypeEnumOpalAccessRule           GroupTypeEnum = "OPAL_ACCESS_RULE"
 	GroupTypeEnumAzureAdSecurityGroup     GroupTypeEnum = "AZURE_AD_SECURITY_GROUP"
 	GroupTypeEnumAzureAdMicrosoft365Group GroupTypeEnum = "AZURE_AD_MICROSOFT_365_GROUP"
@@ -64,6 +65,7 @@ const (
 	GroupTypeEnumAsanaTeam                GroupTypeEnum = "ASANA_TEAM"
 	GroupTypeEnumBitwardenGroup           GroupTypeEnum = "BITWARDEN_GROUP"
 	GroupTypeEnumCalendlyGroup            GroupTypeEnum = "CALENDLY_GROUP"
+	GroupTypeEnumJenkinsGroup             GroupTypeEnum = "JENKINS_GROUP"
 	GroupTypeEnumMiroTeam                 GroupTypeEnum = "MIRO_TEAM"
 	GroupTypeEnumMiroUserGroup            GroupTypeEnum = "MIRO_USER_GROUP"
 	GroupTypeEnumOneloginRole             GroupTypeEnum = "ONELOGIN_ROLE"
@@ -95,6 +97,7 @@ func GroupTypeEnumValues() []GroupTypeEnum {
 		GroupTypeEnumOktaGroupRule,
 		GroupTypeEnumTailscaleGroup,
 		GroupTypeEnumOpalGroup,
+		GroupTypeEnumVirtualAppAccess,
 		GroupTypeEnumOpalAccessRule,
 		GroupTypeEnumAzureAdSecurityGroup,
 		GroupTypeEnumAzureAdMicrosoft365Group,
@@ -134,6 +137,7 @@ func GroupTypeEnumValues() []GroupTypeEnum {
 		GroupTypeEnumAsanaTeam,
 		GroupTypeEnumBitwardenGroup,
 		GroupTypeEnumCalendlyGroup,
+		GroupTypeEnumJenkinsGroup,
 		GroupTypeEnumMiroTeam,
 		GroupTypeEnumMiroUserGroup,
 		GroupTypeEnumOneloginRole,
@@ -176,6 +180,8 @@ func (e *GroupTypeEnum) UnmarshalJSON(data []byte) error {
 	case "TAILSCALE_GROUP":
 		fallthrough
 	case "OPAL_GROUP":
+		fallthrough
+	case "VIRTUAL_APP_ACCESS":
 		fallthrough
 	case "OPAL_ACCESS_RULE":
 		fallthrough
@@ -254,6 +260,8 @@ func (e *GroupTypeEnum) UnmarshalJSON(data []byte) error {
 	case "BITWARDEN_GROUP":
 		fallthrough
 	case "CALENDLY_GROUP":
+		fallthrough
+	case "JENKINS_GROUP":
 		fallthrough
 	case "MIRO_TEAM":
 		fallthrough

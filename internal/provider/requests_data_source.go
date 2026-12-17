@@ -246,6 +246,10 @@ func (r *RequestsDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 							},
 							Description: `The configured reviewer stages for every item in this request, or an error message if reviewers could not be loaded`,
 						},
+						"revision": schema.Int64Attribute{
+							Computed:    true,
+							Description: `How many times the requester has edited the request. Pass it as ` + "`" + `expected_revision` + "`" + ` when approving so the approval fails if the request changed after you loaded it.`,
+						},
 						"scheduled_access_start_at": schema.StringAttribute{
 							Computed:    true,
 							Description: `When access is scheduled to begin. Null if access begins as soon as the request is approved.`,

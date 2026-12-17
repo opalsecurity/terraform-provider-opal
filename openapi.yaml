@@ -5549,6 +5549,11 @@ paths:
                   type: string
                   description: "Optional comment for the approval"
                   example: "Approved after security review"
+                expected_revision:
+                  type: integer
+                  description: >-
+                    The request's `revision` when you loaded it. If the requester has edited the request since, the approval fails with 409 and nothing is approved. Omit it to approve whatever the current version is.
+                  example: 0
               required:
                 - level
       responses:
@@ -8267,7 +8272,8 @@ paths:
         Immediately removes all of a user's access across connected systems,
         regardless of the user's status in the identity provider. Intended for
         incident response, e.g. a security tool reacting to a compromised account.
-        Ends the user's Opal sessions, deletes their Opal API tokens and
+        Ends the user's Opal sessions and their sign-in sessions at connected
+        Okta and Entra ID identity providers, deletes their Opal API tokens and
         third-party tokens, revokes their MCP OAuth grants, removes their direct
         group, access rule and resource access (pushing the removals to the
         connected systems), and cancels their pending access requests. Recorded
@@ -8275,7 +8281,13 @@ paths:
 
         This does not lock the user out, and the revocation does not last on its
         own. The user and their accounts in connected systems are kept, and they
-        can sign in again through your identity provider. Access granted by Opal
+        can sign in again through your identity provider after authenticating
+        again. Sessions the user already has inside downstream applications last
+        until those applications' own sessions expire. The `idp_sessions` list
+        reports the result at each identity provider connection; repeating the
+        call is safe. If Opal's own sign-in sessions for the user could not be
+        ended, the call fails with a 500 after the rest of the revoke finishes;
+        repeat it. Access granted by Opal
         access rules is granted again on the next access rule sync while the user
         still matches the rule, and memberships that identity provider rules
         control return on the next identity provider sync. To keep the user's
@@ -8313,8 +8325,13 @@ paths:
                 properties:
                   success:
                     type: boolean
+                  idp_sessions:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/IdpSessionResult"
                 required:
                   - success
+                  - idp_sessions
         "400":
           description: The request body contained unknown JSON fields.
         "403":
@@ -8325,7 +8342,75 @@ paths:
           description: |
             The Opal system user cannot be modified, or the user is the last direct
             Opal admin. Their API tokens, third-party tokens and MCP OAuth grants are
-            still revoked and their pending requests still canceled in that case.
+            still revoked, ending their identity provider sessions is still
+            attempted and their pending requests still canceled in that case. This
+            response does not report the identity provider results; call
+            `POST /users/{user_id}/end-sessions` to end and check those sessions.
+      security:
+        - BearerAuth: []
+      tags:
+        - users
+  /users/{user_id}/end-sessions:
+    post:
+      summary: End a user's sessions
+      description: |
+        Signs a user out so they must authenticate again: ends the user's Opal
+        sessions, revokes their MCP OAuth grants and ends their sign-in sessions
+        at the organization's connected Okta and Entra ID identity providers. The
+        user keeps all of their access. Intended for incident response and for
+        forcing re-authentication, e.g. when a device's security posture
+        degrades. Recorded as a USER_SESSIONS_ENDED event with the caller as the
+        actor.
+
+        Ending a session at the identity provider stops new single sign-on.
+        Sessions the user already has inside downstream applications last until
+        those applications' own sessions expire, except in applications that
+        support Okta Universal Logout or the Continuous Access Evaluation Profile.
+
+        Does not delete the user's Opal API tokens; use
+        POST /users/{user_id}/revoke-all for that.
+
+        The response lists the result at each identity provider connection the
+        user has an account on. The call is safe to repeat: retry it when any
+        entry has `retryable: true`.
+      operationId: endUserSessions
+      parameters:
+        - description: The ID of the user whose sessions should be ended.
+          example: 32acc112-21ff-4669-91c2-21e27683eaa1
+          in: path
+          name: user_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+          style: simple
+      responses:
+        "200":
+          description: |
+            The user's Opal sessions were ended. Each `idp_sessions` entry says
+            whether their sessions at that identity provider connection were ended.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  idp_sessions:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/IdpSessionResult"
+                required:
+                  - success
+                  - idp_sessions
+        "400":
+          description: The request body contained unknown JSON fields.
+        "403":
+          description: The caller is not authorized to delete this user.
+        "404":
+          description: The user was not found.
+        "409":
+          description: The Opal system user cannot be modified.
       security:
         - BearerAuth: []
       tags:
@@ -13133,6 +13218,7 @@ components:
         - CUSTOM
         - CONFLUENCE
         - CUSTOM_CONNECTOR
+        - VIRTUAL_APP
         - DATABRICKS
         - DATASTAX_ASTRA
         - ALICLOUD
@@ -13187,6 +13273,7 @@ components:
         - AZURE_DEVOPS
         - BITWARDEN
         - CALENDLY
+        - JENKINS
         - MIRO
         - ONELOGIN
         - SQUARE
@@ -14871,6 +14958,42 @@ components:
       required:
         - users
       x-speakeasy-entity: OwnerUsers
+    IdpSessionResult:
+      description: |
+        The result of ending a user's sign-in sessions at one identity provider
+        connection.
+      properties:
+        connection_id:
+          description: The ID of the identity provider connection.
+          format: uuid
+          type: string
+        connection_type:
+          description: The type of the connection, e.g. OKTA_DIRECTORY or AZURE_AD.
+          type: string
+        status:
+          description: |
+            ENDED: the user's sessions were ended. PERMISSION_MISSING: Opal's
+            integration lacks the permission to end sessions; `message` names it.
+            USER_NOT_FOUND: the identity provider has no such user. FAILED: the
+            call failed; see `retryable` and `message`.
+          enum:
+            - ENDED
+            - PERMISSION_MISSING
+            - USER_NOT_FOUND
+            - FAILED
+          type: string
+        retryable:
+          description: Whether repeating the call could succeed.
+          type: boolean
+        message:
+          description: Why the sessions were not ended. Absent when status is ENDED.
+          type: string
+      required:
+        - connection_id
+        - connection_type
+        - status
+        - retryable
+      type: object
     UserIDList:
       description: A list of user IDs.
       example:
@@ -15833,6 +15956,7 @@ components:
         - OKTA_GROUP_RULE
         - TAILSCALE_GROUP
         - OPAL_GROUP
+        - VIRTUAL_APP_ACCESS
         - OPAL_ACCESS_RULE
         - AZURE_AD_SECURITY_GROUP
         - AZURE_AD_MICROSOFT_365_GROUP
@@ -15873,6 +15997,7 @@ components:
         - ASANA_TEAM
         - BITWARDEN_GROUP
         - CALENDLY_GROUP
+        - JENKINS_GROUP
         - MIRO_TEAM
         - MIRO_USER_GROUP
         - ONELOGIN_ROLE
@@ -15907,6 +16032,7 @@ components:
         - AZURE_RESOURCE_GROUP
         - AZURE_SUBSCRIPTION
         - AZURE_VIRTUAL_MACHINE
+        - AZURE_APP_SERVICE
         - AZURE_STORAGE_ACCOUNT
         - AZURE_STORAGE_CONTAINER
         - AZURE_SQL_SERVER
@@ -15918,6 +16044,7 @@ components:
         - AZURE_ENTERPRISE_APP
         - CUSTOM
         - CUSTOM_CONNECTOR
+        - CUSTOM_CONNECTOR_PRINCIPAL
         - DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL
         - GCP_ORGANIZATION
         - GCP_BUCKET
@@ -15942,6 +16069,7 @@ components:
         - OKTA_APP
         - OKTA_ROLE
         - OKTA_WORKLOAD_PRINCIPAL
+        - OPAL_FEATURE_ROLE
         - OPAL_ROLE
         - OPAL_SCOPED_ROLE
         - PAGERDUTY_ROLE
@@ -16029,6 +16157,9 @@ components:
         - BITWARDEN_ORGANIZATION
         - CALENDLY_ROLE
         - CALENDLY_EVENT_TYPE
+        - JENKINS_GLOBAL_ROLE
+        - JENKINS_ITEM_ROLE
+        - JENKINS_AGENT_ROLE
         - MIRO_ORGANIZATION
         - MIRO_BOARD
         - ONELOGIN_APP
@@ -16082,6 +16213,7 @@ components:
         - AZURE_RESOURCE_GROUP
         - AZURE_SUBSCRIPTION
         - AZURE_VIRTUAL_MACHINE
+        - AZURE_APP_SERVICE
         - AZURE_STORAGE_ACCOUNT
         - AZURE_STORAGE_CONTAINER
         - AZURE_SQL_SERVER
@@ -16093,6 +16225,7 @@ components:
         - AZURE_ENTERPRISE_APP
         - CUSTOM
         - CUSTOM_CONNECTOR
+        - CUSTOM_CONNECTOR_PRINCIPAL
         - GCP_ORGANIZATION
         - GCP_BUCKET
         - GCP_COMPUTE_INSTANCE
@@ -16113,6 +16246,7 @@ components:
         - MONGO_ATLAS_INSTANCE
         - OKTA_APP
         - OKTA_ROLE
+        - OPAL_FEATURE_ROLE
         - OPAL_ROLE
         - OPAL_SCOPED_ROLE
         - PAGERDUTY_ROLE
@@ -16521,6 +16655,8 @@ components:
       description: |-
         Why an asset is or is not requestable for a user. Reasons are evaluated in order; the first
         that applies is returned. REQUESTABLE means at least one access level can be requested.
+        NO_CONNECTION_USER means the target user has no account on the asset's connection and the
+        connection type requires one (and no user-provisioning strategy can create it).
       enum:
         - ASSET_DELETED
         - REQUESTER_CANNOT_REQUEST_FOR_USER
@@ -16531,6 +16667,7 @@ components:
         - NO_REQUESTABLE_ACCESS_LEVEL
         - NO_REQUESTABLE_ITEMS
         - NOT_FOUND
+        - NO_CONNECTION_USER
         - REQUESTABLE
       example: REQUESTABLE
       type: string
@@ -17779,6 +17916,15 @@ components:
           type: object
           required:
             - group_id
+        jenkins_group:
+          description: Remote info for Jenkins Group.
+          properties:
+            group_name:
+              description: The group name of the Jenkins Group.
+              type: string
+          type: object
+          required:
+            - group_name
         miro_team:
           description: Remote info for Miro Team.
           properties:
@@ -17920,6 +18066,16 @@ components:
             resource_id:
               description: The ARM resource ID of the virtual machine.
               example: /subscriptions/0000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm01
+              type: string
+          type: object
+          required:
+            - resource_id
+        azure_app_service:
+          description: Remote info for Azure App Service (web app or function app).
+          properties:
+            resource_id:
+              description: The ARM resource ID of the app service.
+              example: /subscriptions/0000/resourceGroups/rg/providers/Microsoft.Web/sites/app01
               type: string
           type: object
           required:
@@ -19199,6 +19355,33 @@ components:
           type: object
           required:
             - resource_id
+        jenkins_global_role:
+          description: Remote info for Jenkins Global Role.
+          properties:
+            role_name:
+              description: The role name of the Jenkins Global Role.
+              type: string
+          type: object
+          required:
+            - role_name
+        jenkins_item_role:
+          description: Remote info for Jenkins Item Role.
+          properties:
+            role_name:
+              description: The role name of the Jenkins Item Role.
+              type: string
+          type: object
+          required:
+            - role_name
+        jenkins_agent_role:
+          description: Remote info for Jenkins Agent Role.
+          properties:
+            role_name:
+              description: The role name of the Jenkins Agent Role.
+              type: string
+          type: object
+          required:
+            - role_name
         miro_organization:
           description: Remote info for Miro Organization.
           properties:
@@ -20080,6 +20263,7 @@ components:
             - API
             - MCP
             - ACCESS_REVIEW
+            - CHAT
           type: string
         reason:
           description: The reason for the request.
@@ -20094,6 +20278,10 @@ components:
           example: 2026-12-01T17:00:00Z
           format: date-time
           type: string
+        revision:
+          description: How many times the requester has edited the request. Pass it as `expected_revision` when approving so the approval fails if the request changed after you loaded it.
+          example: 0
+          type: integer
         requested_items_list:
           description: The list of targets for the request. Items a reviewer denied individually are omitted.
           type: array

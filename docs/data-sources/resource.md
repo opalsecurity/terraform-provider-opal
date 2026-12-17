@@ -94,6 +94,7 @@ Read-Only:
 - `aws_rds_instance` (Attributes) Remote info for AWS RDS instance. (see [below for nested schema](#nestedatt--remote_info--aws_rds_instance))
 - `axiom_custom_role` (Attributes) Remote info for Axiom custom RBAC role. (see [below for nested schema](#nestedatt--remote_info--axiom_custom_role))
 - `axiom_role` (Attributes) Remote info for Axiom base role. (see [below for nested schema](#nestedatt--remote_info--axiom_role))
+- `azure_app_service` (Attributes) Remote info for Azure App Service (web app or function app). (see [below for nested schema](#nestedatt--remote_info--azure_app_service))
 - `azure_devops_organization` (Attributes) Remote info for Azure DevOps Organization. (see [below for nested schema](#nestedatt--remote_info--azure_devops_organization))
 - `azure_devops_pipeline` (Attributes) Remote info for Azure DevOps Pipeline. (see [below for nested schema](#nestedatt--remote_info--azure_devops_pipeline))
 - `azure_devops_project` (Attributes) Remote info for Azure DevOps Project. (see [below for nested schema](#nestedatt--remote_info--azure_devops_project))
@@ -159,6 +160,9 @@ Read-Only:
 - `grafana_role` (Attributes) Remote info for Grafana role(fixed or custom). (see [below for nested schema](#nestedatt--remote_info--grafana_role))
 - `hubspot_role` (Attributes) Remote info for HubSpot role. (see [below for nested schema](#nestedatt--remote_info--hubspot_role))
 - `ilevel_advanced_role` (Attributes) Remote info for iLevel Advanced role. (see [below for nested schema](#nestedatt--remote_info--ilevel_advanced_role))
+- `jenkins_agent_role` (Attributes) Remote info for Jenkins Agent Role. (see [below for nested schema](#nestedatt--remote_info--jenkins_agent_role))
+- `jenkins_global_role` (Attributes) Remote info for Jenkins Global Role. (see [below for nested schema](#nestedatt--remote_info--jenkins_global_role))
+- `jenkins_item_role` (Attributes) Remote info for Jenkins Item Role. (see [below for nested schema](#nestedatt--remote_info--jenkins_item_role))
 - `linear_organization` (Attributes) Remote info for Linear organization. (see [below for nested schema](#nestedatt--remote_info--linear_organization))
 - `linear_project` (Attributes) Remote info for Linear project. (see [below for nested schema](#nestedatt--remote_info--linear_project))
 - `miro_board` (Attributes) Remote info for Miro Board. (see [below for nested schema](#nestedatt--remote_info--miro_board))
@@ -332,6 +336,14 @@ Read-Only:
 Read-Only:
 
 - `role_id` (String) The ID of the Axiom base role.
+
+
+<a id="nestedatt--remote_info--azure_app_service"></a>
+### Nested Schema for `remote_info.azure_app_service`
+
+Read-Only:
+
+- `resource_id` (String) The ARM resource ID of the app service.
 
 
 <a id="nestedatt--remote_info--azure_devops_organization"></a>
@@ -873,6 +885,30 @@ Read-Only:
 Read-Only:
 
 - `role_name` (String) The name of the role.
+
+
+<a id="nestedatt--remote_info--jenkins_agent_role"></a>
+### Nested Schema for `remote_info.jenkins_agent_role`
+
+Read-Only:
+
+- `role_name` (String) The role name of the Jenkins Agent Role.
+
+
+<a id="nestedatt--remote_info--jenkins_global_role"></a>
+### Nested Schema for `remote_info.jenkins_global_role`
+
+Read-Only:
+
+- `role_name` (String) The role name of the Jenkins Global Role.
+
+
+<a id="nestedatt--remote_info--jenkins_item_role"></a>
+### Nested Schema for `remote_info.jenkins_item_role`
+
+Read-Only:
+
+- `role_name` (String) The role name of the Jenkins Item Role.
 
 
 <a id="nestedatt--remote_info--linear_organization"></a>

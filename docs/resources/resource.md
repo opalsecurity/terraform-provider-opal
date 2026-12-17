@@ -87,6 +87,9 @@ resource "opal_resource" "my_resource" {
     axiom_role = {
       role_id = "role_member"
     }
+    azure_app_service = {
+      resource_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.Web/sites/app01"
+    }
     azure_devops_organization = {
       organization_id = "...my_organization_id..."
     }
@@ -303,6 +306,15 @@ resource "opal_resource" "my_resource" {
     ilevel_advanced_role = {
       role_name = "IT User"
     }
+    jenkins_agent_role = {
+      role_name = "...my_role_name..."
+    }
+    jenkins_global_role = {
+      role_name = "...my_role_name..."
+    }
+    jenkins_item_role = {
+      role_name = "...my_role_name..."
+    }
     linear_organization = {
       org_id = "df85baa9-0af5-4f28-a5b5-64e4b2ddeedc"
     }
@@ -501,7 +513,7 @@ resource "opal_resource" "my_resource" {
 
 - `app_id` (String) The ID of the app for the resource. Requires replacement if changed.
 - `name` (String) The name of the resource.
-- `resource_type` (String) The type of the resource. must be one of ["AWS_IAM_ROLE", "AWS_EC2_INSTANCE", "AWS_EKS_CLUSTER", "AWS_RDS_POSTGRES_CLUSTER", "AWS_RDS_POSTGRES_INSTANCE", "AWS_RDS_MYSQL_CLUSTER", "AWS_RDS_MYSQL_INSTANCE", "AWS_ACCOUNT", "AWS_SSO_PERMISSION_SET", "AWS_ORGANIZATIONAL_UNIT", "AWS_AGENTCORE_GATEWAY", "AWS_AGENTCORE_GATEWAY_TARGET", "AWS_AGENTCORE_GATEWAY_TOOL", "MCP_SERVER", "MCP_TOOL", "AZURE_MANAGEMENT_GROUP", "AZURE_RESOURCE_GROUP", "AZURE_SUBSCRIPTION", "AZURE_VIRTUAL_MACHINE", "AZURE_STORAGE_ACCOUNT", "AZURE_STORAGE_CONTAINER", "AZURE_SQL_SERVER", "AZURE_SQL_MANAGED_INSTANCE", "AZURE_SQL_DATABASE", "AZURE_SQL_MANAGED_DATABASE", "AZURE_USER_ASSIGNED_MANAGED_Identity", "AZURE_ENTRA_ID_ROLE", "AZURE_ENTERPRISE_APP", "CUSTOM", "CUSTOM_CONNECTOR", "DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL", "GCP_ORGANIZATION", "GCP_BUCKET", "GCP_COMPUTE_INSTANCE", "GCP_FOLDER", "GCP_GKE_CLUSTER", "GCP_PROJECT", "GCP_CLOUD_SQL_POSTGRES_INSTANCE", "GCP_CLOUD_SQL_MYSQL_INSTANCE", "GCP_BIG_QUERY_DATASET", "GCP_BIG_QUERY_TABLE", "GCP_SERVICE_ACCOUNT", "GCP_BILLING_ACCOUNT", "GIT_HUB_REPO", "GIT_HUB_ORG_ROLE", "GIT_LAB_PROJECT", "GOOGLE_WORKSPACE_ROLE", "MONGO_INSTANCE", "MONGO_ATLAS_INSTANCE", "NETSUITE_ROLE", "DATADOG_ROLE", "OKTA_APP", "OKTA_ROLE", "OKTA_WORKLOAD_PRINCIPAL", "OPAL_ROLE", "OPAL_SCOPED_ROLE", "PAGERDUTY_ROLE", "TAILSCALE_SSH", "SALESFORCE_PERMISSION_SET", "SALESFORCE_PROFILE", "SALESFORCE_ROLE", "SNOWFLAKE_DATABASE", "SNOWFLAKE_SCHEMA", "SNOWFLAKE_TABLE", "WORKDAY_ROLE", "MYSQL_INSTANCE", "MARIADB_INSTANCE", "POSTGRES_INSTANCE", "TELEPORT_ROLE", "ILEVEL_ADVANCED_ROLE", "DATASTAX_ASTRA_ROLE", "COUPA_ROLE", "CURSOR_ORGANIZATION", "CURSOR_ORIGIN_REPOSITORY", "CURSOR_USER", "CURSOR_BOT", "OPENAI_PLATFORM_PROJECT", "OPENAI_PLATFORM_SERVICE_ACCOUNT", "OPENAI_USER", "OPENAI_PLATFORM_USER", "ANTHROPIC_WORKSPACE", "ANTHROPIC_USER", "ANTHROPIC_SERVICE_ACCOUNT", "ANTHROPIC_RBAC_ROLE", "GIT_HUB_ORG", "ORACLE_FUSION_ROLE", "DEVIN_ORGANIZATION", "DEVIN_ROLE", "VAULT_SECRET", "VAULT_POLICY", "VAULT_OIDC_ROLE", "GIT_HUB_ENTERPRISE_ROLE", "GRAFANA_FOLDER", "GRAFANA_DASHBOARD", "GRAFANA_BASIC_ROLE", "GRAFANA_ROLE", "CLICKHOUSE_DATABASE", "CLICKHOUSE_TABLE", "CLICKHOUSE_CONSOLE_ROLE", "TWINGATE_RESOURCE", "ZENDESK_ROLE", "HUBSPOT_ROLE", "ALICLOUD_RAM_ROLE", "ALICLOUD_ECS_INSTANCE", "DOCUSIGN_PERMISSION_PROFILE", "ZOOM_ROLE", "ZOOM_LICENSE", "LINEAR_ORGANIZATION", "LINEAR_PROJECT", "RAMP_FUND", "RAMP_ROLE", "WRIKE_USER_TYPE", "DATABRICKS_CATALOG", "DATABRICKS_SCHEMA", "DATABRICKS_VOLUME", "DATABRICKS_FUNCTION", "DATABRICKS_MODEL", "DATABRICKS_SERVICE", "DATABRICKS_MCP_SERVER", "VERCEL_ROLE", "VERCEL_PROJECT", "AXIOM_ROLE", "AXIOM_CUSTOM_ROLE", "RIPPLING_DEPARTMENT", "BOX_ENTERPRISE", "BOX_FOLDER", "SLACK_WORKSPACE", "SLACK_ORGANIZATION", "TAILSCALE_ROLE", "ASANA_WORKSPACE", "ASANA_WORKSPACE_GUEST", "AZURE_DEVOPS_PROJECT", "AZURE_DEVOPS_ORGANIZATION", "AZURE_DEVOPS_SERVICE_PRINCIPAL", "AZURE_DEVOPS_REPO", "AZURE_DEVOPS_PIPELINE", "AZURE_DEVOPS_SERVICE_CONNECTION", "BITWARDEN_ORGANIZATION", "CALENDLY_ROLE", "CALENDLY_EVENT_TYPE", "MIRO_ORGANIZATION", "MIRO_BOARD", "ONELOGIN_APP", "SUPABASE_ORGANIZATION", "SUPABASE_PROJECT", "SUPABASE_PROJECT_AUTH", "TRAY_WORKSPACE", "TRAY_ORGANIZATION"]; Requires replacement if changed.
+- `resource_type` (String) The type of the resource. must be one of ["AWS_IAM_ROLE", "AWS_EC2_INSTANCE", "AWS_EKS_CLUSTER", "AWS_RDS_POSTGRES_CLUSTER", "AWS_RDS_POSTGRES_INSTANCE", "AWS_RDS_MYSQL_CLUSTER", "AWS_RDS_MYSQL_INSTANCE", "AWS_ACCOUNT", "AWS_SSO_PERMISSION_SET", "AWS_ORGANIZATIONAL_UNIT", "AWS_AGENTCORE_GATEWAY", "AWS_AGENTCORE_GATEWAY_TARGET", "AWS_AGENTCORE_GATEWAY_TOOL", "MCP_SERVER", "MCP_TOOL", "AZURE_MANAGEMENT_GROUP", "AZURE_RESOURCE_GROUP", "AZURE_SUBSCRIPTION", "AZURE_VIRTUAL_MACHINE", "AZURE_APP_SERVICE", "AZURE_STORAGE_ACCOUNT", "AZURE_STORAGE_CONTAINER", "AZURE_SQL_SERVER", "AZURE_SQL_MANAGED_INSTANCE", "AZURE_SQL_DATABASE", "AZURE_SQL_MANAGED_DATABASE", "AZURE_USER_ASSIGNED_MANAGED_Identity", "AZURE_ENTRA_ID_ROLE", "AZURE_ENTERPRISE_APP", "CUSTOM", "CUSTOM_CONNECTOR", "CUSTOM_CONNECTOR_PRINCIPAL", "DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL", "GCP_ORGANIZATION", "GCP_BUCKET", "GCP_COMPUTE_INSTANCE", "GCP_FOLDER", "GCP_GKE_CLUSTER", "GCP_PROJECT", "GCP_CLOUD_SQL_POSTGRES_INSTANCE", "GCP_CLOUD_SQL_MYSQL_INSTANCE", "GCP_BIG_QUERY_DATASET", "GCP_BIG_QUERY_TABLE", "GCP_SERVICE_ACCOUNT", "GCP_BILLING_ACCOUNT", "GIT_HUB_REPO", "GIT_HUB_ORG_ROLE", "GIT_LAB_PROJECT", "GOOGLE_WORKSPACE_ROLE", "MONGO_INSTANCE", "MONGO_ATLAS_INSTANCE", "NETSUITE_ROLE", "DATADOG_ROLE", "OKTA_APP", "OKTA_ROLE", "OKTA_WORKLOAD_PRINCIPAL", "OPAL_FEATURE_ROLE", "OPAL_ROLE", "OPAL_SCOPED_ROLE", "PAGERDUTY_ROLE", "TAILSCALE_SSH", "SALESFORCE_PERMISSION_SET", "SALESFORCE_PROFILE", "SALESFORCE_ROLE", "SNOWFLAKE_DATABASE", "SNOWFLAKE_SCHEMA", "SNOWFLAKE_TABLE", "WORKDAY_ROLE", "MYSQL_INSTANCE", "MARIADB_INSTANCE", "POSTGRES_INSTANCE", "TELEPORT_ROLE", "ILEVEL_ADVANCED_ROLE", "DATASTAX_ASTRA_ROLE", "COUPA_ROLE", "CURSOR_ORGANIZATION", "CURSOR_ORIGIN_REPOSITORY", "CURSOR_USER", "CURSOR_BOT", "OPENAI_PLATFORM_PROJECT", "OPENAI_PLATFORM_SERVICE_ACCOUNT", "OPENAI_USER", "OPENAI_PLATFORM_USER", "ANTHROPIC_WORKSPACE", "ANTHROPIC_USER", "ANTHROPIC_SERVICE_ACCOUNT", "ANTHROPIC_RBAC_ROLE", "GIT_HUB_ORG", "ORACLE_FUSION_ROLE", "DEVIN_ORGANIZATION", "DEVIN_ROLE", "VAULT_SECRET", "VAULT_POLICY", "VAULT_OIDC_ROLE", "GIT_HUB_ENTERPRISE_ROLE", "GRAFANA_FOLDER", "GRAFANA_DASHBOARD", "GRAFANA_BASIC_ROLE", "GRAFANA_ROLE", "CLICKHOUSE_DATABASE", "CLICKHOUSE_TABLE", "CLICKHOUSE_CONSOLE_ROLE", "TWINGATE_RESOURCE", "ZENDESK_ROLE", "HUBSPOT_ROLE", "ALICLOUD_RAM_ROLE", "ALICLOUD_ECS_INSTANCE", "DOCUSIGN_PERMISSION_PROFILE", "ZOOM_ROLE", "ZOOM_LICENSE", "LINEAR_ORGANIZATION", "LINEAR_PROJECT", "RAMP_FUND", "RAMP_ROLE", "WRIKE_USER_TYPE", "DATABRICKS_CATALOG", "DATABRICKS_SCHEMA", "DATABRICKS_VOLUME", "DATABRICKS_FUNCTION", "DATABRICKS_MODEL", "DATABRICKS_SERVICE", "DATABRICKS_MCP_SERVER", "VERCEL_ROLE", "VERCEL_PROJECT", "AXIOM_ROLE", "AXIOM_CUSTOM_ROLE", "RIPPLING_DEPARTMENT", "BOX_ENTERPRISE", "BOX_FOLDER", "SLACK_WORKSPACE", "SLACK_ORGANIZATION", "TAILSCALE_ROLE", "ASANA_WORKSPACE", "ASANA_WORKSPACE_GUEST", "AZURE_DEVOPS_PROJECT", "AZURE_DEVOPS_ORGANIZATION", "AZURE_DEVOPS_SERVICE_PRINCIPAL", "AZURE_DEVOPS_REPO", "AZURE_DEVOPS_PIPELINE", "AZURE_DEVOPS_SERVICE_CONNECTION", "BITWARDEN_ORGANIZATION", "CALENDLY_ROLE", "CALENDLY_EVENT_TYPE", "JENKINS_GLOBAL_ROLE", "JENKINS_ITEM_ROLE", "JENKINS_AGENT_ROLE", "MIRO_ORGANIZATION", "MIRO_BOARD", "ONELOGIN_APP", "SUPABASE_ORGANIZATION", "SUPABASE_PROJECT", "SUPABASE_PROJECT_AUTH", "TRAY_WORKSPACE", "TRAY_ORGANIZATION"]; Requires replacement if changed.
 
 ### Optional
 
@@ -554,6 +566,7 @@ Optional:
 - `aws_rds_instance` (Attributes) Remote info for AWS RDS instance. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--aws_rds_instance))
 - `axiom_custom_role` (Attributes) Remote info for Axiom custom RBAC role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--axiom_custom_role))
 - `axiom_role` (Attributes) Remote info for Axiom base role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--axiom_role))
+- `azure_app_service` (Attributes) Remote info for Azure App Service (web app or function app). Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--azure_app_service))
 - `azure_devops_organization` (Attributes) Remote info for Azure DevOps Organization. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--azure_devops_organization))
 - `azure_devops_pipeline` (Attributes) Remote info for Azure DevOps Pipeline. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--azure_devops_pipeline))
 - `azure_devops_project` (Attributes) Remote info for Azure DevOps Project. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--azure_devops_project))
@@ -619,6 +632,9 @@ Optional:
 - `grafana_role` (Attributes) Remote info for Grafana role(fixed or custom). Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--grafana_role))
 - `hubspot_role` (Attributes) Remote info for HubSpot role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--hubspot_role))
 - `ilevel_advanced_role` (Attributes) Remote info for iLevel Advanced role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--ilevel_advanced_role))
+- `jenkins_agent_role` (Attributes) Remote info for Jenkins Agent Role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--jenkins_agent_role))
+- `jenkins_global_role` (Attributes) Remote info for Jenkins Global Role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--jenkins_global_role))
+- `jenkins_item_role` (Attributes) Remote info for Jenkins Item Role. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--jenkins_item_role))
 - `linear_organization` (Attributes) Remote info for Linear organization. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--linear_organization))
 - `linear_project` (Attributes) Remote info for Linear project. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--linear_project))
 - `miro_board` (Attributes) Remote info for Miro Board. Requires replacement if changed. (see [below for nested schema](#nestedatt--remote_info--miro_board))
@@ -792,6 +808,14 @@ Optional:
 Optional:
 
 - `role_id` (String) The ID of the Axiom base role. Not Null; Requires replacement if changed.
+
+
+<a id="nestedatt--remote_info--azure_app_service"></a>
+### Nested Schema for `remote_info.azure_app_service`
+
+Optional:
+
+- `resource_id` (String) The ARM resource ID of the app service. Not Null; Requires replacement if changed.
 
 
 <a id="nestedatt--remote_info--azure_devops_organization"></a>
@@ -1333,6 +1357,30 @@ Optional:
 Optional:
 
 - `role_name` (String) The name of the role. Not Null; Requires replacement if changed.
+
+
+<a id="nestedatt--remote_info--jenkins_agent_role"></a>
+### Nested Schema for `remote_info.jenkins_agent_role`
+
+Optional:
+
+- `role_name` (String) The role name of the Jenkins Agent Role. Not Null; Requires replacement if changed.
+
+
+<a id="nestedatt--remote_info--jenkins_global_role"></a>
+### Nested Schema for `remote_info.jenkins_global_role`
+
+Optional:
+
+- `role_name` (String) The role name of the Jenkins Global Role. Not Null; Requires replacement if changed.
+
+
+<a id="nestedatt--remote_info--jenkins_item_role"></a>
+### Nested Schema for `remote_info.jenkins_item_role`
+
+Optional:
+
+- `role_name` (String) The role name of the Jenkins Item Role. Not Null; Requires replacement if changed.
 
 
 <a id="nestedatt--remote_info--linear_organization"></a>
