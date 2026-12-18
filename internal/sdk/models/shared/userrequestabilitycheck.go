@@ -13,6 +13,8 @@ type UserRequestabilityCheck struct {
 	GroupID *string `json:"group_id,omitempty"`
 	// Why an asset is or is not requestable for a user. Reasons are evaluated in order; the first
 	// that applies is returned. REQUESTABLE means at least one access level can be requested.
+	// NO_CONNECTION_USER means the target user has no account on the asset's connection and the
+	// connection type requires one (and no user-provisioning strategy can create it).
 	Reason      RequestabilityReasonEnum `json:"reason"`
 	Requestable bool                     `json:"requestable"`
 	// The ID of the resource that was checked. Set for resource checks.

@@ -4,6 +4,7 @@
 package operations
 
 import (
+	"github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk/models/shared"
 	"net/http"
 )
 
@@ -21,7 +22,15 @@ func (r *RevokeAllUserAccessRequest) GetUserID() string {
 
 // RevokeAllUserAccessResponseBody - The user's access removal was started.
 type RevokeAllUserAccessResponseBody struct {
-	Success bool `json:"success"`
+	IdpSessions []shared.IdpSessionResult `json:"idp_sessions"`
+	Success     bool                      `json:"success"`
+}
+
+func (r *RevokeAllUserAccessResponseBody) GetIdpSessions() []shared.IdpSessionResult {
+	if r == nil {
+		return []shared.IdpSessionResult{}
+	}
+	return r.IdpSessions
 }
 
 func (r *RevokeAllUserAccessResponseBody) GetSuccess() bool {

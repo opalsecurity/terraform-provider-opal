@@ -182,6 +182,12 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 				r.RemoteInfo.AxiomRole = &tfTypes.ClickhouseRole{}
 				r.RemoteInfo.AxiomRole.RoleID = types.StringValue(resp.RemoteInfo.AxiomRole.RoleID)
 			}
+			if resp.RemoteInfo.AzureAppService == nil {
+				r.RemoteInfo.AzureAppService = nil
+			} else {
+				r.RemoteInfo.AzureAppService = &tfTypes.AzureAppService{}
+				r.RemoteInfo.AzureAppService.ResourceID = types.StringValue(resp.RemoteInfo.AzureAppService.ResourceID)
+			}
 			if resp.RemoteInfo.AzureDevopsOrganization == nil {
 				r.RemoteInfo.AzureDevopsOrganization = nil
 			} else {
@@ -221,79 +227,79 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 			if resp.RemoteInfo.AzureEnterpriseApp == nil {
 				r.RemoteInfo.AzureEnterpriseApp = nil
 			} else {
-				r.RemoteInfo.AzureEnterpriseApp = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureEnterpriseApp = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureEnterpriseApp.ResourceID = types.StringValue(resp.RemoteInfo.AzureEnterpriseApp.ResourceID)
 			}
 			if resp.RemoteInfo.AzureEntraIDRole == nil {
 				r.RemoteInfo.AzureEntraIDRole = nil
 			} else {
-				r.RemoteInfo.AzureEntraIDRole = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureEntraIDRole = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureEntraIDRole.ResourceID = types.StringValue(resp.RemoteInfo.AzureEntraIDRole.ResourceID)
 			}
 			if resp.RemoteInfo.AzureManagementGroup == nil {
 				r.RemoteInfo.AzureManagementGroup = nil
 			} else {
-				r.RemoteInfo.AzureManagementGroup = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureManagementGroup = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureManagementGroup.ResourceID = types.StringValue(resp.RemoteInfo.AzureManagementGroup.ResourceID)
 			}
 			if resp.RemoteInfo.AzureResourceGroup == nil {
 				r.RemoteInfo.AzureResourceGroup = nil
 			} else {
-				r.RemoteInfo.AzureResourceGroup = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureResourceGroup = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureResourceGroup.ResourceID = types.StringValue(resp.RemoteInfo.AzureResourceGroup.ResourceID)
 			}
 			if resp.RemoteInfo.AzureSQLDatabase == nil {
 				r.RemoteInfo.AzureSQLDatabase = nil
 			} else {
-				r.RemoteInfo.AzureSQLDatabase = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureSQLDatabase = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureSQLDatabase.ResourceID = types.StringValue(resp.RemoteInfo.AzureSQLDatabase.ResourceID)
 			}
 			if resp.RemoteInfo.AzureSQLManagedDatabase == nil {
 				r.RemoteInfo.AzureSQLManagedDatabase = nil
 			} else {
-				r.RemoteInfo.AzureSQLManagedDatabase = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureSQLManagedDatabase = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureSQLManagedDatabase.ResourceID = types.StringValue(resp.RemoteInfo.AzureSQLManagedDatabase.ResourceID)
 			}
 			if resp.RemoteInfo.AzureSQLManagedInstance == nil {
 				r.RemoteInfo.AzureSQLManagedInstance = nil
 			} else {
-				r.RemoteInfo.AzureSQLManagedInstance = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureSQLManagedInstance = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureSQLManagedInstance.ResourceID = types.StringValue(resp.RemoteInfo.AzureSQLManagedInstance.ResourceID)
 			}
 			if resp.RemoteInfo.AzureSQLServer == nil {
 				r.RemoteInfo.AzureSQLServer = nil
 			} else {
-				r.RemoteInfo.AzureSQLServer = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureSQLServer = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureSQLServer.ResourceID = types.StringValue(resp.RemoteInfo.AzureSQLServer.ResourceID)
 			}
 			if resp.RemoteInfo.AzureStorageAccount == nil {
 				r.RemoteInfo.AzureStorageAccount = nil
 			} else {
-				r.RemoteInfo.AzureStorageAccount = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureStorageAccount = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureStorageAccount.ResourceID = types.StringValue(resp.RemoteInfo.AzureStorageAccount.ResourceID)
 			}
 			if resp.RemoteInfo.AzureStorageContainer == nil {
 				r.RemoteInfo.AzureStorageContainer = nil
 			} else {
-				r.RemoteInfo.AzureStorageContainer = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureStorageContainer = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureStorageContainer.ResourceID = types.StringValue(resp.RemoteInfo.AzureStorageContainer.ResourceID)
 			}
 			if resp.RemoteInfo.AzureSubscription == nil {
 				r.RemoteInfo.AzureSubscription = nil
 			} else {
-				r.RemoteInfo.AzureSubscription = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureSubscription = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureSubscription.ResourceID = types.StringValue(resp.RemoteInfo.AzureSubscription.ResourceID)
 			}
 			if resp.RemoteInfo.AzureUserAssignedManagedIdentity == nil {
 				r.RemoteInfo.AzureUserAssignedManagedIdentity = nil
 			} else {
-				r.RemoteInfo.AzureUserAssignedManagedIdentity = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureUserAssignedManagedIdentity = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureUserAssignedManagedIdentity.ResourceID = types.StringValue(resp.RemoteInfo.AzureUserAssignedManagedIdentity.ResourceID)
 			}
 			if resp.RemoteInfo.AzureVirtualMachine == nil {
 				r.RemoteInfo.AzureVirtualMachine = nil
 			} else {
-				r.RemoteInfo.AzureVirtualMachine = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.AzureVirtualMachine = &tfTypes.AzureAppService{}
 				r.RemoteInfo.AzureVirtualMachine.ResourceID = types.StringValue(resp.RemoteInfo.AzureVirtualMachine.ResourceID)
 			}
 			if resp.RemoteInfo.BitwardenOrganization == nil {
@@ -305,25 +311,25 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 			if resp.RemoteInfo.BoxEnterprise == nil {
 				r.RemoteInfo.BoxEnterprise = nil
 			} else {
-				r.RemoteInfo.BoxEnterprise = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.BoxEnterprise = &tfTypes.AzureAppService{}
 				r.RemoteInfo.BoxEnterprise.ResourceID = types.StringValue(resp.RemoteInfo.BoxEnterprise.ResourceID)
 			}
 			if resp.RemoteInfo.BoxFolder == nil {
 				r.RemoteInfo.BoxFolder = nil
 			} else {
-				r.RemoteInfo.BoxFolder = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.BoxFolder = &tfTypes.AzureAppService{}
 				r.RemoteInfo.BoxFolder.ResourceID = types.StringValue(resp.RemoteInfo.BoxFolder.ResourceID)
 			}
 			if resp.RemoteInfo.CalendlyEventType == nil {
 				r.RemoteInfo.CalendlyEventType = nil
 			} else {
-				r.RemoteInfo.CalendlyEventType = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.CalendlyEventType = &tfTypes.AzureAppService{}
 				r.RemoteInfo.CalendlyEventType.ResourceID = types.StringValue(resp.RemoteInfo.CalendlyEventType.ResourceID)
 			}
 			if resp.RemoteInfo.CalendlyRole == nil {
 				r.RemoteInfo.CalendlyRole = nil
 			} else {
-				r.RemoteInfo.CalendlyRole = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.CalendlyRole = &tfTypes.AzureAppService{}
 				r.RemoteInfo.CalendlyRole.ResourceID = types.StringValue(resp.RemoteInfo.CalendlyRole.ResourceID)
 			}
 			if resp.RemoteInfo.ClickhouseConsoleRole == nil {
@@ -593,6 +599,24 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 				r.RemoteInfo.IlevelAdvancedRole = &tfTypes.IlevelAdvancedRole{}
 				r.RemoteInfo.IlevelAdvancedRole.RoleName = types.StringValue(resp.RemoteInfo.IlevelAdvancedRole.RoleName)
 			}
+			if resp.RemoteInfo.JenkinsAgentRole == nil {
+				r.RemoteInfo.JenkinsAgentRole = nil
+			} else {
+				r.RemoteInfo.JenkinsAgentRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsAgentRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsAgentRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsGlobalRole == nil {
+				r.RemoteInfo.JenkinsGlobalRole = nil
+			} else {
+				r.RemoteInfo.JenkinsGlobalRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsGlobalRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsGlobalRole.RoleName)
+			}
+			if resp.RemoteInfo.JenkinsItemRole == nil {
+				r.RemoteInfo.JenkinsItemRole = nil
+			} else {
+				r.RemoteInfo.JenkinsItemRole = &tfTypes.IlevelAdvancedRole{}
+				r.RemoteInfo.JenkinsItemRole.RoleName = types.StringValue(resp.RemoteInfo.JenkinsItemRole.RoleName)
+			}
 			if resp.RemoteInfo.LinearOrganization == nil {
 				r.RemoteInfo.LinearOrganization = nil
 			} else {
@@ -644,7 +668,7 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 			if resp.RemoteInfo.OneloginApp == nil {
 				r.RemoteInfo.OneloginApp = nil
 			} else {
-				r.RemoteInfo.OneloginApp = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.OneloginApp = &tfTypes.AzureAppService{}
 				r.RemoteInfo.OneloginApp.ResourceID = types.StringValue(resp.RemoteInfo.OneloginApp.ResourceID)
 			}
 			if resp.RemoteInfo.OpenaiPlatformProject == nil {
@@ -787,7 +811,7 @@ func (r *ResourceDataSourceModel) RefreshFromSharedResource(ctx context.Context,
 			if resp.RemoteInfo.TwingateResource == nil {
 				r.RemoteInfo.TwingateResource = nil
 			} else {
-				r.RemoteInfo.TwingateResource = &tfTypes.AzureEnterpriseApp{}
+				r.RemoteInfo.TwingateResource = &tfTypes.AzureAppService{}
 				r.RemoteInfo.TwingateResource.ResourceID = types.StringValue(resp.RemoteInfo.TwingateResource.ResourceID)
 			}
 			if resp.RemoteInfo.VercelProject == nil {

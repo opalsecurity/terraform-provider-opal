@@ -249,6 +249,12 @@ func (r *GroupListDataSourceModel) RefreshFromSharedPaginatedGroupsList(ctx cont
 					results.RemoteInfo.IncidentioOnCallSchedule = &tfTypes.DatadogOnCallSchedule{}
 					results.RemoteInfo.IncidentioOnCallSchedule.ScheduleID = types.StringValue(resultsItem.RemoteInfo.IncidentioOnCallSchedule.ScheduleID)
 				}
+				if resultsItem.RemoteInfo.JenkinsGroup == nil {
+					results.RemoteInfo.JenkinsGroup = nil
+				} else {
+					results.RemoteInfo.JenkinsGroup = &tfTypes.DevinGroup{}
+					results.RemoteInfo.JenkinsGroup.GroupName = types.StringValue(resultsItem.RemoteInfo.JenkinsGroup.GroupName)
+				}
 				if resultsItem.RemoteInfo.JiraGroup == nil {
 					results.RemoteInfo.JiraGroup = nil
 				} else {
