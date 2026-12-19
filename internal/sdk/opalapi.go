@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.973.8
+// Generated from OpenAPI doc version 1.0 and generator version 2.970.2
 
 import (
 	"context"
@@ -199,11 +199,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *OpalAPI {
 	sdk := &OpalAPI{
-		SDKVersion: "3.11.20",
+		SDKVersion: "3.11.21",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 3.11.20 2.973.8 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
-			SDKVersion:        "3.11.20",
-			GenVersion:        "2.973.8",
+			UserAgent:         "speakeasy-sdk/terraform 3.11.21 2.970.2 1.0 github.com/opalsecurity/terraform-provider-opal/v3/internal/sdk",
+			SDKVersion:        "3.11.21",
+			GenVersion:        "2.970.2",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
