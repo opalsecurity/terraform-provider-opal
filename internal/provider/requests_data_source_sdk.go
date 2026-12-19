@@ -105,6 +105,7 @@ func (r *RequestsDataSourceModel) RefreshFromSharedRequestList(ctx context.Conte
 					requests.ReviewerStages.Str = types.StringPointerValue(requestsItem.ReviewerStages.Str)
 				}
 			}
+			requests.Revision = types.Int64PointerValue(requestsItem.Revision)
 			requests.ScheduledAccessStartAt = types.StringPointerValue(typeconvert.TimePointerToStringPointer(requestsItem.ScheduledAccessStartAt))
 			if requestsItem.Source != nil {
 				requests.Source = types.StringValue(string(*requestsItem.Source))

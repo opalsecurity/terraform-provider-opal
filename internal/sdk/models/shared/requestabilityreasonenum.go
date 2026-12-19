@@ -10,6 +10,8 @@ import (
 
 // RequestabilityReasonEnum - Why an asset is or is not requestable for a user. Reasons are evaluated in order; the first
 // that applies is returned. REQUESTABLE means at least one access level can be requested.
+// NO_CONNECTION_USER means the target user has no account on the asset's connection and the
+// connection type requires one (and no user-provisioning strategy can create it).
 type RequestabilityReasonEnum string
 
 const (
@@ -22,6 +24,7 @@ const (
 	RequestabilityReasonEnumNoRequestableAccessLevel      RequestabilityReasonEnum = "NO_REQUESTABLE_ACCESS_LEVEL"
 	RequestabilityReasonEnumNoRequestableItems            RequestabilityReasonEnum = "NO_REQUESTABLE_ITEMS"
 	RequestabilityReasonEnumNotFound                      RequestabilityReasonEnum = "NOT_FOUND"
+	RequestabilityReasonEnumNoConnectionUser              RequestabilityReasonEnum = "NO_CONNECTION_USER"
 	RequestabilityReasonEnumRequestable                   RequestabilityReasonEnum = "REQUESTABLE"
 )
 
@@ -41,6 +44,7 @@ func RequestabilityReasonEnumValues() []RequestabilityReasonEnum {
 		RequestabilityReasonEnumNoRequestableAccessLevel,
 		RequestabilityReasonEnumNoRequestableItems,
 		RequestabilityReasonEnumNotFound,
+		RequestabilityReasonEnumNoConnectionUser,
 		RequestabilityReasonEnumRequestable,
 	}
 }
@@ -67,6 +71,8 @@ func (e *RequestabilityReasonEnum) UnmarshalJSON(data []byte) error {
 	case "NO_REQUESTABLE_ITEMS":
 		fallthrough
 	case "NOT_FOUND":
+		fallthrough
+	case "NO_CONNECTION_USER":
 		fallthrough
 	case "REQUESTABLE":
 		*e = RequestabilityReasonEnum(v)

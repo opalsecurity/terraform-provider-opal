@@ -23,6 +23,7 @@ const (
 	AppTypeEnumCustom          AppTypeEnum = "CUSTOM"
 	AppTypeEnumConfluence      AppTypeEnum = "CONFLUENCE"
 	AppTypeEnumCustomConnector AppTypeEnum = "CUSTOM_CONNECTOR"
+	AppTypeEnumVirtualApp      AppTypeEnum = "VIRTUAL_APP"
 	AppTypeEnumDatabricks      AppTypeEnum = "DATABRICKS"
 	AppTypeEnumDatastaxAstra   AppTypeEnum = "DATASTAX_ASTRA"
 	AppTypeEnumAlicloud        AppTypeEnum = "ALICLOUD"
@@ -76,6 +77,7 @@ const (
 	AppTypeEnumAzureDevops     AppTypeEnum = "AZURE_DEVOPS"
 	AppTypeEnumBitwarden       AppTypeEnum = "BITWARDEN"
 	AppTypeEnumCalendly        AppTypeEnum = "CALENDLY"
+	AppTypeEnumJenkins         AppTypeEnum = "JENKINS"
 	AppTypeEnumMiro            AppTypeEnum = "MIRO"
 	AppTypeEnumOnelogin        AppTypeEnum = "ONELOGIN"
 	AppTypeEnumSquare          AppTypeEnum = "SQUARE"
@@ -102,6 +104,7 @@ func AppTypeEnumValues() []AppTypeEnum {
 		AppTypeEnumCustom,
 		AppTypeEnumConfluence,
 		AppTypeEnumCustomConnector,
+		AppTypeEnumVirtualApp,
 		AppTypeEnumDatabricks,
 		AppTypeEnumDatastaxAstra,
 		AppTypeEnumAlicloud,
@@ -155,6 +158,7 @@ func AppTypeEnumValues() []AppTypeEnum {
 		AppTypeEnumAzureDevops,
 		AppTypeEnumBitwarden,
 		AppTypeEnumCalendly,
+		AppTypeEnumJenkins,
 		AppTypeEnumMiro,
 		AppTypeEnumOnelogin,
 		AppTypeEnumSquare,
@@ -190,6 +194,8 @@ func (e *AppTypeEnum) UnmarshalJSON(data []byte) error {
 	case "CONFLUENCE":
 		fallthrough
 	case "CUSTOM_CONNECTOR":
+		fallthrough
+	case "VIRTUAL_APP":
 		fallthrough
 	case "DATABRICKS":
 		fallthrough
@@ -296,6 +302,8 @@ func (e *AppTypeEnum) UnmarshalJSON(data []byte) error {
 	case "BITWARDEN":
 		fallthrough
 	case "CALENDLY":
+		fallthrough
+	case "JENKINS":
 		fallthrough
 	case "MIRO":
 		fallthrough

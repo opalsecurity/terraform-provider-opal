@@ -335,6 +335,19 @@ func (a *AxiomRole) GetRoleID() string {
 	return a.RoleID
 }
 
+// AzureAppService - Remote info for Azure App Service (web app or function app).
+type AzureAppService struct {
+	// The ARM resource ID of the app service.
+	ResourceID string `json:"resource_id"`
+}
+
+func (a *AzureAppService) GetResourceID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ResourceID
+}
+
 // AzureDevopsOrganization - Remote info for Azure DevOps Organization.
 type AzureDevopsOrganization struct {
 	// The organization id of the Azure DevOps Organization.
@@ -1369,6 +1382,45 @@ func (i *IlevelAdvancedRole) GetRoleName() string {
 	return i.RoleName
 }
 
+// JenkinsAgentRole - Remote info for Jenkins Agent Role.
+type JenkinsAgentRole struct {
+	// The role name of the Jenkins Agent Role.
+	RoleName string `json:"role_name"`
+}
+
+func (j *JenkinsAgentRole) GetRoleName() string {
+	if j == nil {
+		return ""
+	}
+	return j.RoleName
+}
+
+// JenkinsGlobalRole - Remote info for Jenkins Global Role.
+type JenkinsGlobalRole struct {
+	// The role name of the Jenkins Global Role.
+	RoleName string `json:"role_name"`
+}
+
+func (j *JenkinsGlobalRole) GetRoleName() string {
+	if j == nil {
+		return ""
+	}
+	return j.RoleName
+}
+
+// JenkinsItemRole - Remote info for Jenkins Item Role.
+type JenkinsItemRole struct {
+	// The role name of the Jenkins Item Role.
+	RoleName string `json:"role_name"`
+}
+
+func (j *JenkinsItemRole) GetRoleName() string {
+	if j == nil {
+		return ""
+	}
+	return j.RoleName
+}
+
 // LinearOrganization - Remote info for Linear organization.
 type LinearOrganization struct {
 	// The ID of the Linear organization.
@@ -1953,6 +2005,8 @@ type ResourceRemoteInfo struct {
 	AxiomCustomRole *AxiomCustomRole `json:"axiom_custom_role,omitempty"`
 	// Remote info for Axiom base role.
 	AxiomRole *AxiomRole `json:"axiom_role,omitempty"`
+	// Remote info for Azure App Service (web app or function app).
+	AzureAppService *AzureAppService `json:"azure_app_service,omitempty"`
 	// Remote info for Azure DevOps Organization.
 	AzureDevopsOrganization *AzureDevopsOrganization `json:"azure_devops_organization,omitempty"`
 	// Remote info for Azure DevOps Pipeline.
@@ -2083,6 +2137,12 @@ type ResourceRemoteInfo struct {
 	HubspotRole *HubspotRole `json:"hubspot_role,omitempty"`
 	// Remote info for iLevel Advanced role.
 	IlevelAdvancedRole *IlevelAdvancedRole `json:"ilevel_advanced_role,omitempty"`
+	// Remote info for Jenkins Agent Role.
+	JenkinsAgentRole *JenkinsAgentRole `json:"jenkins_agent_role,omitempty"`
+	// Remote info for Jenkins Global Role.
+	JenkinsGlobalRole *JenkinsGlobalRole `json:"jenkins_global_role,omitempty"`
+	// Remote info for Jenkins Item Role.
+	JenkinsItemRole *JenkinsItemRole `json:"jenkins_item_role,omitempty"`
 	// Remote info for Linear organization.
 	LinearOrganization *LinearOrganization `json:"linear_organization,omitempty"`
 	// Remote info for Linear project.
@@ -2266,6 +2326,13 @@ func (r *ResourceRemoteInfo) GetAxiomRole() *AxiomRole {
 		return nil
 	}
 	return r.AxiomRole
+}
+
+func (r *ResourceRemoteInfo) GetAzureAppService() *AzureAppService {
+	if r == nil {
+		return nil
+	}
+	return r.AzureAppService
 }
 
 func (r *ResourceRemoteInfo) GetAzureDevopsOrganization() *AzureDevopsOrganization {
@@ -2721,6 +2788,27 @@ func (r *ResourceRemoteInfo) GetIlevelAdvancedRole() *IlevelAdvancedRole {
 		return nil
 	}
 	return r.IlevelAdvancedRole
+}
+
+func (r *ResourceRemoteInfo) GetJenkinsAgentRole() *JenkinsAgentRole {
+	if r == nil {
+		return nil
+	}
+	return r.JenkinsAgentRole
+}
+
+func (r *ResourceRemoteInfo) GetJenkinsGlobalRole() *JenkinsGlobalRole {
+	if r == nil {
+		return nil
+	}
+	return r.JenkinsGlobalRole
+}
+
+func (r *ResourceRemoteInfo) GetJenkinsItemRole() *JenkinsItemRole {
+	if r == nil {
+		return nil
+	}
+	return r.JenkinsItemRole
 }
 
 func (r *ResourceRemoteInfo) GetLinearOrganization() *LinearOrganization {

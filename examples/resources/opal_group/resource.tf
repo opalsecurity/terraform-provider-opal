@@ -117,6 +117,9 @@ resource "opal_group" "my_group" {
     incidentio_on_call_schedule = {
       schedule_id = "01HZ8XQM9ZQX8RKMZQ8ZQX8RK"
     }
+    jenkins_group = {
+      group_name = "...my_group_name..."
+    }
     jira_group = {
       group_id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     }

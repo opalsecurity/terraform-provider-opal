@@ -51,6 +51,7 @@ const (
 	EntityItemTypeEnumAzureResourceGroup                EntityItemTypeEnum = "AZURE_RESOURCE_GROUP"
 	EntityItemTypeEnumAzureSubscription                 EntityItemTypeEnum = "AZURE_SUBSCRIPTION"
 	EntityItemTypeEnumAzureVirtualMachine               EntityItemTypeEnum = "AZURE_VIRTUAL_MACHINE"
+	EntityItemTypeEnumAzureAppService                   EntityItemTypeEnum = "AZURE_APP_SERVICE"
 	EntityItemTypeEnumAzureStorageAccount               EntityItemTypeEnum = "AZURE_STORAGE_ACCOUNT"
 	EntityItemTypeEnumAzureStorageContainer             EntityItemTypeEnum = "AZURE_STORAGE_CONTAINER"
 	EntityItemTypeEnumAzureSQLServer                    EntityItemTypeEnum = "AZURE_SQL_SERVER"
@@ -62,6 +63,7 @@ const (
 	EntityItemTypeEnumAzureEnterpriseApp                EntityItemTypeEnum = "AZURE_ENTERPRISE_APP"
 	EntityItemTypeEnumCustom                            EntityItemTypeEnum = "CUSTOM"
 	EntityItemTypeEnumCustomConnector                   EntityItemTypeEnum = "CUSTOM_CONNECTOR"
+	EntityItemTypeEnumCustomConnectorPrincipal          EntityItemTypeEnum = "CUSTOM_CONNECTOR_PRINCIPAL"
 	EntityItemTypeEnumGcpOrganization                   EntityItemTypeEnum = "GCP_ORGANIZATION"
 	EntityItemTypeEnumGcpBucket                         EntityItemTypeEnum = "GCP_BUCKET"
 	EntityItemTypeEnumGcpComputeInstance                EntityItemTypeEnum = "GCP_COMPUTE_INSTANCE"
@@ -82,6 +84,7 @@ const (
 	EntityItemTypeEnumMongoAtlasInstance                EntityItemTypeEnum = "MONGO_ATLAS_INSTANCE"
 	EntityItemTypeEnumOktaApp                           EntityItemTypeEnum = "OKTA_APP"
 	EntityItemTypeEnumOktaRole                          EntityItemTypeEnum = "OKTA_ROLE"
+	EntityItemTypeEnumOpalFeatureRole                   EntityItemTypeEnum = "OPAL_FEATURE_ROLE"
 	EntityItemTypeEnumOpalRole                          EntityItemTypeEnum = "OPAL_ROLE"
 	EntityItemTypeEnumOpalScopedRole                    EntityItemTypeEnum = "OPAL_SCOPED_ROLE"
 	EntityItemTypeEnumPagerdutyRole                     EntityItemTypeEnum = "PAGERDUTY_ROLE"
@@ -155,6 +158,7 @@ func EntityItemTypeEnumValues() []EntityItemTypeEnum {
 		EntityItemTypeEnumAzureResourceGroup,
 		EntityItemTypeEnumAzureSubscription,
 		EntityItemTypeEnumAzureVirtualMachine,
+		EntityItemTypeEnumAzureAppService,
 		EntityItemTypeEnumAzureStorageAccount,
 		EntityItemTypeEnumAzureStorageContainer,
 		EntityItemTypeEnumAzureSQLServer,
@@ -166,6 +170,7 @@ func EntityItemTypeEnumValues() []EntityItemTypeEnum {
 		EntityItemTypeEnumAzureEnterpriseApp,
 		EntityItemTypeEnumCustom,
 		EntityItemTypeEnumCustomConnector,
+		EntityItemTypeEnumCustomConnectorPrincipal,
 		EntityItemTypeEnumGcpOrganization,
 		EntityItemTypeEnumGcpBucket,
 		EntityItemTypeEnumGcpComputeInstance,
@@ -186,6 +191,7 @@ func EntityItemTypeEnumValues() []EntityItemTypeEnum {
 		EntityItemTypeEnumMongoAtlasInstance,
 		EntityItemTypeEnumOktaApp,
 		EntityItemTypeEnumOktaRole,
+		EntityItemTypeEnumOpalFeatureRole,
 		EntityItemTypeEnumOpalRole,
 		EntityItemTypeEnumOpalScopedRole,
 		EntityItemTypeEnumPagerdutyRole,
@@ -297,6 +303,8 @@ func (e *EntityItemTypeEnum) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "AZURE_VIRTUAL_MACHINE":
 		fallthrough
+	case "AZURE_APP_SERVICE":
+		fallthrough
 	case "AZURE_STORAGE_ACCOUNT":
 		fallthrough
 	case "AZURE_STORAGE_CONTAINER":
@@ -318,6 +326,8 @@ func (e *EntityItemTypeEnum) UnmarshalJSON(data []byte) error {
 	case "CUSTOM":
 		fallthrough
 	case "CUSTOM_CONNECTOR":
+		fallthrough
+	case "CUSTOM_CONNECTOR_PRINCIPAL":
 		fallthrough
 	case "GCP_ORGANIZATION":
 		fallthrough
@@ -358,6 +368,8 @@ func (e *EntityItemTypeEnum) UnmarshalJSON(data []byte) error {
 	case "OKTA_APP":
 		fallthrough
 	case "OKTA_ROLE":
+		fallthrough
+	case "OPAL_FEATURE_ROLE":
 		fallthrough
 	case "OPAL_ROLE":
 		fallthrough
